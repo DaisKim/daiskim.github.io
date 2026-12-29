@@ -236,7 +236,7 @@ def page_head(
     noindex=False,
     active="all",
 ):
-    full_title = title if title.startswith(SITE["name"]) else f"{title} | {SITE['name']}"
+    full_title = title if SITE["name"] in title else f"{title} | {SITE['name']}"
     url = SITE["url"] + canonical_path
     og_image = image or SITE["default_og"]
     og_image_url = SITE["url"] + og_image
@@ -442,8 +442,8 @@ def build_category(cat, posts):
     )
     main = f"""<section class="page-head">
   <div class="page-head-inner">
-    <p class="hero-eyebrow">CATEGORY</p>
-    <h1><span class="badge badge--{cat['slug']}">{esc(cat['label'])}</span> {esc(cat['title'])}</h1>
+    <p class="hero-eyebrow">CATEGORY · {esc(cat['label'])}</p>
+    <h1>{esc(cat['title'])}</h1>
     <p class="hero-desc">{esc(cat['description'])}</p>
     <p class="page-head-meta">총 <strong>{len(posts)}</strong>개 글 · {other_links}</p>
   </div>
