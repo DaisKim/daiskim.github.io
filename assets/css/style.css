@@ -464,9 +464,76 @@ html[data-theme="dark"] .tab.is-active .tab-count {
 .list-meta {
   max-width: var(--max-width);
   margin: 18px auto 12px;
-  padding: 0 28px;
+  padding: 0 24px;
   color: var(--muted);
   font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.list-meta--category {
+  margin: 20px auto 12px;
+}
+
+#resultCount {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- View toggle (list / card) ---------- */
+
+.view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  margin-left: auto;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  flex: 0 0 auto;
+}
+
+.view-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.view-btn svg {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.view-btn:hover {
+  color: var(--text);
+  background: var(--bg-soft);
+}
+
+.view-btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow-soft);
+}
+
+html[data-theme="dark"] .view-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
 }
 
 /* ---------- Cards ---------- */
@@ -659,6 +726,176 @@ a.badge:hover {
   border: 1px dashed var(--border-strong);
   border-radius: 16px;
   width: min(560px, calc(100% - 48px));
+}
+
+/* ---------- List view (default) ---------- */
+
+html[data-view="list"] .post-grid {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+html[data-view="list"] .post-grid--page {
+  padding-top: 0;
+}
+
+html[data-view="list"] .card {
+  border-radius: 14px;
+  box-shadow: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+html[data-view="list"] .card:hover {
+  transform: none;
+  border-color: var(--accent);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-soft);
+}
+
+html[data-view="list"] .card-link {
+  display: block;
+  height: auto;
+  border-radius: 14px;
+}
+
+html[data-view="list"] .card-link:focus-visible {
+  outline-offset: -2px;
+  border-radius: 14px;
+}
+
+html[data-view="list"] .card-media,
+html[data-view="list"] .card-excerpt {
+  display: none;
+}
+
+html[data-view="list"] .card-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "badge title date reading";
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 0;
+  padding: 14px 18px;
+}
+
+html[data-view="list"] .card-meta,
+html[data-view="list"] .card-foot {
+  display: contents;
+}
+
+html[data-view="list"] .card-meta .badge {
+  grid-area: badge;
+  justify-self: start;
+  align-self: center;
+  margin-right: 6px;
+}
+
+html[data-view="list"] .card-title {
+  grid-area: title;
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  margin-right: 6px;
+  font-size: 1.03rem;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  transition: color 0.15s ease;
+}
+
+html[data-view="list"] .card-link:hover .card-title {
+  color: var(--accent);
+}
+
+html[data-view="list"] .card-date {
+  grid-area: date;
+  font-size: 0.82rem;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-view="list"] .card-foot .reading {
+  grid-area: reading;
+  font-size: 0.82rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+html[data-view="list"] .card-foot .reading::before {
+  content: "·";
+  margin: 0 5px 0 -4px;
+  color: var(--border-strong);
+}
+
+/* ---------- Pagination ---------- */
+
+.pagination {
+  max-width: var(--max-width);
+  margin: -34px auto 52px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.page-btn {
+  appearance: none;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.page-btn:hover:not(:disabled):not([aria-current="page"]) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.page-btn[aria-current="page"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  cursor: default;
+}
+
+html[data-theme="dark"] .page-btn[aria-current="page"] {
+  color: #0b0e15;
+}
+
+.page-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.page-btn--nav {
+  padding: 0 14px;
+}
+
+.page-arrow {
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+.page-ellipsis {
+  padding: 0 2px;
+  color: var(--muted);
+  user-select: none;
 }
 
 /* ---------- Category page head ---------- */
@@ -1267,13 +1504,61 @@ html[data-theme="dark"] .btn {
   }
 
   .list-meta {
-    padding: 0 20px;
+    padding: 0 16px;
+    font-size: 0.82rem;
+  }
+
+  .view-btn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
   }
 
   .post-grid {
     padding: 0 16px 44px;
     grid-template-columns: 1fr;
     gap: 18px;
+  }
+
+  html[data-view="list"] .post-grid {
+    gap: 8px;
+  }
+
+  html[data-view="list"] .card-body {
+    grid-template-columns: auto 1fr auto auto;
+    grid-template-areas:
+      "badge . date reading"
+      "title title title title";
+    row-gap: 5px;
+    column-gap: 8px;
+    padding: 12px 14px;
+  }
+
+  html[data-view="list"] .card-title {
+    margin-right: 0;
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+
+  html[data-view="list"] .card-date,
+  html[data-view="list"] .card-foot .reading {
+    font-size: 0.76rem;
+  }
+
+  .pagination {
+    margin: -24px auto 56px;
+    padding: 0 16px;
+    gap: 4px;
+  }
+
+  .page-btn {
+    min-width: 36px;
+    height: 38px;
+    padding: 0 9px;
+    font-size: 0.84rem;
+  }
+
+  .page-btn--nav {
+    padding: 0 10px;
   }
 
   .post {

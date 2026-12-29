@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html lang="ko" data-theme="light" data-view="list">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -43,7 +43,7 @@
 <link rel="stylesheet" href="/assets/css/style.css">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
-<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var v=localStorage.getItem('daiskim-view');document.documentElement.setAttribute('data-view',v==='card'?'card':'list');}catch(e){}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "소닉월 원격접속 장비 SMA1000, 로그인 없이 설정을 바꾸는 취약점 악용 확인", "description": "회사 밖에서 내부망에 접속할 때 쓰는 소닉월(SonicWall) SMA1000 장비의 취약점 CVE-2026-152654가 실제 공격에 쓰인 것으로 확인됐습니다. 미국 사이버보안청(CISA)이 현지 날짜 12월 28일 이 취약점을 악용 확인 목록(KEV)에 올렸습니다.", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-29-sonicwall-sma1000-auth-bypass/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-29-sonicwall-sma1000-auth-bypass/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "소닉월", "SonicWall", "SMA1000", "CVE2026152654", "VPN보안", "원격접속", "취약점", "망분리"], "wordCount": 1819, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
 </head>
 <body>

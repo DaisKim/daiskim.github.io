@@ -98,6 +98,17 @@ ICON_RSS = (
     'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
     '<path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg>'
 )
+ICON_LIST = (
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" '
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<path d="M8 6h12M8 12h12M8 18h12"/><path d="M3.6 6h.01M3.6 12h.01M3.6 18h.01" stroke-width="2.8"/></svg>'
+)
+ICON_GRID = (
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" '
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/>'
+    '<rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>'
+)
 
 MD = markdown.Markdown(
     extensions=["tables", "fenced_code", "toc", "sane_lists", "attr_list"],
@@ -286,6 +297,31 @@ def category_badge(p):
     return f'<span class="badge badge--{cls}">{esc(p["category"])}</span>'
 
 
+PAGE_SIZE = 10
+
+
+def view_toggle_html():
+    """Segmented list/card view switch; state is kept on <html data-view> + localStorage."""
+    return (
+        '<div class="view-toggle" role="group" aria-label="보기 방식">\n'
+        f'      <button class="view-btn is-active" type="button" data-view="list" aria-pressed="true">{ICON_LIST}<span>리스트</span></button>\n'
+        f'      <button class="view-btn" type="button" data-view="card" aria-pressed="false">{ICON_GRID}<span>카드</span></button>\n'
+        '    </div>'
+    )
+
+
+def pagination_block():
+    """Pagination nav (filled by site.js) plus a tiny inline script that hides cards
+    beyond the first page immediately, before site.js loads, to avoid a flash of all posts."""
+    init = (
+        '<script>(function(){try{var g=document.getElementById(\'postGrid\');if(!g)return;'
+        'var p=parseInt(new URLSearchParams(location.search).get(\'page\')||\'1\',10);if(!(p>0))p=1;'
+        'var c=g.querySelectorAll(\'.card\');for(var i=0;i<c.length;i++){'
+        'if(i<(p-1)*' + str(PAGE_SIZE) + '||i>=p*' + str(PAGE_SIZE) + ')c[i].hidden=true;}}catch(e){}})();</script>'
+    )
+    return f'<nav class="pagination" id="pagination" aria-label="글 목록 페이지" hidden></nav>\n{init}'
+
+
 # --------------------------------------------------------------------------- #
 # HTML partials
 # --------------------------------------------------------------------------- #
@@ -328,7 +364,7 @@ def page_head(
             article_meta += f'<meta property="article:tag" content="{esc(t)}">\n'
     robots = '<meta name="robots" content="noindex, follow">' if noindex else '<meta name="robots" content="index, follow">'
     return f"""<!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html lang="ko" data-theme="light" data-view="list">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -360,7 +396,7 @@ def page_head(
 <link rel="stylesheet" href="/assets/css/style.css">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
-<script>(function(){{try{{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){{t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
+<script>(function(){{try{{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){{t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.setAttribute('data-theme',t);var v=localStorage.getItem('daiskim-view');document.documentElement.setAttribute('data-view',v==='card'?'card':'list');}}catch(e){{}}}})();</script>
 {ld}</head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -427,7 +463,7 @@ def card_html(p) -> str:
   <a class="card-link" href="{p['url']}">
     {media}
     <div class="card-body">
-      <div class="card-meta"><span class="badge badge--{cls}">{esc(p['category'])}</span><time datetime="{p['date'].isoformat()}">{date_ko(p['date'])}</time></div>
+      <div class="card-meta"><span class="badge badge--{cls}">{esc(p['category'])}</span><time class="card-date" datetime="{p['date'].isoformat()}">{date_ko(p['date'])}</time></div>
       <h2 class="card-title">{esc(p['title'])}</h2>
       <p class="card-excerpt">{esc(p['excerpt'])}</p>
       <div class="card-foot"><span class="reading">{reading_label(p)}</span></div>
@@ -474,11 +510,15 @@ def build_home(posts):
   </div>
 </section>
 
-<div class="list-meta"><span id="resultCount" aria-live="polite">{total}개의 글</span></div>
+<div class="list-meta">
+  <span id="resultCount" aria-live="polite">{total}개의 글</span>
+  {view_toggle_html()}
+</div>
 
 <section class="post-grid" id="postGrid" aria-label="글 목록">
 {cards}
 </section>
+{pagination_block()}
 <p class="no-results" id="noResults" hidden>검색 결과가 없습니다. 다른 키워드로 찾아보세요.</p>
 <script id="searchIndex" type="application/json">{index_json}</script>
 """
@@ -518,9 +558,14 @@ def build_category(cat, posts):
     <p class="page-head-meta">총 <strong>{len(posts)}</strong>개 글 · {other_links}</p>
   </div>
 </section>
-<section class="post-grid post-grid--page" aria-label="{esc(cat['label'])} 글 목록">
+<div class="list-meta list-meta--category" id="posts">
+  <span id="resultCount" aria-live="polite">{len(posts)}개의 글</span>
+  {view_toggle_html()}
+</div>
+<section class="post-grid post-grid--page" id="postGrid" aria-label="{esc(cat['label'])} 글 목록">
 {cards}
 </section>
+{pagination_block()}
 <p class="page-back"><a href="/">← 전체 글 보기</a></p>
 """
     jsonld = {
