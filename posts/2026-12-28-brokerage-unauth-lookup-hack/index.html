@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교보증권도 해킹, 증권사 두 곳이 같은 &quot;비로그인 조회&quot;에서 뚫렸다 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="교보증권에서 고객 857명과 임직원 135명의 정보가 유출됐습니다. 일주일 전에는 현대차증권에서 고객 1만 9,225명의 정보가 유출됐습니다. 두 곳 모두 로그인하지 않고 쓰는 조회 서비스에 외부에서 반복 접속한 것이 원인으로 보도됐습니다.">
+<meta name="keywords" content="교보증권, 현대차증권, 증권사해킹, 개인정보유출, 웹방화벽, API보안, 정보보안, 보안뉴스">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2026-12-28-brokerage-unauth-lookup-hack/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="교보증권도 해킹, 증권사 두 곳이 같은 &quot;비로그인 조회&quot;에서 뚫렸다">
+<meta property="og:description" content="교보증권에서 고객 857명과 임직원 135명의 정보가 유출됐습니다. 일주일 전에는 현대차증권에서 고객 1만 9,225명의 정보가 유출됐습니다. 두 곳 모두 로그인하지 않고 쓰는 조회 서비스에 외부에서 반복 접속한 것이 원인으로 보도됐습니다.">
+<meta property="og:url" content="https://daiskim.github.io/posts/2026-12-28-brokerage-unauth-lookup-hack/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="교보증권">
+<meta property="article:tag" content="현대차증권">
+<meta property="article:tag" content="증권사해킹">
+<meta property="article:tag" content="개인정보유출">
+<meta property="article:tag" content="웹방화벽">
+<meta property="article:tag" content="API보안">
+<meta property="article:tag" content="정보보안">
+<meta property="article:tag" content="보안뉴스">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="교보증권도 해킹, 증권사 두 곳이 같은 &quot;비로그인 조회&quot;에서 뚫렸다">
+<meta name="twitter:description" content="교보증권에서 고객 857명과 임직원 135명의 정보가 유출됐습니다. 일주일 전에는 현대차증권에서 고객 1만 9,225명의 정보가 유출됐습니다. 두 곳 모두 로그인하지 않고 쓰는 조회 서비스에 외부에서 반복 접속한 것이 원인으로 보도됐습니다.">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "교보증권도 해킹, 증권사 두 곳이 같은 \"비로그인 조회\"에서 뚫렸다", "description": "교보증권에서 고객 857명과 임직원 135명의 정보가 유출됐습니다. 일주일 전에는 현대차증권에서 고객 1만 9,225명의 정보가 유출됐습니다. 두 곳 모두 로그인하지 않고 쓰는 조회 서비스에 외부에서 반복 접속한 것이 원인으로 보도됐습니다.", "datePublished": "2026-12-28T09:00:00+09:00", "dateModified": "2026-12-28T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-28-brokerage-unauth-lookup-hack/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-28-brokerage-unauth-lookup-hack/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["교보증권", "현대차증권", "증권사해킹", "개인정보유출", "웹방화벽", "API보안", "정보보안", "보안뉴스"], "wordCount": 1754, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2026-12-28">2026년 12월 28일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 4분 읽기</span>
+      
+    </div>
+    <h1 class="post-title">교보증권도 해킹, 증권사 두 곳이 같은 &quot;비로그인 조회&quot;에서 뚫렸다</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">무슨 일이 있었나</a></li><li><a href="#_2">두 회사만의 문제가 아닙니다</a></li><li><a href="#_3">증권사 고객이 지금 할 일</a></li><li><a href="#_4">비로그인 조회가 왜 위험한가</a></li><li><a href="#_5">웹 서비스 담당자와 개발자가 볼 점</a></li><li><a href="#ips">IPS와 웹방화벽 관점</a></li><li><a href="#_6">한 줄 정리</a></li><li><a href="#_7">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>교보증권에서 고객 857명과 임직원 135명의 정보가 유출됐습니다. 일주일 전에는 현대차증권에서 고객 1만 9,225명의 정보가 유출됐습니다. 두 곳 모두 로그인하지 않고 쓰는 조회 서비스에 외부에서 반복 접속한 것이 원인으로 보도됐습니다.</p>
+<p>기준일: 2026년 12월 28일. 현대차증권은 홈페이지의 안내 문구를 직접 확인했습니다. 두 회사의 유출 공지 전문은 열리지 않아, 유출 항목과 경위는 공지를 전한 언론 보도를 바탕으로 정리했습니다.</p>
+<h2 id="_1">무슨 일이 있었나</h2>
+<p><strong>교보증권</strong></p>
+<ul>
+<li>12월 25일 오전 1시 54분 홈페이지의 비로그인 조회 서비스에 해킹 공격이 있었고, 회사는 같은 날 오후 4시 23분에 알았습니다.</li>
+<li>고객 정보는 아이디, 전화번호, 고객명, 계좌명, 주소, 이메일, 암호화된 고유식별번호입니다. 전원이 아이디와 전화번호가 유출됐고, 나머지는 사람마다 다릅니다.</li>
+<li>임직원 정보는 이름, 부서명, 사번, 이메일입니다.</li>
+<li>회사는 26일 금융당국과 개인정보보호위원회, KISA에 신고했고, 현재까지 보고된 2차 피해는 없다고 밝혔습니다.</li>
+</ul>
+<p><strong>현대차증권</strong></p>
+<ul>
+<li>12월 18일 밤 공격을 받았고, 19일 오후 유출을 확인했습니다.</li>
+<li>유출 항목은 아이디, 계좌번호, 이름, 생년월일, 연락처, 주소, 이메일과 암호화된 실명확인번호, 계좌 비밀번호입니다. 사람마다 다릅니다.</li>
+<li>회사 홈페이지는 28일 확인 당시 긴급 점검으로 멈춰 있었고, 유출 여부는 모바일 앱(MTS) 공지사항에서 조회하라고 안내합니다.</li>
+<li>회사는 유출된 정보만으로 금융거래를 할 수 없고, 확인된 금전 피해도 없다고 밝혔습니다.</li>
+</ul>
+<p>두 사고가 같은 공격자의 소행인지는 확인되지 않았습니다.</p>
+<h2 id="_2">두 회사만의 문제가 아닙니다</h2>
+<p>보도에 따르면 10월 이후 대신증권, 미래에셋증권, 삼성증권, NH투자증권 등에서도 고객정보 유출이 있었습니다. 원인은 회사마다 다르고, 한 가지 공격으로 묶을 근거는 없습니다. 금융위원회 집계로는 9월 30일부터 11월 3일까지 금융회사 37곳에서 침해사고 40건이 신고됐습니다.</p>
+<h2 id="_3">증권사 고객이 지금 할 일</h2>
+<p><strong>회사가 안내한 조치</strong></p>
+<ol>
+<li>유출 안내를 직접 확인합니다. 교보증권은 공식 홈페이지, 현대차증권은 MTS 공지사항 「개인정보 유출에 대한 안내 및 사과 말씀」에서 볼 수 있습니다. 현대차증권 전담 상담 전화는 02-6106-2725, 2824입니다.</li>
+<li>비밀번호를 바꿉니다. 교보증권은 같은 비밀번호를 쓴 다른 사이트도 바꾸도록, 현대차증권은 계좌 비밀번호를 바꾸도록 권했습니다.</li>
+<li>증권사를 사칭한 문자, 전화, 이메일의 링크를 열지 않습니다.</li>
+</ol>
+<p><strong>추가로 권하는 조치</strong></p>
+<ol>
+<li>증권사 앱에서 로그인, 주문, 출금 알림을 켭니다.</li>
+<li>"유출 보상금"이나 "계좌 보호 조치"를 내세워 앱 설치, 인증번호, 이체를 요구하면 사기로 보고 끊습니다.</li>
+<li>투자 종목을 추천하며 단체 대화방으로 부르는 연락도 조심합니다. 증권사 고객 명단은 투자 사기에 쓰이기 쉽습니다.</li>
+<li>돈을 보냈다면 바로 112에 신고하고 해당 금융회사에 지급정지를 요청합니다.</li>
+</ol>
+<h2 id="_4">비로그인 조회가 왜 위험한가</h2>
+<p>로그인 화면은 보통 비밀번호, 2단계 인증, 잠금으로 지킵니다. 반면 아이디 찾기나 간편 조회처럼 로그인 전에 쓰는 기능은 점검에서 빠지기 쉽습니다. 이런 기능이 요청한 사람을 확인하지 않고 고객정보를 돌려주면, 공격자는 값을 바꿔 가며 반복 요청하는 것만으로 정보를 모을 수 있습니다. 이번 두 사고의 정확한 결함은 공개되지 않았으므로 이 설명은 일반적인 원리입니다.</p>
+<h2 id="_5">웹 서비스 담당자와 개발자가 볼 점</h2>
+<p>아래는 회사 발표가 아니라 일반적인 점검 항목입니다.</p>
+<ol>
+<li>로그인 없이 호출되는 주소와 API를 모두 목록으로 만듭니다. 모바일 홈페이지도 따로 확인합니다.</li>
+<li>응답에 화면에 안 보이는 개인정보가 섞여 있는지 봅니다. 화면에서 가려도 응답에 있으면 유출입니다.</li>
+<li>조회 결과가 본인 것인지 서버에서 확인합니다.</li>
+<li>필요 없는 비로그인 조회는 없애고, 남긴다면 본인 인증과 횟수 제한을 겁니다.</li>
+</ol>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>반복 조회는 요청 하나하나가 정상이라 공격 문자열을 찾는 시그니처로는 잡기 어렵습니다. 다음 규칙이 더 도움이 됩니다.</p>
+<ul>
+<li>같은 조회 주소에 대한 IP별, 세션별 요청 횟수 제한</li>
+<li>조회 값만 바뀌는 연속 요청 탐지</li>
+<li>응답에 개인정보 형식이 많이 나갈 때 경보</li>
+<li>새벽과 휴일의 조회량 기준을 따로 설정</li>
+</ul>
+<p>공격자가 IP를 여러 개로 나누면 횟수 제한을 피할 수 있으니, 서비스 전체의 조회량도 함께 봐야 합니다.</p>
+<h2 id="_6">한 줄 정리</h2>
+<p>로그인 화면만 지켜서는 부족합니다. 로그인 전에 열려 있는 조회 기능부터 점검하세요.</p>
+<h2 id="_7">출처</h2>
+<ul>
+<li><a href="https://www.hmsec.com/" target="_blank" rel="noopener noreferrer">현대차증권 홈페이지 안내</a></li>
+<li><a href="https://www.newspim.com/news/view/20261228000920" target="_blank" rel="noopener noreferrer">뉴스핌, 교보증권</a></li>
+<li><a href="https://www.etoday.co.kr/news/view/2665955" target="_blank" rel="noopener noreferrer">이투데이, 교보증권</a></li>
+<li><a href="https://www.boannews.com/news/articleView.html?idxno=148280" target="_blank" rel="noopener noreferrer">보안뉴스, 교보증권</a></li>
+<li><a href="https://www.boannews.com/news/articleView.html?idxno=148140" target="_blank" rel="noopener noreferrer">보안뉴스, 현대차증권</a></li>
+<li><a href="https://news.bizwatch.co.kr/article/market/2026/12/21/0021" target="_blank" rel="noopener noreferrer">비즈워치, 현대차증권</a></li>
+<li><a href="https://www.ddaily.co.kr/page/view/2026122114193136284" target="_blank" rel="noopener noreferrer">디지털데일리, 현대차증권</a></li>
+</ul>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#교보증권</span><span class="tag">#현대차증권</span><span class="tag">#증권사해킹</span><span class="tag">#개인정보유출</span><span class="tag">#웹방화벽</span><span class="tag">#API보안</span><span class="tag">#정보보안</span><span class="tag">#보안뉴스</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2026-12-28-activemq-cacti-vulnerability/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">서버 관리자가 확인할 취약점 두 건, ActiveMQ와 Cacti</span></a>
+<a class="post-nav-link next" href="/posts/2026-12-28-card-payment-agency-hack/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">카드결제 업체 두 곳 해킹, 병원에서 카드로 결제했다면 확인하세요</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2026 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

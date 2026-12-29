@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>웹방화벽이 뚫렸다: 패치만 하면 안 되는 이유 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="웹사이트를 지키라고 세워 둔 웹방화벽이 공격 통로가 됐습니다. 2026년 12월 9일 공개된 포티넷 FortiWeb의 취약점 CVE-2026-142383 이야기입니다. 비밀번호를 몰라도 관리자 권한으로 명령을 내릴 수 있고, 심각도는 10점 만점에 9.8점입니다.">
+<meta name="keywords" content="FortiWeb, 포티넷, 웹방화벽, 보안취약점, 정보보안">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2026-12-27-fortiweb-waf-cve/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="웹방화벽이 뚫렸다: 패치만 하면 안 되는 이유">
+<meta property="og:description" content="웹사이트를 지키라고 세워 둔 웹방화벽이 공격 통로가 됐습니다. 2026년 12월 9일 공개된 포티넷 FortiWeb의 취약점 CVE-2026-142383 이야기입니다. 비밀번호를 몰라도 관리자 권한으로 명령을 내릴 수 있고, 심각도는 10점 만점에 9.8점입니다.">
+<meta property="og:url" content="https://daiskim.github.io/posts/2026-12-27-fortiweb-waf-cve/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2026-12-27T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="FortiWeb">
+<meta property="article:tag" content="포티넷">
+<meta property="article:tag" content="웹방화벽">
+<meta property="article:tag" content="보안취약점">
+<meta property="article:tag" content="정보보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="웹방화벽이 뚫렸다: 패치만 하면 안 되는 이유">
+<meta name="twitter:description" content="웹사이트를 지키라고 세워 둔 웹방화벽이 공격 통로가 됐습니다. 2026년 12월 9일 공개된 포티넷 FortiWeb의 취약점 CVE-2026-142383 이야기입니다. 비밀번호를 몰라도 관리자 권한으로 명령을 내릴 수 있고, 심각도는 10점 만점에 9.8점입니다.">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "웹방화벽이 뚫렸다: 패치만 하면 안 되는 이유", "description": "웹사이트를 지키라고 세워 둔 웹방화벽이 공격 통로가 됐습니다. 2026년 12월 9일 공개된 포티넷 FortiWeb의 취약점 CVE-2026-142383 이야기입니다. 비밀번호를 몰라도 관리자 권한으로 명령을 내릴 수 있고, 심각도는 10점 만점에 9.8점입니다.", "datePublished": "2026-12-27T09:00:00+09:00", "dateModified": "2026-12-28T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-27-fortiweb-waf-cve/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-27-fortiweb-waf-cve/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["FortiWeb", "포티넷", "웹방화벽", "보안취약점", "정보보안"], "wordCount": 2367, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2026-12-27">2026년 12월 27일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 5분 읽기</span>
+      <span class="post-updated">최종 수정 2026년 12월 28일</span>
+    </div>
+    <h1 class="post-title">웹방화벽이 뚫렸다: 패치만 하면 안 되는 이유</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#fortiweb">FortiWeb은 어떤 제품인가</a></li><li><a href="#_1">어떤 취약점인가</a></li><li><a href="#_2">무슨 일이 있었나</a></li><li><a href="#_3">패치만 하면 안 되는 이유</a></li><li><a href="#_4">관리자 화면은 왜 열려 있었을까</a></li><li><a href="#_5">내 장비는 해당되나</a></li><li><a href="#fortiweb_1">FortiWeb 장비 담당자가 지금 할 일</a></li><li><a href="#_6">한 줄 정리</a></li><li><a href="#_7">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>웹사이트를 지키라고 세워 둔 웹방화벽이 공격 통로가 됐습니다. 2026년 12월 9일 공개된 포티넷 FortiWeb의 취약점 CVE-2026-142383 이야기입니다. 비밀번호를 몰라도 관리자 권한으로 명령을 내릴 수 있고, 심각도는 10점 만점에 <a href="https://www.fortiguard.com/psirt/FG-IR-26-280" target="_blank" rel="noopener noreferrer">9.8점</a>입니다.</p>
+<p>기준일: 2026년 12월 28일. 취약 버전과 패치 버전은 바뀔 수 있으니 조치 전에 포티넷 공지를 확인하세요.</p>
+<p>정정(12월 28일): 공격 사례가 연구용 미끼 장비에서 관찰된 것임을 밝히고, 관리자 화면이 노출되는 원인과 침해 대응 설명을 보완했습니다.</p>
+<h2 id="fortiweb">FortiWeb은 어떤 제품인가</h2>
+<p>FortiWeb은 보안업체 포티넷이 만든 웹방화벽(WAF)입니다. 웹사이트 앞에서 방문자의 요청을 먼저 받아 검사하고, SQL 삽입이나 스크립트 삽입(XSS) 같은 <a href="https://docs.fortinet.com/document/fortiweb/8.0.1/administration-guide/60895/introduction" target="_blank" rel="noopener noreferrer">웹 공격을 걸러 냅니다</a>.</p>
+<p>같은 회사의 FortiGate와는 역할이 다릅니다. FortiGate는 네트워크 전체의 출입을 관리하는 방화벽이며 웹 트래픽도 검사할 수 있습니다. FortiWeb은 웹(HTTP·HTTPS) 보호를 전문으로 합니다. <a href="https://www.fortinet.com/products/web-application-firewall/fortiweb" target="_blank" rel="noopener noreferrer">하드웨어 장비, 가상 머신, 컨테이너, 클라우드 서비스</a> 형태로 제공됩니다.</p>
+<p>모든 접속이 지나는 길목에 놓이고 인증서 개인키 같은 중요한 정보도 보관하기 때문에, 이 장비가 뚫리면 뒤에 있는 웹사이트까지 위험해집니다.</p>
+<h2 id="_1">어떤 취약점인가</h2>
+<p>로그인하지 않은 공격자가 관리자로 행세할 수 있는 취약점입니다. 문제는 웹 트래픽을 검사하는 기능이 아니라, 장비를 설정하는 웹 관리자 화면에 있습니다.</p>
+<p>관리자 화면은 요청이 들어오면 주소(경로)를 보고 로그인이 필요한지 판단합니다. 공격자가 주소를 특수하게 꾸미면 이 확인을 비켜 가고, 관리자 전용 기능에 그대로 닿습니다. 출입증 검사대는 정문에 있는데 옆길로 돌아가면 관리실이 나오는 건물과 비슷합니다. 이런 유형을 경로 조작(Path Traversal, CWE-22)이라고 합니다.</p>
+<ul>
+<li><strong>문제가 있는 곳:</strong> FortiWeb 웹 관리자 화면(GUI)</li>
+<li><strong>공격 조건:</strong> 관리자 화면에 네트워크로 닿을 수 있으면 됩니다. 계정과 사용자 클릭은 필요 없습니다.</li>
+<li><strong>가능한 피해:</strong> 관리자 계정 생성, 설정 전체 유출, 보안 정책 변경</li>
+</ul>
+<p>연구자들은 이번 취약점이 2025년에 악용된 FortiWeb 취약점 CVE-2025-64446의 수정을 우회한 것이라고 <a href="https://helpnetsecurity.com/2026/12/16/attackers-use-fortiweb-flaw-cve-2026-142383" target="_blank" rel="noopener noreferrer">분석했습니다</a>. 포티넷 공지에는 두 취약점의 관계가 적혀 있지 않습니다. 작년에 패치했더라도 이번 패치는 따로 설치해야 합니다.</p>
+<h2 id="_2">무슨 일이 있었나</h2>
+<p>공개부터 실제 공격까지 일주일이 걸리지 않았습니다.</p>
+<ul>
+<li><strong>12월 9일:</strong> 포티넷이 취약점을 공개하고 패치를 냈습니다.</li>
+<li><strong>12월 10일:</strong> <a href="https://censys.com/advisory/cve-2026-142383/" target="_blank" rel="noopener noreferrer">공격 검증 코드가 GitHub에</a> 올라왔습니다.</li>
+<li><strong>12월 15일:</strong> 보안업체 Lava Security가 <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/" target="_blank" rel="noopener noreferrer">실제 공격을 관찰</a>했습니다. 미끼용 장비를 인터넷에 연결한 지 두 시간 안에 첫 공격이 들어왔습니다.</li>
+<li><strong>12월 16일:</strong> 미국 CISA가 <a href="https://github.com/cisagov/kev-data" target="_blank" rel="noopener noreferrer">실제 악용 목록</a>에 올리고 조치 기한을 3일 뒤로 정했습니다. 이 기한은 미국 연방 민간기관에 적용되며, 한국 기업의 법적 기한은 아닙니다.</li>
+</ul>
+<p>FortiWeb이 이 목록에 오른 것은 2025년 7월 이후 네 번째입니다.</p>
+<h2 id="_3">패치만 하면 안 되는 이유</h2>
+<p>패치는 앞으로 들어올 문을 닫을 뿐, 이미 들어온 공격자를 내보내지 않습니다. Lava Security의 <a href="https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild" target="_blank" rel="noopener noreferrer">연구용 미끼 장비</a>에서는 공격자가 가짜 관리자 계정을 만드는 모습이 관찰됐습니다. 이렇게 만들어진 계정은 패치 뒤에도 남을 수 있습니다.</p>
+<p>이 사례에서 공격자는 설정 백업도 통째로 가져갔습니다. 그 안에는 관리자 비밀번호 해시, 다른 서비스의 계정 정보, 인증서 개인키가 들어 있었습니다. 이어서 웹방화벽 설정을 바꿔 숨겨져 있던 내부 웹 서비스를 외부에 열었습니다. 장비마다 저장된 정보는 다르므로 모든 FortiWeb에서 같은 피해가 난다는 뜻은 아닙니다.</p>
+<h2 id="_4">관리자 화면은 왜 열려 있었을까</h2>
+<p>보안 장비의 관리자 화면은 원래 인터넷에서 보이지 않아야 합니다. 그런데도 열려 있다면 아래 설정부터 확인해 보세요. 원인은 장비마다 다를 수 있습니다.</p>
+<ul>
+<li><strong>관리 접속 설정:</strong> 인터넷을 향한 접점에서 관리 접속이 켜져 있지 않은지 봅니다.</li>
+<li><strong>접근 제한:</strong> 정해진 관리자 PC나 IP만 접속하도록 신뢰 호스트와 네트워크 접근 규칙이 설정돼 있는지 봅니다.</li>
+<li><strong>망분리:</strong> 관리용 네트워크가 서비스용 네트워크와 나뉘어 있는지 봅니다.</li>
+</ul>
+<p>여러 겹으로 막아 두면 인터넷에서 관리자 화면에 바로 닿기가 훨씬 어려워집니다.</p>
+<h2 id="_5">내 장비는 해당되나</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>제품 계열</th>
+<th>취약한 버전</th>
+<th>올려야 할 버전</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8.0</td>
+<td>8.0.2 ~ 8.0.5</td>
+<td>8.0.6 이상</td>
+</tr>
+<tr>
+<td>7.6</td>
+<td>7.6.5 ~ 7.6.9</td>
+<td>7.6.10 이상</td>
+</tr>
+<tr>
+<td>7.4</td>
+<td>7.4.10 ~ 7.4.13</td>
+<td>7.4.14 이상</td>
+</tr>
+<tr>
+<td>7.2</td>
+<td>7.2.12</td>
+<td>7.2.13 이상</td>
+</tr>
+</tbody>
+</table></div>
+<p>출처는 <a href="https://www.fortiguard.com/psirt/FG-IR-26-280" target="_blank" rel="noopener noreferrer">포티넷 공지</a>입니다. 7.4.13은 12월 14일에 뒤늦게 취약 버전에 추가됐습니다. 그 전에 7.4.13으로 올렸다면 다시 올려야 합니다.</p>
+<h2 id="fortiweb_1">FortiWeb 장비 담당자가 지금 할 일</h2>
+<ol>
+<li><strong>기록을 보존합니다.</strong> 로그와 현재 설정을 따로 저장합니다. 2번과 함께 바로 진행합니다.</li>
+<li><strong>관리자 화면을 닫습니다.</strong> 인터넷을 향한 접점에서 HTTP·HTTPS 관리 접속을 끕니다. 정해진 관리자 IP만 허용하고, 관리용 네트워크를 서비스용과 분리합니다.</li>
+<li><strong>고쳐진 버전으로 올립니다.</strong></li>
+<li><strong>관리자 계정을 하나씩 확인합니다.</strong> 모르는 계정, 12월 9일 이후 생긴 계정, 낯선 SSH 접속을 찾습니다.</li>
+<li><strong>공격 IP와 대조합니다.</strong> 포티넷 공지에 있는 주소를 접속 기록에서 찾습니다. 일치하는 것이 없다고 침해가 없었다고 볼 수는 없습니다.</li>
+<li><strong>흔적이 있다면 설정이 통째로 유출됐다고 봅니다.</strong> 장비에 저장된 비밀번호와 개인키를 모두 바꾸고, 노출된 인증서는 폐기한 뒤 재발급합니다. 내부 시스템까지 침입이 번졌는지 조사하고, 필요하면 장비를 새로 구축합니다.</li>
+</ol>
+<h2 id="_6">한 줄 정리</h2>
+<p>보안 장비도 인터넷에 연결된 서버입니다. 관리자 화면은 숨기고, 긴급 패치 뒤에는 계정부터 확인하세요.</p>
+<h2 id="_7">출처</h2>
+<ul>
+<li><a href="https://www.fortiguard.com/psirt/FG-IR-26-280" target="_blank" rel="noopener noreferrer">포티넷 보안 공지 FG-IR-26-280</a></li>
+<li><a href="https://docs.fortinet.com/document/fortiweb/8.0.1/administration-guide/60895/introduction" target="_blank" rel="noopener noreferrer">포티넷 FortiWeb 관리 안내서</a></li>
+<li><a href="https://www.fortinet.com/products/web-application-firewall/fortiweb" target="_blank" rel="noopener noreferrer">포티넷 FortiWeb 제품 소개</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/" target="_blank" rel="noopener noreferrer">BleepingComputer</a></li>
+<li><a href="https://helpnetsecurity.com/2026/12/16/attackers-use-fortiweb-flaw-cve-2026-142383" target="_blank" rel="noopener noreferrer">Help Net Security</a></li>
+<li><a href="https://www.krcert.or.kr/kr/bbs/view.do?bbsId=B0000133&amp;menuNo=205020&amp;nttId=73335" target="_blank" rel="noopener noreferrer">KISA 보안 권고</a></li>
+<li><a href="https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild" target="_blank" rel="noopener noreferrer">Lava Security 관측 연구</a></li>
+<li><a href="https://censys.com/advisory/cve-2026-142383/" target="_blank" rel="noopener noreferrer">Censys</a></li>
+<li><a href="https://github.com/cisagov/kev-data" target="_blank" rel="noopener noreferrer">미국 CISA 실제 악용 취약점 목록</a></li>
+</ul>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#FortiWeb</span><span class="tag">#포티넷</span><span class="tag">#웹방화벽</span><span class="tag">#보안취약점</span><span class="tag">#정보보안</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<span class="post-nav-link is-empty" aria-hidden="true"></span>
+<a class="post-nav-link next" href="/posts/2026-12-27-ios-27-3-1-update/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">아이폰 iOS 27.3.1 업데이트, 미루지 말아야 하는 이유</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2026 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LG CNS 지원 시스템 해킹, 투썸플레이스 직원 정보까지 유출 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="기업의 전산 업무를 맡아 운영하는 LG CNS의 지원 시스템이 해킹됐습니다. 투썸플레이스는 이 일로 전현직 임직원의 주민등록번호와 급여 내역 등이 유출됐다고 알렸습니다. 커피 구매 고객의 정보가 유출됐다는 발표는 아닙니다.">
+<meta name="keywords" content="LGCNS, 투썸플레이스, 개인정보유출, 위탁업체보안, 공급망보안, 정보보안, 보안뉴스">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2026-12-28-lg-cns-support-system-hack/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LG CNS 지원 시스템 해킹, 투썸플레이스 직원 정보까지 유출">
+<meta property="og:description" content="기업의 전산 업무를 맡아 운영하는 LG CNS의 지원 시스템이 해킹됐습니다. 투썸플레이스는 이 일로 전현직 임직원의 주민등록번호와 급여 내역 등이 유출됐다고 알렸습니다. 커피 구매 고객의 정보가 유출됐다는 발표는 아닙니다.">
+<meta property="og:url" content="https://daiskim.github.io/posts/2026-12-28-lg-cns-support-system-hack/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="LGCNS">
+<meta property="article:tag" content="투썸플레이스">
+<meta property="article:tag" content="개인정보유출">
+<meta property="article:tag" content="위탁업체보안">
+<meta property="article:tag" content="공급망보안">
+<meta property="article:tag" content="정보보안">
+<meta property="article:tag" content="보안뉴스">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LG CNS 지원 시스템 해킹, 투썸플레이스 직원 정보까지 유출">
+<meta name="twitter:description" content="기업의 전산 업무를 맡아 운영하는 LG CNS의 지원 시스템이 해킹됐습니다. 투썸플레이스는 이 일로 전현직 임직원의 주민등록번호와 급여 내역 등이 유출됐다고 알렸습니다. 커피 구매 고객의 정보가 유출됐다는 발표는 아닙니다.">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "LG CNS 지원 시스템 해킹, 투썸플레이스 직원 정보까지 유출", "description": "기업의 전산 업무를 맡아 운영하는 LG CNS의 지원 시스템이 해킹됐습니다. 투썸플레이스는 이 일로 전현직 임직원의 주민등록번호와 급여 내역 등이 유출됐다고 알렸습니다. 커피 구매 고객의 정보가 유출됐다는 발표는 아닙니다.", "datePublished": "2026-12-28T09:00:00+09:00", "dateModified": "2026-12-28T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-28-lg-cns-support-system-hack/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-28-lg-cns-support-system-hack/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["LGCNS", "투썸플레이스", "개인정보유출", "위탁업체보안", "공급망보안", "정보보안", "보안뉴스"], "wordCount": 1466, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2026-12-28">2026년 12월 28일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 3분 읽기</span>
+      
+    </div>
+    <h1 class="post-title">LG CNS 지원 시스템 해킹, 투썸플레이스 직원 정보까지 유출</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">지금까지 알려진 것</a></li><li><a href="#_2">구분해서 봐야 할 것</a></li><li><a href="#_3">왜 중요한가</a></li><li><a href="#_4">정보가 유출된 임직원이 지금 할 일</a></li><li><a href="#_5">업무를 맡긴 기업 담당자가 볼 점</a></li><li><a href="#_6">한 줄 정리</a></li><li><a href="#_7">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>기업의 전산 업무를 맡아 운영하는 LG CNS의 지원 시스템이 해킹됐습니다. 투썸플레이스는 이 일로 전현직 임직원의 주민등록번호와 급여 내역 등이 유출됐다고 알렸습니다. 커피 구매 고객의 정보가 유출됐다는 발표는 아닙니다.</p>
+<p>기준일: 2026년 12월 28일. 전체 피해 인원과 침입 경로는 공개되지 않았습니다. 두 회사의 공지 원문은 28일 다시 찾아봤지만 확인하지 못했고, 공지를 전한 언론 보도를 바탕으로 정리했습니다.</p>
+<h2 id="_1">지금까지 알려진 것</h2>
+<p><strong>투썸플레이스 공지를 전한 보도</strong></p>
+<ul>
+<li>LG CNS는 12월 19일 오후 7시 14분께 인사 시스템의 지원 서비스(G-CSS)에 외부인이 불법으로 접근한 것을 확인했습니다.</li>
+<li>투썸플레이스는 12월 25일 오전 LG CNS가 보낸 메일로 유출 사실을 알았고, 27일 홈페이지에 공지했습니다.</li>
+<li>유출 항목은 주민등록번호, 급여와 상여 내역, 이름, 주소, 연락처, 가족 생년월일, 직급, 근무 경력, 근태 기록 등입니다. 사람마다 다릅니다.</li>
+<li>투썸플레이스는 자사를 포함한 여러 고객사의 임직원 정보가 유출됐다고 알렸습니다. 다른 회사의 이름과 수는 공개되지 않았고, LG CNS는 다른 고객사의 피해 여부를 조사 중이라고 밝혔습니다.</li>
+<li>개인정보보호위원회와 한국인터넷진흥원(KISA)에 신고하고, 대상자에게 개별 통지했습니다.</li>
+</ul>
+<p><strong>LG CNS 공지를 전한 보도</strong></p>
+<ul>
+<li>12월 19일경 기술 지원 문의 시스템에서 비인가 접근이 발견됐습니다.</li>
+<li>대상은 스마트팩토리 제품 팩토바(FACTOVA), 개발 도구 데브온(DevOn), 기업용 챗GPT(ChatGPT Enterprise) 등 여섯 개 서비스군의 문의 시스템입니다.</li>
+<li>현재까지 확인된 항목은 사번과 이름 등입니다.</li>
+</ul>
+<h2 id="_2">구분해서 봐야 할 것</h2>
+<ul>
+<li>두 공지는 발견 시기가 비슷하지만 유출 항목이 다릅니다. LG CNS가 밝힌 여섯 개 서비스에는 투썸플레이스가 쓰는 인사 시스템이 들어 있지 않고, 같은 침입인지는 확인되지 않았다고 보도됐습니다.</li>
+<li>챗GPT를 만든 오픈AI(OpenAI)의 시스템이 뚫린 것은 아닙니다. 챗GPT 대화 내용이나 공장 가동 정보가 유출됐다고 확인된 사실도 없습니다.</li>
+<li>12월 6일 LG 계열사용 클라우드 PC에서 발견된 침해와 연결됐다는 점도 확인되지 않았습니다.</li>
+</ul>
+<h2 id="_3">왜 중요한가</h2>
+<p>직원 정보는 회사 안에만 있지 않습니다. 인사, 급여, 전산 업무를 맡기면 업체의 지원 시스템에도 정보가 남을 수 있습니다. 문의 글에 붙인 화면 사진이나 엑셀 파일이 대표적입니다.</p>
+<h2 id="_4">정보가 유출된 임직원이 지금 할 일</h2>
+<ol>
+<li>회사가 보낸 개별 통지에서 내 유출 항목을 확인합니다. 문의는 회사 공식 홈페이지에 안내된 창구로 합니다.</li>
+<li>엠세이퍼(Msafer)에서 내 이름으로 개통된 휴대전화를 확인하고 가입 제한을 신청합니다.</li>
+<li>거래 은행에서 비대면 계좌 개설과 대출 안심차단을 신청합니다. 이미 있는 계좌의 사기까지 막아 주지는 않습니다.</li>
+<li>급여, 연말정산, 퇴직금, 근무 이력을 내세운 연락을 조심합니다. 투썸플레이스는 이메일, 문자, 전화로 비밀번호나 계좌정보를 요구하지 않는다고 밝혔습니다.</li>
+</ol>
+<h2 id="_5">업무를 맡긴 기업 담당자가 볼 점</h2>
+<p>아래는 회사 권고가 아니라 일반적인 점검 항목입니다.</p>
+<ol>
+<li>LG CNS의 서비스를 쓴다면 통지 대상인지, 문의 글과 첨부 파일도 영향을 받았는지 서면으로 확인합니다.</li>
+<li>문의 시스템에 올린 자료에 주민등록번호, 급여 자료, 접속 계정이 있는지 찾습니다. 계정이나 인증키가 있었다면 유출 여부와 관계없이 바꿉니다.</li>
+<li>처리가 끝난 문의 자료는 지우는 기한을 계약에 넣습니다.</li>
+<li>사고를 알게 된 뒤 몇 시간 안에 알려야 하는지 계약서에서 확인합니다.</li>
+<li>지원 시스템 접속에 2단계 인증을 쓰고, 첨부 파일을 대량으로 내려받으면 알림이 가게 합니다.</li>
+</ol>
+<h2 id="_6">한 줄 정리</h2>
+<p>외부 업체의 문의 게시판도 개인정보 저장소입니다. 무엇을 올렸는지부터 확인하세요.</p>
+<h2 id="_7">출처</h2>
+<ul>
+<li><a href="https://www.ddaily.co.kr/page/view/2026122721110933426" target="_blank" rel="noopener noreferrer">디지털데일리</a></li>
+<li><a href="https://www.fnnews.com/news/202612272049346355" target="_blank" rel="noopener noreferrer">파이낸셜뉴스</a></li>
+<li><a href="https://www.dailysecu.com/news/articleView.html?idxno=210533" target="_blank" rel="noopener noreferrer">데일리시큐</a></li>
+<li><a href="https://www.newsian.co.kr/news/articleView.html?idxno=103928" target="_blank" rel="noopener noreferrer">뉴시안</a></li>
+<li><a href="https://www.newspim.com/news/view/20261228000092" target="_blank" rel="noopener noreferrer">뉴스핌</a></li>
+<li><a href="https://www.boannews.com/news/articleView.html?idxno=148284" target="_blank" rel="noopener noreferrer">보안뉴스</a></li>
+<li><a href="http://www.finomy.com/news/articleView.html?idxno=271195" target="_blank" rel="noopener noreferrer">현대경제신문</a></li>
+<li><a href="https://www.msafer.or.kr/" target="_blank" rel="noopener noreferrer">엠세이퍼</a></li>
+</ul>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#LGCNS</span><span class="tag">#투썸플레이스</span><span class="tag">#개인정보유출</span><span class="tag">#위탁업체보안</span><span class="tag">#공급망보안</span><span class="tag">#정보보안</span><span class="tag">#보안뉴스</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2026-12-28-keycloak-account-takeover/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">비밀번호 없이 관리자가 된다, 통합 로그인 Keycloak 취약점</span></a>
+<a class="post-nav-link next" href="/posts/2026-12-28-linux-anacron-backdoor/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">리눅스 기본 프로그램에 1년 동안 숨어 있던 백도어, anacron</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2026 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

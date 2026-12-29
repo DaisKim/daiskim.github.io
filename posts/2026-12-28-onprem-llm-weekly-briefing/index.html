@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>온프레미스 LLM 주간 동향: GLM-5.4 가중치 공개와 vLLM·SGLang의 ROCm 지원 확대 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="이번 주 글로벌 기업용 온프레미스 LLM 시장에서 가장 눈여겨볼 변화는 GLM-5.4의 공개 가중치 배포, vLLM 0.36.0 출시, SGLang 1.0.1의 GitHub 정식 릴리스입니다. 특히 Qwen4의 ROCm 지원 확대와 SGLang의 AMD GPU 전용…">
+<meta name="keywords" content="온프레미스LLM, AI어플라이언스, LLM, GLM, GLM54, vLLM, SGLang, AMD, MI300X, ROCm, 기업용AI, AI인프라, GPU, 추론엔진, 모델배포">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2026-12-28-onprem-llm-weekly-briefing/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="온프레미스 LLM 주간 동향: GLM-5.4 가중치 공개와 vLLM·SGLang의 ROCm 지원 확대">
+<meta property="og:description" content="이번 주 글로벌 기업용 온프레미스 LLM 시장에서 가장 눈여겨볼 변화는 GLM-5.4의 공개 가중치 배포, vLLM 0.36.0 출시, SGLang 1.0.1의 GitHub 정식 릴리스입니다. 특히 Qwen4의 ROCm 지원 확대와 SGLang의 AMD GPU 전용…">
+<meta property="og:url" content="https://daiskim.github.io/posts/2026-12-28-onprem-llm-weekly-briefing/">
+<meta property="og:image" content="https://daiskim.github.io/assets/images/2026-12-28-llm-briefing/01-main-changes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:section" content="AI">
+<meta property="article:tag" content="온프레미스LLM">
+<meta property="article:tag" content="AI어플라이언스">
+<meta property="article:tag" content="LLM">
+<meta property="article:tag" content="GLM">
+<meta property="article:tag" content="GLM54">
+<meta property="article:tag" content="vLLM">
+<meta property="article:tag" content="SGLang">
+<meta property="article:tag" content="AMD">
+<meta property="article:tag" content="MI300X">
+<meta property="article:tag" content="ROCm">
+<meta property="article:tag" content="기업용AI">
+<meta property="article:tag" content="AI인프라">
+<meta property="article:tag" content="GPU">
+<meta property="article:tag" content="추론엔진">
+<meta property="article:tag" content="모델배포">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="온프레미스 LLM 주간 동향: GLM-5.4 가중치 공개와 vLLM·SGLang의 ROCm 지원 확대">
+<meta name="twitter:description" content="이번 주 글로벌 기업용 온프레미스 LLM 시장에서 가장 눈여겨볼 변화는 GLM-5.4의 공개 가중치 배포, vLLM 0.36.0 출시, SGLang 1.0.1의 GitHub 정식 릴리스입니다. 특히 Qwen4의 ROCm 지원 확대와 SGLang의 AMD GPU 전용…">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/images/2026-12-28-llm-briefing/01-main-changes.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "온프레미스 LLM 주간 동향: GLM-5.4 가중치 공개와 vLLM·SGLang의 ROCm 지원 확대", "description": "이번 주 글로벌 기업용 온프레미스 LLM 시장에서 가장 눈여겨볼 변화는 GLM-5.4의 공개 가중치 배포, vLLM 0.36.0 출시, SGLang 1.0.1의 GitHub 정식 릴리스입니다. 특히 Qwen4의 ROCm 지원 확대와 SGLang의 AMD GPU 전용…", "datePublished": "2026-12-28T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-28-onprem-llm-weekly-briefing/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-28-onprem-llm-weekly-briefing/"}, "image": "https://daiskim.github.io/assets/images/2026-12-28-llm-briefing/01-main-changes.png", "articleSection": "AI", "keywords": ["온프레미스LLM", "AI어플라이언스", "LLM", "GLM", "GLM54", "vLLM", "SGLang", "AMD", "MI300X", "ROCm", "기업용AI", "AI인프라", "GPU", "추론엔진", "모델배포"], "wordCount": 8718, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security">보안</a>
+      <a href="/category/ai/" data-nav="ai" class="is-active" aria-current="page">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/ai/">AI</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--ai" href="/category/ai/">AI</a>
+      <time datetime="2026-12-28">2026년 12월 28일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 18분 읽기</span>
+      <span class="post-updated">최종 수정 2026년 12월 29일</span>
+    </div>
+    <h1 class="post-title">온프레미스 LLM 주간 동향: GLM-5.4 가중치 공개와 vLLM·SGLang의 ROCm 지원 확대</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#1">1. 이번 주 주요 변화 한눈에 보기</a></li><li><a href="#2-llm-glm-54-754b">2. 신규 LLM: GLM-5.4 — 754B급 오픈웨이트 모델</a></li><li><a href="#3">3. 추론·배포 소프트웨어</a></li><li><a href="#4-gpu-ai-nvidia-ufm-enterprise">4. GPU 및 AI 인프라 보안: NVIDIA UFM Enterprise</a></li><li><a href="#5-mi300x-8gpu">5. MI300X 8GPU의 모델 수용 가능성</a></li><li><a href="#6">6. 가격·기업 도입·하드웨어 시장</a></li><li><a href="#7">7. 이번 주 제품 개발 우선순위 및 권장 벤치마크</a></li><li><a href="#8-2026">8. 2026년 연말 사업 전략 판단 (보완 분석)</a></li></ol></nav>
+  <div class="post-body">
+<ul>
+<li>기준일: 2026년 12월 28일</li>
+<li>조사 기간: 2026년 12월 21~27일</li>
+<li>비교 기준: 12월 21일 주간 브리핑</li>
+<li>팩트체크 반영일: 2026년 12월 29일</li>
+</ul>
+<p>이번 주 글로벌 기업용 온프레미스 LLM 시장에서 가장 눈여겨볼 변화는 GLM-5.4의 공개 가중치 배포, vLLM 0.36.0 출시, SGLang 1.0.1의 GitHub 정식 릴리스입니다. 특히 Qwen4의 ROCm 지원 확대와 SGLang의 AMD GPU 전용 이미지 분리는 기존 AMD 기반 AI 어플라이언스의 개발·운영에 영향을 줄 수 있습니다.</p>
+<p>다만 대형 모델의 공개 가중치가 곧바로 모든 GPU에서 실행된다는 뜻은 아닙니다. 모델별 공식 지원 GPU와 추론 엔진 버전, 실제 메모리 요구량, 상용 라이선스를 별도로 살펴봐야 합니다.</p>
+<h2 id="1">1. 이번 주 주요 변화 한눈에 보기</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>분야</th>
+<th>이번 주 주요 변화</th>
+<th>발표일</th>
+<th>중요도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>신규 LLM</td>
+<td>GLM-5.4 가중치 공개</td>
+<td>12/23</td>
+<td>매우 높음</td>
+</tr>
+<tr>
+<td>추론 SW</td>
+<td>vLLM 0.36.0 정식 릴리스</td>
+<td>12/25</td>
+<td>매우 높음</td>
+</tr>
+<tr>
+<td>추론 SW</td>
+<td>SGLang 1.0.1 GitHub 정식 릴리스</td>
+<td>12/22</td>
+<td>매우 높음</td>
+</tr>
+<tr>
+<td>AMD 지원</td>
+<td>Qwen4 ROCm 지원 확대</td>
+<td>12/25</td>
+<td>매우 높음</td>
+</tr>
+<tr>
+<td>AMD 지원</td>
+<td>Amazon Ergo MI350X·MI355X 지원</td>
+<td>12/25</td>
+<td>높음</td>
+</tr>
+<tr>
+<td>인프라 보안</td>
+<td>NVIDIA UFM 보안 공지</td>
+<td>12/22</td>
+<td>높음</td>
+</tr>
+<tr>
+<td>신규 GPU</td>
+<td>주요 신규 출시 미확인</td>
+<td>—</td>
+<td>변화 없음</td>
+</tr>
+<tr>
+<td>기업 도입</td>
+<td>주요 신규 구축 실적 미확인</td>
+<td>—</td>
+<td>변화 없음</td>
+</tr>
+<tr>
+<td>가격·패키징</td>
+<td>주요 OEM 공식 가격 변경 미확인</td>
+<td>—</td>
+<td>변화 없음</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="이번 주 주요 변화" src="/assets/images/2026-12-28-llm-briefing/01-main-changes.png" loading="lazy" decoding="async" /></figure>
+<p><em>발표일은 공식 발표 또는 GitHub 릴리스 표기 기준이며, SGLang의 패키지 업로드일과 GitHub 발표일은 구분했습니다.</em></p>
+<h2 id="2-llm-glm-54-754b">2. 신규 LLM: GLM-5.4 — 754B급 오픈웨이트 모델</h2>
+<p>Z.ai는 11월 23일 GLM-5.4를 처음 소개했고, 12월 23일 Hugging Face에 가중치를 공개했습니다. 최초 모델 소개일과 다운로드 가능한 가중치 공개일은 서로 다릅니다. 이번 주의 핵심 변화는 자체 인프라에 배포할 수 있는 공개 가중치가 제공됐다는 점입니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>전체 파라미터</td>
+<td>약 754B (비전 인코더 및 MTP 포함)</td>
+</tr>
+<tr>
+<td>활성 파라미터</td>
+<td>약 32B/토큰 (vLLM 배포 가이드 추정)</td>
+</tr>
+<tr>
+<td>최대 컨텍스트</td>
+<td>1,048,576 토큰(약 100만)</td>
+</tr>
+<tr>
+<td>최대 출력</td>
+<td>131,072 토큰(128K)</td>
+</tr>
+<tr>
+<td>아키텍처</td>
+<td>Loop Transformer + MoE</td>
+</tr>
+<tr>
+<td>가중치 정밀도</td>
+<td>MXFP8·블록 FP8·BF16</td>
+</tr>
+<tr>
+<td>입력</td>
+<td>텍스트·이미지·영상 (구현별 지원 범위 확인)</td>
+</tr>
+<tr>
+<td>활용</td>
+<td>코딩·추론·Agent</td>
+</tr>
+<tr>
+<td>배포 엔진</td>
+<td>vLLM·SGLang·TokenSpeed·Transformers</td>
+</tr>
+<tr>
+<td>라이선스</td>
+<td>Z.ai 자체 GLM-5.4 License</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="GLM-5.4 모델 사양" src="/assets/images/2026-12-28-llm-briefing/02-glm-model-specs.png" loading="lazy" decoding="async" /></figure>
+<p><em>출처: <a href="https://huggingface.co/zai-org/GLM-5.4" target="_blank" rel="noopener noreferrer">Z.ai 모델 카드</a>, <a href="https://docs.z.ai/guides/llm/glm-5.4" target="_blank" rel="noopener noreferrer">개발자 문서</a>, <a href="https://recipes.vllm.ai/zai-org/GLM-5.4" target="_blank" rel="noopener noreferrer">vLLM 배포 가이드</a>. 활성 파라미터는 공식 총 파라미터와 달리 배포 가이드의 근사치입니다.</em></p>
+<h3 id="loop-transformer">Loop Transformer의 의미</h3>
+<p>GLM-5.4의 디코더는 물리적으로 78개 레이어(초기 26개, 공유 코어 28개, 후반 24개)로 구성됩니다. 공유 코어를 동일 가중치로 두 번 실행하기 때문에 토큰당 실행 깊이는 106개 레이어가 됩니다.</p>
+<figure class="post-figure"><img alt="GLM-5.4 Loop Transformer 개념도" src="/assets/images/2026-12-28-llm-briefing/03-loop-transformer.png" loading="lazy" decoding="async" /></figure>
+<p><em>출처: <a href="https://www.sglang.io/blog/glm-5.4-day0-support" target="_blank" rel="noopener noreferrer">SGLang의 GLM-5.4 Day-0 지원 기술 설명</a>. 공유 가중치 재사용과 별도 연산 상태를 개념적으로 나타낸 그림입니다.</em></p>
+<p>가중치 수를 늘리지 않으면서 연산 깊이를 확대할 수 있지만, 추가 연산 및 KV cache 관리에 따른 지연시간·비용을 검증해야 합니다. Z.ai가 제시한 2T~3T급 모델에 준하는 능력은 개발사 주장으로, 독립 벤치마크 결과와 구분해야 합니다.</p>
+<h3 id="_1">상용 라이선스에서 달라진 점</h3>
+<p>GLM-5.4는 가중치를 공개했지만 범용 오픈소스 라이선스가 아닌 자체 라이선스를 적용합니다. 현재 공개 라이선스에는 MaaS(모델 서비스) 사업을 운영하는 라이선스 사용자 또는 계열사의 연속 12개월 합산 매출이 10억 달러(USD 1B)를 초과하면, 상용 사용 전 Z.ai의 보안 심사를 받아야 한다는 조건이 명시되어 있습니다.</p>
+<p>Hugging Face 커밋 이력에는 12월 23일 11:21 최초 등록 후 15:32 라이선스 갱신 기록이 있습니다. 초기 기준 100억 달러에서 10억 달러로 강화됐다는 공개 보도가 있으며, 현재 적용 기준은 최신 라이선스 전문에서 확인해야 합니다. 단순 제품 내 특정 기능에 모델을 넣거나 다른 사업자의 호스팅 모델 요청을 중계하는 형태는 MaaS 정의에서 제외되는 경우가 있으므로 사업 모델별 적용 여부를 검토해야 합니다.</p>
+<p><strong>제품·사업 시사점:</strong> 상용 어플라이언스 탑재, 모델 가중치 재배포, 고객 대상 추론 서비스의 권리·의무를 각각 검토하고, 배포 당시 라이선스 전문과 체크섬·리비전을 함께 보관하는 것이 좋습니다. 이 설명은 법률 의견이 아니라 제품 컴플라이언스 검토 항목입니다.</p>
+<p>공식·참고 자료:
+- <a href="https://z.ai/blog/glm-5.4" target="_blank" rel="noopener noreferrer">GLM-5.4 최초 소개</a>
+- <a href="https://huggingface.co/zai-org/GLM-5.4" target="_blank" rel="noopener noreferrer">GLM-5.4 가중치 및 모델 카드</a>
+- <a href="https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">최신 라이선스</a>
+- <a href="https://huggingface.co/zai-org/GLM-5.4/commits/main" target="_blank" rel="noopener noreferrer">라이선스 변경 이력</a>
+- <a href="https://tokenstead.ai/guides/glm-54-open-weights" target="_blank" rel="noopener noreferrer">초기 라이선스 변경 관련 보도</a></p>
+<h2 id="3">3. 추론·배포 소프트웨어</h2>
+<h3 id="vllm-0360">vLLM 0.36.0 정식 출시</h3>
+<p>12월 25일 공개된 vLLM 0.36.0은 1,055개 커밋과 427명의 기여자가 참여한 릴리스입니다. 직전 정식 버전 0.35.0은 12월 8일 공개됐습니다. 그렇기 때문에 아래 비교는 지난주 출시 대비가 아니라 직전 정식 버전 대비입니다.</p>
+<figure class="post-figure"><img alt="vLLM 직전 정식 버전과 이번 버전 비교" src="/assets/images/2026-12-28-llm-briefing/04-vllm-version-compare.png" loading="lazy" decoding="async" /></figure>
+<p><em>출처: vLLM GitHub Releases. CUDA 13.2·ROCm 10.1로의 기본 환경 전환은 0.35.0에서 이미 시작됐습니다.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>이번 버전의 주요 변화</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AMD 실행 환경</td>
+<td>ROCm 10.1 유지, PyTorch 2.14로 갱신</td>
+</tr>
+<tr>
+<td>NVIDIA 실행 환경</td>
+<td>CUDA 13.2 기반 유지</td>
+</tr>
+<tr>
+<td>Qwen4</td>
+<td>CUDA·ROCm·XPU 지원 확대 및 AMD 최적화</td>
+</tr>
+<tr>
+<td>Amazon Ergo</td>
+<td>AMD MI350X·MI355X 지원</td>
+</tr>
+<tr>
+<td>Inkling 2 Small</td>
+<td>ROCm 지원</td>
+</tr>
+<tr>
+<td>MoE LoRA</td>
+<td>Data Parallel 지원</td>
+</tr>
+<tr>
+<td>멀티모달</td>
+<td>Gemma 4 비전 처리 최적화</td>
+</tr>
+<tr>
+<td>음성 AI</td>
+<td>Cohere Transcribe 2.0 지원</td>
+</tr>
+<tr>
+<td>임베딩</td>
+<td>SigLIP2 NaFlex 지원</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="vLLM 0.36.0 주요 변화" src="/assets/images/2026-12-28-llm-briefing/05-vllm-changes.png" loading="lazy" decoding="async" /></figure>
+<p><em>출처: <a href="https://github.com/vllm-project/vllm/releases/tag/v0.36.0" target="_blank" rel="noopener noreferrer">vLLM 0.36.0 릴리스 노트</a>.</em></p>
+<p>Qwen4의 AMD 최적화와 Amazon Ergo의 MI350X·MI355X 지원이 정식 릴리스에 반영되었습니다. Amazon Ergo가 MI300X에서도 공식 지원된다고 해석할 수는 없습니다.</p>
+<p>MI300X의 일반 추론 엔진 호환성 검증을 위한 공식 이미지:</p>
+<pre><code class="language-bash">docker pull vllm/vllm-openai-rocm:v0.36.0
+</code></pre>
+<p>중요한 구분: GLM-5.4는 이 정식 vLLM 0.36.0 이미지에서 지원이 확인된 모델이 아닙니다. GLM-5.4 공식 vLLM 배포 가이드는 전용 프리뷰 이미지 또는 0.37.0 이상 개발 빌드를 요구하며, AMD의 검증 대상은 MI350X·MI355X입니다. MI300X 실행 가능성은 별도의 실험 과제입니다.</p>
+<p>공식 자료:
+- <a href="https://github.com/vllm-project/vllm/releases/tag/v0.35.0" target="_blank" rel="noopener noreferrer">vLLM 0.35.0</a>
+- <a href="https://github.com/vllm-project/vllm/releases/tag/v0.36.0" target="_blank" rel="noopener noreferrer">vLLM 0.36.0</a>
+- <a href="https://recipes.vllm.ai/zai-org/GLM-5.4" target="_blank" rel="noopener noreferrer">GLM-5.4 전용 vLLM 배포 가이드</a></p>
+<h3 id="sglang-101-amd">SGLang 1.0.1 — AMD 전용 이미지와 성능 개선</h3>
+<p>SGLang 1.0.1의 GitHub 릴리스 날짜는 12월 22일(UTC)입니다. PyPI의 1.0.1 배포 파일에는 12월 19일 업로드 날짜가 표시됩니다. 패키지 업로드일과 GitHub 정식 릴리스 발표일은 구분해야 합니다. 직전 GitHub 정식 버전 1.0.0은 12월 4일 공개됐습니다.</p>
+<p>이번 릴리스는 GPU 플랫폼별 Docker 저장소를 명확히 분리하고 Nightly Build와 정식 릴리스 저장소를 구분했습니다. NVIDIA의 기본 환경은 CUDA 13.4와 PyTorch 2.15 조합입니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>플랫폼</th>
+<th>신규 이미지</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVIDIA (CUDA 13.4)</td>
+<td>lmsysorg/sglang:v1.0.1</td>
+</tr>
+<tr>
+<td>AMD MI30x</td>
+<td>lmsysorg/sglang-rocm:v1.0.1-rocm10-mi30x</td>
+</tr>
+<tr>
+<td>AMD MI35x</td>
+<td>lmsysorg/sglang-rocm:v1.0.1-rocm10-mi35x</td>
+</tr>
+<tr>
+<td>Intel GPU</td>
+<td>lmsysorg/sglang-xpu:v1.0.1</td>
+</tr>
+<tr>
+<td>Intel CPU</td>
+<td>lmsysorg/sglang-cpu:v1.0.1-xeon</td>
+</tr>
+<tr>
+<td>Arm CPU</td>
+<td>lmsysorg/sglang-cpu:v1.0.1-arm64</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="SGLang 플랫폼별 배포 이미지" src="/assets/images/2026-12-28-llm-briefing/06-sglang-deploy-images.png" loading="lazy" decoding="async" /></figure>
+<p><em>출처: <a href="https://github.com/sgl-project/sglang/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">SGLang 1.0.1 릴리스 노트</a>.</em></p>
+<p>개발팀의 성능 개선 사례:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>모델·GPU</th>
+<th>작업 조건</th>
+<th>보고된 개선</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek-V4.1-Flash · MI355X</td>
+<td>128K 입력 Prefill</td>
+<td>약 2배</td>
+</tr>
+<tr>
+<td>Muse Spark Open · 8×H200</td>
+<td>다중 턴 에이전트 처리량</td>
+<td>1.8~2.2배</td>
+</tr>
+<tr>
+<td>Qwen3.6-27B · B300</td>
+<td>NVFP4 온라인 양자화 Decode</td>
+<td>1.8배</td>
+</tr>
+<tr>
+<td>GLM-5.3 · 8×B200</td>
+<td>8K 입력·1K 출력, 동시 64 (두 테스트)</td>
+<td>+10.8~19.4%</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="SGLang 개발팀 발표 성능 개선 사례 및 범위" src="/assets/images/2026-12-28-llm-briefing/07-sglang-performance.png" loading="lazy" decoding="async" /></figure>
+<p><em>기존 성능을 1배로 환산했습니다. 범위가 있는 두 항목은 상·하한을 함께 표시했습니다. 각 모델·GPU·정밀도·워크로드가 서로 다르므로 이 결과를 MI300X에 그대로 적용하거나 항목 간 우열로 해석하면 안 됩니다. 출처: <a href="https://github.com/sgl-project/sglang/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">SGLang 1.0.1 릴리스 노트</a>.</em></p>
+<p>MI300X 계열 전용 이미지를 사용하면 배포 표준화와 버전 관리가 쉬워집니다. 기존 운영 컨테이너는 유지하고 호스트 드라이버, GPU 커널, 모델 호환성, 장시간 안정성을 별도로 검증합니다.</p>
+<pre><code class="language-bash">docker pull lmsysorg/sglang-rocm:v1.0.1-rocm10-mi30x
+</code></pre>
+<p>GLM-5.4 Day-0 지원은 12월 23일 별도의 프리뷰 빌드 및 공식 배포 레시피로 발표됐습니다. 따라서 일반 SGLang 1.0.1 MI30x 이미지가 GLM-5.4까지 지원한다고 가정해서는 안 됩니다.</p>
+<p>공식 자료:
+- <a href="https://github.com/sgl-project/sglang/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">SGLang 1.0.0</a>
+- <a href="https://github.com/sgl-project/sglang/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">SGLang 1.0.1</a>
+- <a href="https://pypi.org/project/sglang/1.0.1/" target="_blank" rel="noopener noreferrer">SGLang 1.0.1 PyPI 파일</a>
+- <a href="https://www.sglang.io/blog/glm-5.4-day0-support" target="_blank" rel="noopener noreferrer">GLM-5.4 Day-0 발표</a>
+- <a href="https://docs.sglang.io/cookbook/autoregressive/GLM/GLM-5.4" target="_blank" rel="noopener noreferrer">GLM-5.4 배포 가이드</a></p>
+<h3 id="vllm-sglang">vLLM과 SGLang 비교</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>vLLM</th>
+<th>SGLang</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>직전 정식 릴리스</td>
+<td>0.35.0 (12/8)</td>
+<td>1.0.0 (12/4, GitHub)</td>
+</tr>
+<tr>
+<td>이번 정식 릴리스</td>
+<td>0.36.0 (12/25)</td>
+<td>1.0.1 (12/22, GitHub UTC)</td>
+</tr>
+<tr>
+<td>NVIDIA 환경</td>
+<td>CUDA 13.2</td>
+<td>CUDA 13.4 · PyTorch 2.15</td>
+</tr>
+<tr>
+<td>AMD 환경</td>
+<td>ROCm 10.1 · PyTorch 2.14</td>
+<td>ROCm 10 계열 이미지</td>
+</tr>
+<tr>
+<td>Qwen4 지원</td>
+<td>확대·AMD 최적화</td>
+<td>신규 모델 지원</td>
+</tr>
+<tr>
+<td>MI300X 이미지</td>
+<td>ROCm 공통</td>
+<td>MI30x 별도</td>
+</tr>
+<tr>
+<td>GLM-5.4</td>
+<td>별도 프리뷰 빌드·지원 GPU 확인</td>
+<td>별도 Day-0 빌드·지원 GPU 확인</td>
+</tr>
+<tr>
+<td>검증 우선순위</td>
+<td>매우 높음</td>
+<td>매우 높음</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="추론 엔진 비교" src="/assets/images/2026-12-28-llm-briefing/08-inference-engine-compare.png" loading="lazy" decoding="async" /></figure>
+<p><em>출처: 각 프로젝트 공식 릴리스 노트와 GLM-5.4 배포 가이드. PyTorch 요구 사항은 플랫폼별로 다를 수 있습니다.</em></p>
+<h2 id="4-gpu-ai-nvidia-ufm-enterprise">4. GPU 및 AI 인프라 보안: NVIDIA UFM Enterprise</h2>
+<p>12월 22일 NVIDIA는 InfiniBand 플랫폼용 Unified Fabric Manager(UFM) Enterprise 보안 업데이트를 발표했습니다. SHARP_AM 구성요소에 영향을 주는 두 취약점이 포함됐습니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>CVE-2026-47607</th>
+<th>CVE-2026-47608</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CVSS v3.1</td>
+<td>9.0</td>
+<td>8.0</td>
+</tr>
+<tr>
+<td>위험도</td>
+<td>Critical</td>
+<td>High</td>
+</tr>
+<tr>
+<td>영향</td>
+<td>코드 실행</td>
+<td>데이터 변조 및 코드 실행</td>
+</tr>
+<tr>
+<td>대상</td>
+<td>UFM Enterprise</td>
+<td>UFM Enterprise</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="NVIDIA UFM Enterprise 보안 공지" src="/assets/images/2026-12-28-llm-briefing/09-ufm-vulnerability.png" loading="lazy" decoding="async" /></figure>
+<p><em>출처: <a href="https://github.com/NVIDIA/product-security/blob/main/2026/5864/5864.md" target="_blank" rel="noopener noreferrer">NVIDIA Security Bulletin 5864</a>.</em></p>
+<p>두 CVE에 대해 공지된 업데이트 버전은 다음과 같습니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>제품·지원 계열</th>
+<th>영향 버전</th>
+<th>업데이트 버전</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UFM Enterprise GA</td>
+<td>6.25.0 이하</td>
+<td>6.25.1</td>
+</tr>
+<tr>
+<td>UFM Enterprise Appliance GA</td>
+<td>1.16.0 이하</td>
+<td>1.16.1</td>
+</tr>
+<tr>
+<td>UFM XDR Appliance GA</td>
+<td>2.5.0 이하</td>
+<td>2.5.1</td>
+</tr>
+<tr>
+<td>UFM Enterprise LTS 2025</td>
+<td>6.23.29 이하</td>
+<td>6.23.30</td>
+</tr>
+<tr>
+<td>UFM Enterprise Appliance LTS 2025</td>
+<td>1.14.29 이하</td>
+<td>1.14.30</td>
+</tr>
+<tr>
+<td>UFM XDR Appliance LTS 2025</td>
+<td>2.3.29 이하</td>
+<td>2.3.30</td>
+</tr>
+<tr>
+<td>LTS 2023·2024</td>
+<td>SHARP를 명시적으로 활성화한 버전</td>
+<td>해당 LTS 패치 없음; 적용 가능한 LTS 2025로 전환 검토</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="NVIDIA UFM 패치 버전" src="/assets/images/2026-12-28-llm-briefing/09b-ufm-patched-version.png" loading="lazy" decoding="async" /></figure>
+<p><em>출처: NVIDIA Security Bulletin 5864의 Security Updates 표. 실제 적용 전 제품·지원 계열과 구성 조건을 대조해야 합니다.</em></p>
+<p>폐쇄망 AI 시스템도 내부 연산 노드와 네트워크 관리 제품의 공격 표면을 관리해야 합니다. AMD 기반 시스템이라도 NVIDIA UFM을 함께 사용하면 점검 대상일 수 있습니다. 제품화 단계에서 SBOM, CVE 관리, 격리 환경의 패치 배포 및 적용 검증, 롤백 체계를 준비하는 것이 중요합니다.</p>
+<p>공식 자료: <a href="https://github.com/NVIDIA/product-security/blob/main/2026/5864/5864.md" target="_blank" rel="noopener noreferrer">NVIDIA 보안 공지 원문</a></p>
+<h2 id="5-mi300x-8gpu">5. MI300X 8GPU의 모델 수용 가능성</h2>
+<p>AMD MI300X 192GB 8장 구성의 명목상 총 HBM은 1,536GB입니다. 모델 파라미터와 정밀도에 따른 단순 가중치 용량을 비교해 보겠습니다. 비교 모델의 아래 숫자는 이론적 파라미터 계산이며, 실제 체크포인트 크기나 구동 실측값이 아닙니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th style="text-align: right;">이론상 가중치</th>
+<th style="text-align: right;">총 1,536GB 기준 잔여</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mistral 5 Nano · FP8</td>
+<td style="text-align: right;">95GB</td>
+<td style="text-align: right;">1,441GB</td>
+</tr>
+<tr>
+<td>Hydra 1 Flash · FP8</td>
+<td style="text-align: right;">321GB</td>
+<td style="text-align: right;">1,215GB</td>
+</tr>
+<tr>
+<td>Mistral 5 Flash · FP8</td>
+<td style="text-align: right;">422GB</td>
+<td style="text-align: right;">1,114GB</td>
+</tr>
+<tr>
+<td>GLM-5.4 · FP8</td>
+<td style="text-align: right;">754GB</td>
+<td style="text-align: right;">782GB</td>
+</tr>
+<tr>
+<td>GLM-5.4 · BF16</td>
+<td style="text-align: right;">1,508GB</td>
+<td style="text-align: right;">28GB</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="MI300X 8GPU 모델별 이론적 가중치 용량 및 잔여 HBM" src="/assets/images/2026-12-28-llm-briefing/10-mi300x-hbm-capacity.png" loading="lazy" decoding="async" /></figure>
+<p><em>이론값: 파라미터 수에 따른 정밀도별 단순 계산. 양자화 스케일, 파일·런타임 오버헤드, KV Cache, GPU별 불균형 등을 별도로 고려해야 합니다.</em></p>
+<h3 id="_2">실제 체크포인트는 얼마나 큰가?</h3>
+<p>GLM-5.4는 공식 저장소에 세 가지 정밀도 구성을 제공합니다. 아래는 공식 Hugging Face 저장소에 표시된 반올림 파일 크기와 8GPU·95% 설정(1,459.2GB)에서 단순 차감한 계획용 잔여 용량입니다. 디스크 다운로드 용량과 실제 GPU에 올라가는 메모리는 동일하지 않습니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>공식 체크포인트</th>
+<th style="text-align: right;">저장소 표시 크기(약)</th>
+<th style="text-align: right;">8GPU·95% 단순 잔여(약)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MXFP8 (GLM-5.4)</td>
+<td style="text-align: right;">780GB</td>
+<td style="text-align: right;">679.2GB</td>
+</tr>
+<tr>
+<td>블록 FP8 (GLM-5.4-FP8)</td>
+<td style="text-align: right;">757GB</td>
+<td style="text-align: right;">702.2GB</td>
+</tr>
+<tr>
+<td>BF16 (GLM-5.4-BF16)</td>
+<td style="text-align: right;">1,508GB</td>
+<td style="text-align: right;">-48.8GB</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="공식 체크포인트 크기와 8GPU 명목 여유 비교" src="/assets/images/2026-12-28-llm-briefing/10b-glm-checkpoint.png" loading="lazy" decoding="async" /></figure>
+<p><em>출처: <a href="https://huggingface.co/zai-org/GLM-5.4/tree/main" target="_blank" rel="noopener noreferrer">MXFP8 저장소</a>, <a href="https://huggingface.co/zai-org/GLM-5.4-FP8/tree/main" target="_blank" rel="noopener noreferrer">FP8 저장소</a>, <a href="https://huggingface.co/zai-org/GLM-5.4-BF16/tree/main" target="_blank" rel="noopener noreferrer">BF16 저장소</a>. BF16 공식 목록은 1.51TB로 표시하며, 상세 가중치 용량 1,507.99GB를 반올림했습니다.</em></p>
+<p>공식 SGLang 가이드에 따르면 8×H200의 특정 FP8 구성에서 GPU HBM 내 활성 컨텍스트는 약 256K~320K 수준입니다. 100만 토큰의 최대 컨텍스트 사양과 실제 GPU에서 동시에 수용 가능한 컨텍스트 길이는 다른 개념입니다. 호스트 캐시 활용이나 더 큰 HBM, 멀티 노드 등 별도 구성이 필요할 수 있습니다. 이 수치는 H200의 검증된 특정 조건이고, MI300X의 실측 결과가 아닙니다.</p>
+<p>더욱 중요하게도, GLM-5.4 공식 vLLM ROCm 레시피는 MI350X·MI355X를 대상으로 합니다. MI300X에서 FP8 가중치가 이론상 수용되더라도, 직접 실행 가능한지와 안정적인 서비스 운영이 가능한지는 확인되지 않았습니다.</p>
+<p><a href="https://docs.sglang.io/cookbook/autoregressive/GLM/GLM-5.4" target="_blank" rel="noopener noreferrer">공식 SGLang GLM-5.4 배포 가이드</a> · <a href="https://recipes.vllm.ai/zai-org/GLM-5.4" target="_blank" rel="noopener noreferrer">공식 vLLM GLM-5.4 레시피</a></p>
+<h3 id="glm-54">GLM-5.4 구동 가능성 계산</h3>
+<p>기준: GPU당 HBM 192GB, FP8 가중치 754GB(이론값), GPU Memory Utilization 95%.</p>
+<ul>
+<li>가용 HBM = GPU 수 × 192GB × 사용률</li>
+<li>이론상 가중치 = 754 × 파라미터당 바이트 수(GB): BF16 1,508GB, FP8 754GB, 가상 INT4 377GB</li>
+<li>이론상 잔여 HBM = 가용 HBM − 이론상 가중치</li>
+</ul>
+<figure class="post-figure"><img alt="GLM-5.4 계산기 기본 조건: 8GPU·FP8·95%" src="/assets/images/2026-12-28-llm-briefing/11-glm-calculator.png" loading="lazy" decoding="async" /></figure>
+<p><em>기본 조건의 이론상 잔여 HBM은 705.2GB입니다. 실제 FP8 파일 크기 757GB를 단순 반영하면 702.2GB이며, 추가 런타임 소요분은 별도입니다.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>GPU 수</th>
+<th>사용률</th>
+<th style="text-align: right;">가용 HBM</th>
+<th style="text-align: right;">BF16 잔여</th>
+<th style="text-align: right;">FP8 잔여</th>
+<th style="text-align: right;">INT4 잔여</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>70%</td>
+<td style="text-align: right;">134.4</td>
+<td style="text-align: right;">-1,373.6</td>
+<td style="text-align: right;">-619.6</td>
+<td style="text-align: right;">-242.6</td>
+</tr>
+<tr>
+<td>1</td>
+<td>95%</td>
+<td style="text-align: right;">182.4</td>
+<td style="text-align: right;">-1,325.6</td>
+<td style="text-align: right;">-571.6</td>
+<td style="text-align: right;">-194.6</td>
+</tr>
+<tr>
+<td>1</td>
+<td>100%</td>
+<td style="text-align: right;">192.0</td>
+<td style="text-align: right;">-1,316.0</td>
+<td style="text-align: right;">-562.0</td>
+<td style="text-align: right;">-185.0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>70%</td>
+<td style="text-align: right;">268.8</td>
+<td style="text-align: right;">-1,239.2</td>
+<td style="text-align: right;">-485.2</td>
+<td style="text-align: right;">-108.2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>95%</td>
+<td style="text-align: right;">364.8</td>
+<td style="text-align: right;">-1,143.2</td>
+<td style="text-align: right;">-389.2</td>
+<td style="text-align: right;">-12.2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>100%</td>
+<td style="text-align: right;">384.0</td>
+<td style="text-align: right;">-1,124.0</td>
+<td style="text-align: right;">-370.0</td>
+<td style="text-align: right;">7.0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>70%</td>
+<td style="text-align: right;">537.6</td>
+<td style="text-align: right;">-970.4</td>
+<td style="text-align: right;">-216.4</td>
+<td style="text-align: right;">160.6</td>
+</tr>
+<tr>
+<td>4</td>
+<td>95%</td>
+<td style="text-align: right;">729.6</td>
+<td style="text-align: right;">-778.4</td>
+<td style="text-align: right;">-24.4</td>
+<td style="text-align: right;">352.6</td>
+</tr>
+<tr>
+<td>4</td>
+<td>100%</td>
+<td style="text-align: right;">768.0</td>
+<td style="text-align: right;">-740.0</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">391.0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>70%</td>
+<td style="text-align: right;">1,075.2</td>
+<td style="text-align: right;">-432.8</td>
+<td style="text-align: right;">321.2</td>
+<td style="text-align: right;">698.2</td>
+</tr>
+<tr>
+<td>8</td>
+<td>95%</td>
+<td style="text-align: right;">1,459.2</td>
+<td style="text-align: right;">-48.8</td>
+<td style="text-align: right;">705.2</td>
+<td style="text-align: right;">1,082.2</td>
+</tr>
+<tr>
+<td>8</td>
+<td>100%</td>
+<td style="text-align: right;">1,536.0</td>
+<td style="text-align: right;">28.0</td>
+<td style="text-align: right;">782.0</td>
+<td style="text-align: right;">1,159.0</td>
+</tr>
+<tr>
+<td>16</td>
+<td>70%</td>
+<td style="text-align: right;">2,150.4</td>
+<td style="text-align: right;">642.4</td>
+<td style="text-align: right;">1,396.4</td>
+<td style="text-align: right;">1,773.4</td>
+</tr>
+<tr>
+<td>16</td>
+<td>95%</td>
+<td style="text-align: right;">2,918.4</td>
+<td style="text-align: right;">1,410.4</td>
+<td style="text-align: right;">2,164.4</td>
+<td style="text-align: right;">2,541.4</td>
+</tr>
+<tr>
+<td>16</td>
+<td>100%</td>
+<td style="text-align: right;">3,072.0</td>
+<td style="text-align: right;">1,564.0</td>
+<td style="text-align: right;">2,318.0</td>
+<td style="text-align: right;">2,695.0</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="GLM-5.4 조건별 이론상 잔여 HBM (GB)" src="/assets/images/2026-12-28-llm-briefing/12-glm-calculator-conditions.png" loading="lazy" decoding="async" /></figure>
+<p><em>단위 GB. 음수는 가정상 가중치 수용 공간 부족을 뜻합니다. 사용률 70%·95%·100%의 대표 조건이며, 100%는 산술 비교를 위한 값일 뿐 운영 권장값이 아닙니다. INT4는 가상의 0.5바이트 계산으로, 공식 체크포인트 또는 MI300X 지원을 의미하지 않습니다.</em></p>
+<p><strong>판단:</strong> 8GPU·95% 설정의 BF16은 가중치만으로 가용량을 초과합니다. FP8 계열은 메모리 관점에서 검토할 가치가 있으나 MI300X 호환성과 KV cache, 추론 처리량, 장애 상황을 실측하기 전에는 제품 지원 여부를 확정할 수 없습니다. 위 계산은 명목상 GB 기준으로 통일한 기획용 계산이며, 실제 GPU 도구의 GiB 표시와 혼용하지 않아야 합니다.</p>
+<h2 id="6">6. 가격·기업 도입·하드웨어 시장</h2>
+<p>이번 조사 범위에서는 사업 전략을 바꿀 만한 주요 신규 GPU 발표, 주요 OEM 공식 공급 가격 변경, 검증 가능한 신규 기업 구축 사례가 확인되지 않았습니다. ‘변화 없음’은 해당 조사 범위에서 주요 변화가 발견되지 않았다는 의미이며, 시장 전체에 변화가 없다는 뜻은 아닙니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>조사 대상</th>
+<th>지난주 대비</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVIDIA 신규 학습·추론 GPU</td>
+<td>변화 없음</td>
+</tr>
+<tr>
+<td>AMD Instinct 신규 GPU</td>
+<td>변화 없음</td>
+</tr>
+<tr>
+<td>AMD Helios·Helion 공급가격</td>
+<td>미확인</td>
+</tr>
+<tr>
+<td>NVIDIA Vera Rubin 온프레미스 가격</td>
+<td>미확인</td>
+</tr>
+<tr>
+<td>Dell AI Factory 신규 구성</td>
+<td>주요 변화 없음</td>
+</tr>
+<tr>
+<td>HPE Private Cloud AI</td>
+<td>주요 변화 없음</td>
+</tr>
+<tr>
+<td>Lenovo·Supermicro 공식 가격</td>
+<td>변화 없음</td>
+</tr>
+<tr>
+<td>신규 기업 온프레미스 운영 사례</td>
+<td>검증 가능한 주요 사례 미확인</td>
+</tr>
+<tr>
+<td>Mistral 5 API 가격</td>
+<td>신규 변경 미확인</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="가격·기업 도입·하드웨어 시장" src="/assets/images/2026-12-28-llm-briefing/13-market-trends.png" loading="lazy" decoding="async" /></figure>
+<p><em>GLM-5.4 가중치 공개는 모델 공급 방식의 변화이며, GPU 가격 또는 API 가격 인하를 의미하지 않습니다.</em></p>
+<p>공식 추적 자료:
+- <a href="https://newsroom.amd.com/" target="_blank" rel="noopener noreferrer">AMD Newsroom</a>
+- <a href="https://nvidianews.nvidia.com/" target="_blank" rel="noopener noreferrer">NVIDIA Newsroom</a>
+- <a href="https://www.hpe.com/us/en/newsroom.html" target="_blank" rel="noopener noreferrer">HPE Newsroom</a></p>
+<h2 id="7">7. 이번 주 제품 개발 우선순위 및 권장 벤치마크</h2>
+<p>온프레미스 AI 어플라이언스의 관점에서 신규 하드웨어 구입보다 우선 기존 GPU에서 추론 엔진의 안정성, 성능 및 모델 호환성을 검증하는 것이 합리적입니다. 아래는 확인된 우선순위 6개를 보존한 후 이번 팩트체크에서 확인한 사항을 별도 추가한 실무 검증 계획입니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>검증 과제</th>
+<th>우선순위</th>
+<th>검증 목표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vLLM 0.36.0 ROCm 10.1 구동 검증</td>
+<td>최우선</td>
+<td>MI300X 환경에서 정식 이미지 일반 모델 구동</td>
+</tr>
+<tr>
+<td>SGLang 1.0.1 MI30x 이미지 구동 검증</td>
+<td>최우선</td>
+<td>플랫폼별 이미지와 장시간 안정성 확인</td>
+</tr>
+<tr>
+<td>Qwen4-35B-A3B MI300X 성능 측정</td>
+<td>최우선</td>
+<td>기존 모델 대비 처리량·지연·품질 측정</td>
+</tr>
+<tr>
+<td>GLM-5.4 FP8 계열 구동 검증</td>
+<td>높음</td>
+<td>지원 GPU·프리뷰 엔진으로 우선 확인; MI300X 별도 실험</td>
+</tr>
+<tr>
+<td>GLM-5.4 상용·재배포 라이선스 검토</td>
+<td>높음</td>
+<td>개정 라이선스 보관 및 제품 형태별 적용 검토</td>
+</tr>
+<tr>
+<td>ROCm 7.2와 10.x 운영 환경 비교</td>
+<td>높음</td>
+<td>드라이버·커널·통신 및 운영 안정성</td>
+</tr>
+<tr>
+<td>추가: UFM 보안 업데이트 검증</td>
+<td>적용 환경 우선</td>
+<td>적용 제품 및 패치 버전 확인, 롤백 계획</td>
+</tr>
+<tr>
+<td>추가: GLM-5.4 실제 메모리·긴 컨텍스트 검증</td>
+<td>높음</td>
+<td>정밀도별 체크포인트 크기, KV cache 및 지원 GPU 확인</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="제품 개발 우선순위" src="/assets/images/2026-12-28-llm-briefing/14-development-priorities.png" loading="lazy" decoding="async" /></figure>
+<p><em>기존 보고서에서 확인된 6개 과제에 공식 자료 기반의 추가 검증 2개를 별도 표시했습니다.</em></p>
+<h3 id="_3">권장 벤치마크 구성 (보완 분석)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>권장 비교 조건</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>하드웨어</td>
+<td>MI300X 192GB × 8; GLM-5.4는 공식 지원 GPU에서 별도 기준 측정</td>
+</tr>
+<tr>
+<td>추론 엔진</td>
+<td>vLLM 0.35.0·0.36.0, SGLang 1.0.1; GLM-5.4 전용 프리뷰</td>
+</tr>
+<tr>
+<td>기준 모델</td>
+<td>Qwen3.5-27B, Qwen4-35B-A3B; GLM-5.4 FP8 계열은 별도 지원 확인</td>
+</tr>
+<tr>
+<td>입력·출력</td>
+<td>1K/1K, 8K/1K, 32K 이상 긴 입력; 실제 업무 요청도 혼합</td>
+</tr>
+<tr>
+<td>동시 요청</td>
+<td>1·16·64·128·256 등 단계적으로 증가</td>
+</tr>
+<tr>
+<td>측정 항목</td>
+<td>TTFT, TPOT, P50/P95 지연시간, 전체·사용자당 토큰 처리량</td>
+</tr>
+<tr>
+<td>메모리·안정성</td>
+<td>모델 로딩, GPU별 HBM/KV Cache, OOM, 오류율, 장시간 부하</td>
+</tr>
+<tr>
+<td>평가 원칙</td>
+<td>동일 모델·정밀도·워크로드 비교, 성공률/출력 품질 병기</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="권장 벤치마크 비교 조건" src="/assets/images/2026-12-28-llm-briefing/15-recommended-benchmarks.png" loading="lazy" decoding="async" /></figure>
+<p><em>본 표는 실무 검증 설계 제안으로 실제 성능 측정 결과가 아닙니다. 미지원 조합은 실행하지 않고 별도 기록하며, 기존 운영 컨테이너와 분리된 테스트 환경에서 진행합니다.</em></p>
+<h2 id="8-2026">8. 2026년 연말 사업 전략 판단 (보완 분석)</h2>
+<p>이번 주 공개 자료를 종합하면, 제품 전략의 중심은 다음 세 축에 두는 것이 좋습니다.</p>
+<ol>
+<li><strong>기존 MI300X 플랫폼의 수명 연장과 소프트웨어 표준화:</strong> 신규 GPU 도입 전에 ROCm 기반 정식 이미지와 배포 자동화를 검증하고, 모델별로 실제 성능·품질·운영비용을 비교합니다.</li>
+<li><strong>대형 Agent 모델의 제품군 분리:</strong> 754B급 GLM-5.4는 가중치가 수용될 가능성과 공식 실행 지원을 구분합니다. 기존 중형 모델 서비스와 고용량 전문형 모델을 서로 다른 제품 옵션으로 검토합니다.</li>
+<li><strong>엔터프라이즈 적합성:</strong> 안정성, 보안 공지 대응, SBOM·라이선스 보존, 오프라인 패치 및 롤백 등 운영 기능을 하드웨어 성능과 동등한 제품 경쟁력으로 관리합니다.</li>
+</ol>
+<p><strong>이번 주 결론:</strong> GLM-5.4 공개 가중치는 새로운 제품 기회이고, vLLM·SGLang 정식 릴리스는 기존 AMD GPU 활용도를 높일 수 있는 기반입니다. 다만 아직 미검증된 GLM-5.4·MI300X 조합을 제품 기능으로 확정하기보다는 공식 지원 환경의 기준 성능과 실제 MI300X 실험 결과를 확보한 뒤 사업 판단을 내리는 것이 적절합니다.</p>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#온프레미스LLM</span><span class="tag">#AI어플라이언스</span><span class="tag">#LLM</span><span class="tag">#GLM</span><span class="tag">#GLM54</span><span class="tag">#vLLM</span><span class="tag">#SGLang</span><span class="tag">#AMD</span><span class="tag">#MI300X</span><span class="tag">#ROCm</span><span class="tag">#기업용AI</span><span class="tag">#AI인프라</span><span class="tag">#GPU</span><span class="tag">#추론엔진</span><span class="tag">#모델배포</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2026-12-28-kakao-cloud-admin-takeover/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">카카오클라우드 관리자 계정 탈취, 고객사는 접근 키부터 바꾸세요</span></a>
+<a class="post-nav-link next" href="/posts/2026-12-28-papercut-zeroday/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">출력 관리 서버 PaperCut 긴급 패치 공개, 26.0.8이나 25.0.15로 올리세요</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/ai/">AI 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2026 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

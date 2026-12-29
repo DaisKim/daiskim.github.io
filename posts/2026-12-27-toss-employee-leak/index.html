@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>토스 임직원 정보 유출, 보안 업체가 뚫리면 생기는 일 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="회사를 지키려고 쓰던 보안 솔루션이 오히려 해킹 통로가 됐습니다. 토스가 이용하던 외부 보안 업체가 해킹되면서, 토스 계열사와 제휴사 임직원의 개인정보가 유출됐습니다. 언론은 대상자가 4,507명이라고 보도했습니다.">
+<meta name="keywords" content="토스, 나이트폴, 개인정보유출, 공급망공격, 정보보안, 보안뉴스">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2026-12-27-toss-employee-leak/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="토스 임직원 정보 유출, 보안 업체가 뚫리면 생기는 일">
+<meta property="og:description" content="회사를 지키려고 쓰던 보안 솔루션이 오히려 해킹 통로가 됐습니다. 토스가 이용하던 외부 보안 업체가 해킹되면서, 토스 계열사와 제휴사 임직원의 개인정보가 유출됐습니다. 언론은 대상자가 4,507명이라고 보도했습니다.">
+<meta property="og:url" content="https://daiskim.github.io/posts/2026-12-27-toss-employee-leak/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2026-12-27T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="토스">
+<meta property="article:tag" content="나이트폴">
+<meta property="article:tag" content="개인정보유출">
+<meta property="article:tag" content="공급망공격">
+<meta property="article:tag" content="정보보안">
+<meta property="article:tag" content="보안뉴스">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="토스 임직원 정보 유출, 보안 업체가 뚫리면 생기는 일">
+<meta name="twitter:description" content="회사를 지키려고 쓰던 보안 솔루션이 오히려 해킹 통로가 됐습니다. 토스가 이용하던 외부 보안 업체가 해킹되면서, 토스 계열사와 제휴사 임직원의 개인정보가 유출됐습니다. 언론은 대상자가 4,507명이라고 보도했습니다.">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "토스 임직원 정보 유출, 보안 업체가 뚫리면 생기는 일", "description": "회사를 지키려고 쓰던 보안 솔루션이 오히려 해킹 통로가 됐습니다. 토스가 이용하던 외부 보안 업체가 해킹되면서, 토스 계열사와 제휴사 임직원의 개인정보가 유출됐습니다. 언론은 대상자가 4,507명이라고 보도했습니다.", "datePublished": "2026-12-27T09:00:00+09:00", "dateModified": "2026-12-28T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-27-toss-employee-leak/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-27-toss-employee-leak/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["토스", "나이트폴", "개인정보유출", "공급망공격", "정보보안", "보안뉴스"], "wordCount": 993, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2026-12-27">2026년 12월 27일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 2분 읽기</span>
+      <span class="post-updated">최종 수정 2026년 12월 28일</span>
+    </div>
+    <h1 class="post-title">토스 임직원 정보 유출, 보안 업체가 뚫리면 생기는 일</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">무슨 일이 있었나</a></li><li><a href="#_2">어떤 정보가 유출됐나</a></li><li><a href="#_3">왜 중요한가</a></li><li><a href="#_4">기업 담당자가 지금 할 일</a></li><li><a href="#_5">일반 이용자는</a></li><li><a href="#_6">한 줄 정리</a></li><li><a href="#_7">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>회사를 지키려고 쓰던 보안 솔루션이 오히려 해킹 통로가 됐습니다. 토스가 이용하던 외부 보안 업체가 해킹되면서, 토스 계열사와 제휴사 임직원의 개인정보가 유출됐습니다. 언론은 대상자가 4,507명이라고 보도했습니다.</p>
+<p>기준일: 2026년 12월 28일. 조사가 진행 중이라 피해 규모와 유출 항목은 달라질 수 있습니다.</p>
+<p>정정(12월 28일): 유출 항목을 토스 공식 안내에 맞춰 나누어 적고, 인원수의 출처와 회사 대응을 보완했습니다.</p>
+<h2 id="_1">무슨 일이 있었나</h2>
+<ul>
+<li>언론은 해킹된 업체를 미국 보안 기업 나이트폴 AI(Nightfall AI)로 보도했습니다. 토스 공지에는 업체명과 인원수가 없습니다.</li>
+<li>공격자는 토스가 이 업체에 발급한 접근 키를 훔쳤습니다.</li>
+<li>12월 24일 오전 4시 47분부터 9시 30분까지 토스의 사내 업무 도구에 무단으로 접근했습니다.</li>
+<li>토스는 같은 날 오후 5시 2분 업체의 공지를 받고 사고를 알았습니다.</li>
+<li>토스는 해당 솔루션의 연동을 끊고, 유출된 키를 폐기하고, 의심 IP를 차단했습니다. 개인정보보호위원회와 한국인터넷진흥원(KISA)에도 신고했습니다.</li>
+</ul>
+<h2 id="_2">어떤 정보가 유출됐나</h2>
+<p>토스 공지에 적힌 항목은 다음과 같으며, 사람마다 다를 수 있습니다.</p>
+<ul>
+<li>토스 계열사 임직원: 이름, 회사명, 회사 이메일, 프로필 사진, 내부관리번호</li>
+<li>제휴업체 임직원: 이름, 회사명, 회사 이메일, 프로필 사진, 계정 아이디</li>
+</ul>
+<p>이와 별도로, 일부 피해자가 받은 개별 통지에는 휴대전화번호와 개인 이메일도 있었다고 보도됐습니다. 토스 공지에는 없는 내용입니다.</p>
+<p>토스는 앱과 금융 서비스 시스템이 침해된 정황은 현재까지 확인되지 않았다고 설명했습니다. 피해 범위는 아직 파악 중입니다.</p>
+<h2 id="_3">왜 중요한가</h2>
+<p>우리 회사의 보안이 튼튼해도, 외부 업체에 맡긴 열쇠가 털리면 문이 열립니다. 이런 방식을 공급망 공격이라고 합니다.</p>
+<h2 id="_4">기업 담당자가 지금 할 일</h2>
+<ol>
+<li>외부 업체에 발급한 접근 키와 연동 목록을 모두 적어 봅니다.</li>
+<li>꼭 필요한 권한만 남기고, 접속할 수 있는 IP를 제한합니다. IP 제한만으로는 충분하지 않습니다.</li>
+<li>가능하면 짧은 시간만 쓸 수 있는 임시 키로 바꿉니다. 쓰지 않는 키는 폐기하고, 나머지는 주기적으로 교체합니다.</li>
+<li>사고가 나면 키를 바로 폐기할 수 있는 절차를 만들어 둡니다.</li>
+<li>접속 기록을 남기고, 새벽 시간 접속이나 대량 조회에 알림을 겁니다.</li>
+</ol>
+<h2 id="_5">일반 이용자는</h2>
+<p>토스나 회사를 사칭한 문자와 전화를 조심하세요. 비밀번호나 인증번호를 묻는다면 응하지 마세요.</p>
+<h2 id="_6">한 줄 정리</h2>
+<p>외부 업체에 준 접근 키도 우리 회사의 열쇠입니다. 누가 어떤 키를 갖고 있는지부터 확인하세요.</p>
+<h2 id="_7">출처</h2>
+<ul>
+<li><a href="https://toss.im/notices/26426" target="_blank" rel="noopener noreferrer">토스 공식 안내</a></li>
+<li><a href="https://www.etnews.com/20261227000138" target="_blank" rel="noopener noreferrer">전자신문</a></li>
+<li><a href="https://www.boannews.com/news/articleView.html?idxno=148253" target="_blank" rel="noopener noreferrer">보안뉴스</a></li>
+<li><a href="https://www.sidae.com/article/2026122716091858588" target="_blank" rel="noopener noreferrer">시대</a></li>
+<li><a href="https://www.dailysecu.com/news/articleView.html?idxno=210519" target="_blank" rel="noopener noreferrer">데일리시큐</a></li>
+<li><a href="https://www.topstarnews.net/news/articleView.html?idxno=16311048" target="_blank" rel="noopener noreferrer">톱스타뉴스</a></li>
+</ul>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#토스</span><span class="tag">#나이트폴</span><span class="tag">#개인정보유출</span><span class="tag">#공급망공격</span><span class="tag">#정보보안</span><span class="tag">#보안뉴스</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2026-12-27-ios-27-3-1-update/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">아이폰 iOS 27.3.1 업데이트, 미루지 말아야 하는 이유</span></a>
+<a class="post-nav-link next" href="/posts/2026-12-27-windows-smb-unpatched/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">윈도우 파일 공유 취약점, 패치가 없는 지금 할 일</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2026 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

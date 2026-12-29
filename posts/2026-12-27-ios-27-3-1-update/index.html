@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아이폰 iOS 27.3.1 업데이트, 미루지 말아야 하는 이유 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="애플(Apple)이 12월 21일(현지시간) iOS 27.3.1과 iPadOS 27.3.1을 배포했습니다. 이번에 고친 결함 가운데 하나는 이미 실제 공격에 쓰였을 가능성이 있습니다.">
+<meta name="keywords" content="아이폰업데이트, iOS2731, 애플, 제로데이, 아이패드, 정보보안, 보안뉴스">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2026-12-27-ios-27-3-1-update/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="아이폰 iOS 27.3.1 업데이트, 미루지 말아야 하는 이유">
+<meta property="og:description" content="애플(Apple)이 12월 21일(현지시간) iOS 27.3.1과 iPadOS 27.3.1을 배포했습니다. 이번에 고친 결함 가운데 하나는 이미 실제 공격에 쓰였을 가능성이 있습니다.">
+<meta property="og:url" content="https://daiskim.github.io/posts/2026-12-27-ios-27-3-1-update/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2026-12-27T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="아이폰업데이트">
+<meta property="article:tag" content="iOS2731">
+<meta property="article:tag" content="애플">
+<meta property="article:tag" content="제로데이">
+<meta property="article:tag" content="아이패드">
+<meta property="article:tag" content="정보보안">
+<meta property="article:tag" content="보안뉴스">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="아이폰 iOS 27.3.1 업데이트, 미루지 말아야 하는 이유">
+<meta name="twitter:description" content="애플(Apple)이 12월 21일(현지시간) iOS 27.3.1과 iPadOS 27.3.1을 배포했습니다. 이번에 고친 결함 가운데 하나는 이미 실제 공격에 쓰였을 가능성이 있습니다.">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "아이폰 iOS 27.3.1 업데이트, 미루지 말아야 하는 이유", "description": "애플(Apple)이 12월 21일(현지시간) iOS 27.3.1과 iPadOS 27.3.1을 배포했습니다. 이번에 고친 결함 가운데 하나는 이미 실제 공격에 쓰였을 가능성이 있습니다.", "datePublished": "2026-12-27T09:00:00+09:00", "dateModified": "2026-12-28T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-27-ios-27-3-1-update/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-27-ios-27-3-1-update/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["아이폰업데이트", "iOS2731", "애플", "제로데이", "아이패드", "정보보안", "보안뉴스"], "wordCount": 1072, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2026-12-27">2026년 12월 27일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 3분 읽기</span>
+      <span class="post-updated">최종 수정 2026년 12월 28일</span>
+    </div>
+    <h1 class="post-title">아이폰 iOS 27.3.1 업데이트, 미루지 말아야 하는 이유</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">무엇이 고쳐졌나</a></li><li><a href="#_2">얼마나 위험한가</a></li><li><a href="#_3">업데이트 대상</a></li><li><a href="#_4">일반 이용자가 지금 할 일</a></li><li><a href="#_5">기업 담당자가 지금 할 일</a></li><li><a href="#_6">한 줄 정리</a></li><li><a href="#_7">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>애플(Apple)이 12월 21일(현지시간) iOS 27.3.1과 iPadOS 27.3.1을 배포했습니다. 이번에 고친 결함 가운데 하나는 이미 실제 공격에 쓰였을 가능성이 있습니다.</p>
+<p>기준일: 2026년 12월 28일.</p>
+<h2 id="_1">무엇이 고쳐졌나</h2>
+<ul>
+<li>CVE-2026-145459: 백업 기능(MobileBackup)의 결함입니다. 악의적으로 조작된 SQLite 데이터베이스를 처리하는 과정에서 공격자의 코드가 실행될 수 있습니다.</li>
+<li>CVE-2026-114015: 인증서를 믿을 수 있는지 확인하는 과정의 결함입니다. 네트워크에서 특별한 위치를 확보한 공격자가 통신을 가로챌 수 있습니다.</li>
+<li>CVE-2026-145443: 비공개 릴레이(Private Relay)를 켜도 웹사이트가 이용자의 IP 주소를 알아낼 수 있는 결함입니다.</li>
+</ul>
+<h2 id="_2">얼마나 위험한가</h2>
+<p>애플은 첫 번째 결함이 iOS 27.3보다 낮은 버전을 쓰는 특정 개인을 노린 매우 정교한 공격에 쓰였을 수 있다는 보고를 알고 있다고 밝혔습니다. 모든 기기가 공격받았거나 모든 이전 버전이 똑같이 취약하다는 뜻은 아닙니다.</p>
+<p>미국 사이버보안 기관 CISA도 12월 22일 이 결함을 실제 악용된 취약점 목록에 올렸습니다. 나머지 두 결함은 애플 공지에 악용됐다는 언급이 없습니다.</p>
+<h2 id="_3">업데이트 대상</h2>
+<ul>
+<li>아이폰 11 이후 모델</li>
+<li>아이패드 프로 12.9인치 4세대 이후, 11인치 2세대 이후</li>
+<li>아이패드 에어 4세대 이후, 아이패드 9세대 이후, 아이패드 미니 6세대 이후</li>
+</ul>
+<p>더 오래된 기기도 설정에서 해당 기기에 제공되는 최신 보안 업데이트를 설치하세요. 애플은 같은 날 구형 아이패드용으로 iPadOS 26.7.5, 18.7.13, 17.7.12도 배포했습니다. 이 업데이트 공지에는 인증서 결함(CVE-2026-114015)만 적혀 있고, 백업 기능 결함도 함께 고쳤다는 내용은 없습니다.</p>
+<h2 id="_4">일반 이용자가 지금 할 일</h2>
+<ol>
+<li>중요한 자료를 백업합니다.</li>
+<li>설정, 일반, 소프트웨어 업데이트 순서로 들어가 27.3.1을 설치합니다.</li>
+<li>같은 화면에서 자동 업데이트를 켭니다.</li>
+</ol>
+<h2 id="_5">기업 담당자가 지금 할 일</h2>
+<ol>
+<li>업무에 쓰는 아이폰과 아이패드의 버전을 확인합니다.</li>
+<li>27.3보다 낮은 기기부터 먼저 업데이트합니다.</li>
+<li>기기 관리 시스템(MDM)을 쓴다면 27.3.1을 지원하는 기기에만 최소 버전을 27.3.1로 올립니다. 지원하지 않는 기기는 따로 묶어 최신 업데이트 적용과 교체 계획을 세웁니다.</li>
+<li>임원, 언론 대응, 연구 인력처럼 표적이 되기 쉬운 사람의 기기를 먼저 챙깁니다.</li>
+</ol>
+<h2 id="_6">한 줄 정리</h2>
+<p>27.3.1을 지원하는 기기는 되도록 빨리 업데이트하고, 더 오래된 기기도 받을 수 있는 최신 업데이트를 설치하세요.</p>
+<h2 id="_7">출처</h2>
+<ul>
+<li><a href="https://support.apple.com/ko-kr/150281" target="_blank" rel="noopener noreferrer">애플 한국 보안 공지</a></li>
+<li><a href="https://support.apple.com/en-us/150282" target="_blank" rel="noopener noreferrer">애플 구형 아이패드 공지</a></li>
+<li><a href="https://support.apple.com/en-us/100100" target="_blank" rel="noopener noreferrer">애플 보안 업데이트 목록</a></li>
+<li><a href="https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/" target="_blank" rel="noopener noreferrer">시큐리티위크(SecurityWeek)</a></li>
+<li><a href="https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json" target="_blank" rel="noopener noreferrer">CISA 악용 취약점 목록</a></li>
+</ul>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#아이폰업데이트</span><span class="tag">#iOS2731</span><span class="tag">#애플</span><span class="tag">#제로데이</span><span class="tag">#아이패드</span><span class="tag">#정보보안</span><span class="tag">#보안뉴스</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2026-12-27-fortiweb-waf-cve/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">웹방화벽이 뚫렸다: 패치만 하면 안 되는 이유</span></a>
+<a class="post-nav-link next" href="/posts/2026-12-27-toss-employee-leak/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">토스 임직원 정보 유출, 보안 업체가 뚫리면 생기는 일</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2026 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

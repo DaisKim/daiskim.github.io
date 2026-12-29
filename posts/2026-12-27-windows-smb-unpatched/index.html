@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>윈도우 파일 공유 취약점, 패치가 없는 지금 할 일 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="마이크로소프트(Microsoft)가 윈도우 파일 공유 기능(SMB)의 취약점 CVE-2026-126983을 알렸습니다. 윈도우용 수정 업데이트는 이 글을 확인한 시점까지 공개가 확인되지 않아, 설정으로 위험을 줄여야 합니다. 같은 문제가 있는 삼바(Samba)는 이미…">
+<meta name="keywords" content="윈도우취약점, SMB, 마이크로소프트, 삼바, NAS, 네트워크보안, 정보보안">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2026-12-27-windows-smb-unpatched/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="윈도우 파일 공유 취약점, 패치가 없는 지금 할 일">
+<meta property="og:description" content="마이크로소프트(Microsoft)가 윈도우 파일 공유 기능(SMB)의 취약점 CVE-2026-126983을 알렸습니다. 윈도우용 수정 업데이트는 이 글을 확인한 시점까지 공개가 확인되지 않아, 설정으로 위험을 줄여야 합니다. 같은 문제가 있는 삼바(Samba)는 이미…">
+<meta property="og:url" content="https://daiskim.github.io/posts/2026-12-27-windows-smb-unpatched/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2026-12-27T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-28T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="윈도우취약점">
+<meta property="article:tag" content="SMB">
+<meta property="article:tag" content="마이크로소프트">
+<meta property="article:tag" content="삼바">
+<meta property="article:tag" content="NAS">
+<meta property="article:tag" content="네트워크보안">
+<meta property="article:tag" content="정보보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="윈도우 파일 공유 취약점, 패치가 없는 지금 할 일">
+<meta name="twitter:description" content="마이크로소프트(Microsoft)가 윈도우 파일 공유 기능(SMB)의 취약점 CVE-2026-126983을 알렸습니다. 윈도우용 수정 업데이트는 이 글을 확인한 시점까지 공개가 확인되지 않아, 설정으로 위험을 줄여야 합니다. 같은 문제가 있는 삼바(Samba)는 이미…">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "윈도우 파일 공유 취약점, 패치가 없는 지금 할 일", "description": "마이크로소프트(Microsoft)가 윈도우 파일 공유 기능(SMB)의 취약점 CVE-2026-126983을 알렸습니다. 윈도우용 수정 업데이트는 이 글을 확인한 시점까지 공개가 확인되지 않아, 설정으로 위험을 줄여야 합니다. 같은 문제가 있는 삼바(Samba)는 이미…", "datePublished": "2026-12-27T09:00:00+09:00", "dateModified": "2026-12-28T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-27-windows-smb-unpatched/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-27-windows-smb-unpatched/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["윈도우취약점", "SMB", "마이크로소프트", "삼바", "NAS", "네트워크보안", "정보보안"], "wordCount": 1435, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2026-12-27">2026년 12월 27일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 3분 읽기</span>
+      <span class="post-updated">최종 수정 2026년 12월 28일</span>
+    </div>
+    <h1 class="post-title">윈도우 파일 공유 취약점, 패치가 없는 지금 할 일</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">무슨 일인가</a></li><li><a href="#_2">얼마나 위험한가</a></li><li><a href="#_3">윈도우를 쓴다면</a></li><li><a href="#nas">삼바와 NAS를 쓴다면</a></li><li><a href="#_4">네트워크 보안 담당자가 볼 점</a></li><li><a href="#_5">일반 이용자는</a></li><li><a href="#_6">한 줄 정리</a></li><li><a href="#_7">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>마이크로소프트(Microsoft)가 윈도우 파일 공유 기능(SMB)의 취약점 CVE-2026-126983을 알렸습니다. 윈도우용 수정 업데이트는 이 글을 확인한 시점까지 공개가 확인되지 않아, 설정으로 위험을 줄여야 합니다. 같은 문제가 있는 삼바(Samba)는 이미 수정 버전이 나왔습니다.</p>
+<p>기준일: 2026년 12월 28일. 패치가 나오면 대응 방법이 달라지니 마이크로소프트 공지를 함께 확인하세요.</p>
+<h2 id="_1">무슨 일인가</h2>
+<p>SMB는 회사에서 공유 폴더를 열 때 쓰는 통신 방식입니다. 주고받는 내용이 중간에 바뀌지 않았는지 확인하려고 서명을 붙이는데, 서명 방식 중 하나인 AES-GMAC을 쓰는 과정에서 결함이 나왔습니다.</p>
+<p>공격자가 통신 중간에 끼어들 수 있다면 서명을 위조할 수 있습니다. 이 경우 로그인한 사용자가 접근할 수 있는 파일을 읽거나, 바꾸거나, 지울 가능성이 있습니다. 모든 SMB 통신이 자동으로 뚫린다는 뜻은 아닙니다.</p>
+<h2 id="_2">얼마나 위험한가</h2>
+<ul>
+<li>심각도는 윈도우 기준 CVSS 7.4점입니다. 삼바는 자체 평가로 8.1점을 매겼습니다.</li>
+<li>공격자가 먼저 내부망 등 통신 경로에 끼어들 수 있어야 합니다. 인터넷에서 서버로 바로 침입하는 유형과는 다릅니다.</li>
+<li>실제 악용은 아직 확인되지 않았습니다. 다만 영국 NHS는 공격 검증 코드가 있다는 보고를 알고 있으며, 앞으로 악용될 가능성이 있다고 봤습니다.</li>
+</ul>
+<h2 id="_3">윈도우를 쓴다면</h2>
+<p><strong>대상:</strong> 윈도우 11 버전 23H2부터 26H2까지, 윈도우 서버 2022와 2025입니다. 서버 코어(Server Core) 설치도 포함됩니다. 윈도우 10과 윈도우 서버 2019 이하는 권고 대상 목록에 없지만, 모든 환경에서 안전하다는 뜻으로 받아들이지는 마세요.</p>
+<p><strong>임시 조치:</strong> 아래 세 가지 가운데 환경에 맞는 것을 골라 시험한 뒤 적용합니다.</p>
+<ol>
+<li>SMB 암호화를 필수로 설정합니다. SMB 3.0을 지원하지 않는 오래된 장비는 접속이 끊길 수 있습니다.</li>
+<li>서명 방식 목록에서 AES-GMAC을 뺍니다. 재시작이 필요합니다.</li>
+<li>SMB 다중 채널을 끕니다. 전송 속도가 떨어질 수 있습니다.</li>
+</ol>
+<p>고속 네트워크 기술인 RDMA를 쓰는 서버에는 2번과 3번을 적용하면 안 됩니다. 시스템 장애가 날 수 있으니 1번을 검토하고 마이크로소프트 지침을 먼저 확인하세요.</p>
+<h2 id="nas">삼바와 NAS를 쓴다면</h2>
+<ul>
+<li>삼바 4.15.0 이후 버전이 영향을 받습니다. 4.25.3, 4.24.10, 4.23.14에서 수정됐습니다.</li>
+<li>당장 올릴 수 없다면 삼바 권고에 나온 대로 AES-128-GMAC을 서명 방식에서 뺍니다. 윈도우처럼 다중 채널만 끄는 방법으로 해결됐다고 보면 안 됩니다.</li>
+<li>서명 방식을 AES-128-GMAC 하나만 쓰도록 설정해 뒀다면, 업데이트한 뒤 접속이 안 될 수 있습니다. 설정을 먼저 확인하세요.</li>
+<li>NAS는 삼바 버전 번호만으로 판단하기 어렵습니다. 제조사가 옛 버전에 수정 사항만 넣는 경우가 있으니 제조사 공지를 확인하세요.</li>
+</ul>
+<h2 id="_4">네트워크 보안 담당자가 볼 점</h2>
+<ul>
+<li>TCP 445 포트가 인터넷과 불필요한 내부 구간에 열려 있는지 확인합니다. 외부에서는 인증된 VPN으로만 쓰게 합니다. 노출을 줄이는 조치일 뿐 취약점을 고치는 것은 아닙니다.</li>
+<li>ARP 스푸핑처럼 통신을 가로채는 내부망 이상 징후를 점검합니다.</li>
+<li>SMB를 암호화하면 IPS 같은 네트워크 장비가 파일 내용을 보기 어려워집니다. PC 보안 제품과 파일 서버의 감사 로그로 보완하세요.</li>
+</ul>
+<h2 id="_5">일반 이용자는</h2>
+<p>카페나 숙소의 공용 와이파이에서는 회사 공유 폴더에 접속하지 마세요. 패치가 나오면 바로 설치할 수 있도록 윈도우 업데이트를 켜 두세요.</p>
+<h2 id="_6">한 줄 정리</h2>
+<p>윈도우는 임시 조치로 버티고, 삼바와 NAS는 나와 있는 수정 버전부터 적용하세요.</p>
+<h2 id="_7">출처</h2>
+<ul>
+<li><a href="https://msrc.microsoft.com/update-guide/vulnerability/ADV260003" target="_blank" rel="noopener noreferrer">마이크로소프트 공지 ADV260003</a></li>
+<li><a href="https://www.samba.org/samba/security/CVE-2026-126983.html" target="_blank" rel="noopener noreferrer">삼바 공식 권고</a></li>
+<li><a href="https://digital.nhs.uk/cyber-alerts/2026/cc-4929" target="_blank" rel="noopener noreferrer">영국 NHS 사이버보안 권고</a></li>
+<li><a href="https://junglewise.com/news/microsoft-discloses-unpatched-smb-signing-flaw-in-windows-11-and-windows-server" target="_blank" rel="noopener noreferrer">정글와이즈(Junglewise)</a></li>
+</ul>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#윈도우취약점</span><span class="tag">#SMB</span><span class="tag">#마이크로소프트</span><span class="tag">#삼바</span><span class="tag">#NAS</span><span class="tag">#네트워크보안</span><span class="tag">#정보보안</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2026-12-27-toss-employee-leak/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">토스 임직원 정보 유출, 보안 업체가 뚫리면 생기는 일</span></a>
+<a class="post-nav-link next" href="/posts/2026-12-27-zikida-data-leak/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">개인정보 보호 서비스 &#x27;지키다&#x27; 해킹, 이용 기업이 확인할 것</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2026 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

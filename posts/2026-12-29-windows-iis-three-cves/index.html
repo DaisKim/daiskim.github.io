@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>윈도우 웹서버 IIS 취약점 세 건이 모두 공격에, 업데이트 하나로는 부족합니다 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="마이크로소프트(Microsoft)의 웹서버 IIS와 ASP.NET에서 12월에 나온 취약점 세 건이 모두 실제 공격에 쓰이고 있습니다. 고치는 업데이트가 서로 다르고, 서버를 다시 시작해야 적용됩니다. 12월 업데이트를 했더라도 빠진 것이 없는지 확인하세요.">
+<meta name="keywords" content="IIS, 윈도우서버, ASPNET, NemesIIS, IIS2Bleed, 웹방화벽, 보안업데이트, 보안뉴스">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2026-12-29-windows-iis-three-cves/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="윈도우 웹서버 IIS 취약점 세 건이 모두 공격에, 업데이트 하나로는 부족합니다">
+<meta property="og:description" content="마이크로소프트(Microsoft)의 웹서버 IIS와 ASP.NET에서 12월에 나온 취약점 세 건이 모두 실제 공격에 쓰이고 있습니다. 고치는 업데이트가 서로 다르고, 서버를 다시 시작해야 적용됩니다. 12월 업데이트를 했더라도 빠진 것이 없는지 확인하세요.">
+<meta property="og:url" content="https://daiskim.github.io/posts/2026-12-29-windows-iis-three-cves/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="IIS">
+<meta property="article:tag" content="윈도우서버">
+<meta property="article:tag" content="ASPNET">
+<meta property="article:tag" content="NemesIIS">
+<meta property="article:tag" content="IIS2Bleed">
+<meta property="article:tag" content="웹방화벽">
+<meta property="article:tag" content="보안업데이트">
+<meta property="article:tag" content="보안뉴스">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="윈도우 웹서버 IIS 취약점 세 건이 모두 공격에, 업데이트 하나로는 부족합니다">
+<meta name="twitter:description" content="마이크로소프트(Microsoft)의 웹서버 IIS와 ASP.NET에서 12월에 나온 취약점 세 건이 모두 실제 공격에 쓰이고 있습니다. 고치는 업데이트가 서로 다르고, 서버를 다시 시작해야 적용됩니다. 12월 업데이트를 했더라도 빠진 것이 없는지 확인하세요.">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "윈도우 웹서버 IIS 취약점 세 건이 모두 공격에, 업데이트 하나로는 부족합니다", "description": "마이크로소프트(Microsoft)의 웹서버 IIS와 ASP.NET에서 12월에 나온 취약점 세 건이 모두 실제 공격에 쓰이고 있습니다. 고치는 업데이트가 서로 다르고, 서버를 다시 시작해야 적용됩니다. 12월 업데이트를 했더라도 빠진 것이 없는지 확인하세요.", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-29-windows-iis-three-cves/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-29-windows-iis-three-cves/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["IIS", "윈도우서버", "ASPNET", "NemesIIS", "IIS2Bleed", "웹방화벽", "보안업데이트", "보안뉴스"], "wordCount": 2144, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2026-12-29">2026년 12월 29일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 5분 읽기</span>
+      
+    </div>
+    <h1 class="post-title">윈도우 웹서버 IIS 취약점 세 건이 모두 공격에, 업데이트 하나로는 부족합니다</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">세 취약점은 무엇이 다른가</a></li><li><a href="#_2">어떤 업데이트를 설치해야 하나</a></li><li><a href="#_3">서버 담당자가 지금 할 일</a></li><li><a href="#ips">IPS와 웹방화벽 관점</a></li><li><a href="#_4">일반 사용자라면</a></li><li><a href="#_5">한 줄 정리</a></li><li><a href="#_6">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>마이크로소프트(Microsoft)의 웹서버 IIS와 ASP.NET에서 12월에 나온 취약점 세 건이 모두 실제 공격에 쓰이고 있습니다. 고치는 업데이트가 서로 다르고, 서버를 다시 시작해야 적용됩니다. 12월 업데이트를 했더라도 빠진 것이 없는지 확인하세요.</p>
+<p>기준일: 2026년 12월 29일 (한국시간). 마이크로소프트 보안 블로그(마지막 수정 12월 17일), 미국 CISA의 악용 확인 목록(KEV), 유럽연합 CERT-EU 권고를 직접 확인해 정리했습니다. 긴급 업데이트는 윈도우 서버 2025용 공식 안내문(KB5143580)을 직접 확인했고, 다른 버전의 번호는 블리핑컴퓨터(BleepingComputer) 보도를 참고했습니다.</p>
+<h2 id="_1">세 취약점은 무엇이 다른가</h2>
+<p><strong>CVE-2026-142748, 별명 네메시스(NemesIIS)</strong></p>
+<ul>
+<li>ASP.NET에서 로그인 없이 원하는 코드를 실행할 수 있는 취약점입니다. 위험도 점수(CVSS)는 9.8점입니다.</li>
+<li>12월 8일 .NET 프레임워크 업데이트로 고쳐졌습니다.</li>
+<li>12월 15일부터는 스스로 퍼지는 악성코드(웜)도 이 취약점을 쓰고 있습니다. CISA는 랜섬웨어 공격에 쓰인 것으로 표시했습니다.</li>
+</ul>
+<p><strong>CVE-2026-145705, 별명 IIS2Bleed</strong></p>
+<ul>
+<li>윈도우의 웹 통신 부품(HTTP.sys)에서 서버 메모리의 내용이 새는 취약점입니다. 암호화 키, 데이터베이스 접속 정보 등이 나갈 수 있습니다. 점수는 7.5점입니다.</li>
+<li>12월 8일 윈도우 업데이트로 고쳐졌습니다. 이미 새어 나간 키는 업데이트해도 무효가 되지 않습니다.</li>
+</ul>
+<p><strong>CVE-2026-105519</strong></p>
+<ul>
+<li>접근 제한을 우회하는 취약점이고, 설정에 따라 코드 실행까지 이어질 수 있습니다. 점수는 8.1점입니다.</li>
+<li>ASP.NET의 폼 인증을 쓰고 설정 파일로 접근을 제한한 사이트가 대상입니다.</li>
+<li>12월 10일 긴급 업데이트로 고쳐졌습니다.</li>
+</ul>
+<h2 id="_2">어떤 업데이트를 설치해야 하나</h2>
+<p>두 가지가 모두 필요합니다.</p>
+<ol>
+<li>12월 8일 .NET 프레임워크 보안 업데이트: 네메시스를 막습니다.</li>
+<li>12월 10일 윈도우 긴급 업데이트: CVE-2026-105519를 막습니다. 12월 8일 윈도우 업데이트를 대체하므로 IIS2Bleed 수정도 포함됩니다.</li>
+</ol>
+<p>긴급 업데이트만 설치하면 네메시스는 막히지 않습니다. 마이크로소프트도 안내문에서 두 업데이트가 별개라며 모두 설치하라고 권고합니다.</p>
+<p><strong>긴급 업데이트 번호</strong></p>
+<ul>
+<li>윈도우 서버 2025: KB5143580(핫패치 KB5143588)</li>
+<li>윈도우 서버 2022: KB5143584</li>
+<li>윈도우 서버 2019: KB5143582</li>
+<li>윈도우 서버 2016: KB5143581</li>
+</ul>
+<p>이후에 나온 누적 업데이트를 설치했다면 번호가 다를 수 있습니다.</p>
+<h2 id="_3">서버 담당자가 지금 할 일</h2>
+<p><strong>마이크로소프트가 안내한 조치</strong></p>
+<ol>
+<li>두 업데이트를 설치하고 서버를 다시 시작합니다. IIS만 다시 시작하는 것으로는 적용되지 않습니다. 둘을 함께 설치하고 한 번만 재시작해도 됩니다.</li>
+<li>침해가 의심되면 ASP.NET 머신 키(machineKey)를 바꿉니다. 서버가 여러 대면 같은 새 키를 모두 넣습니다. 로그인이 풀릴 수 있으니 시간을 정해 작업합니다.</li>
+<li>바로 설치할 수 없다면 필요한 IP만 접속하게 제한합니다. 임시 조치입니다.</li>
+</ol>
+<p><strong>일반적인 점검 권고</strong></p>
+<ol>
+<li>업데이트가 늦었다면 12월 8일 이후 기록을 먼저 살펴봅니다. 웹서버 프로세스(w3wp.exe)가 실행한 낯선 프로그램, 새로 생긴 웹 파일, 처음 보는 예약 작업이 있는지 봅니다.</li>
+<li>침해 흔적이 있으면 서버를 격리하고 기록을 보존한 뒤 새로 구축합니다. 키는 깨끗한 서버에서 바꿉니다. 공격자가 남아 있으면 새 키도 가져갈 수 있습니다.</li>
+<li>설정 파일(web.config)에 적힌 데이터베이스 비밀번호와 외부 서비스 키도 바꿉니다.</li>
+<li>그룹웨어, ERP, 쇼핑몰처럼 납품받은 프로그램이 IIS에서 돌아가는지 확인합니다. 담당자가 모르는 IIS가 흔합니다.</li>
+<li>윈도우 서버 2012와 2012 R2는 CERT-EU가 격리하거나 폐기하라고 권고했습니다.</li>
+</ol>
+<p>사내에서 익스체인지(Exchange Server)를 운영한다면 이것도 IIS 위에서 돌아갑니다. 익스체인지의 별도 제로데이(CVE-2026-145693)와는 다른 문제이므로 두 가지를 따로 확인하세요.</p>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<ul>
+<li>네메시스와 CVE-2026-105519는 웹 요청의 주소 부분을 이용하므로 웹방화벽 규칙이 도움이 됩니다. 마이크로소프트는 자사 클라우드 웹방화벽(Azure WAF)용 규칙을 취약점별로 제공합니다. 다른 제품을 쓴다면 제조사 시그니처가 나왔는지, 차단 모드인지 확인하세요.</li>
+<li>주소를 여러 방식으로 바꿔 쓴 요청도 있으므로 웹방화벽이 주소를 정규화한 뒤 검사하는지 봅니다.</li>
+<li>IIS2Bleed는 HTTP/2와 HTTP/3 처리에서 생깁니다. HTTP/3은 UDP로 통신해 IPS와 웹방화벽을 거치지 않는 구성이 많습니다. 쓰지 않으면 443번 UDP를 막는 것을 검토하세요. HTTP/2 경로는 그대로 남습니다.</li>
+</ul>
+<p>어느 규칙도 업데이트를 대신하지는 못합니다.</p>
+<h2 id="_4">일반 사용자라면</h2>
+<p>개인 PC에서 IIS는 기본으로 꺼져 있습니다. 직접 켠 적이 없다면 평소처럼 윈도우 업데이트만 하면 됩니다.</p>
+<h2 id="_5">한 줄 정리</h2>
+<p>.NET 업데이트와 윈도우 긴급 업데이트, 두 가지를 설치하고 서버를 다시 시작해야 끝납니다.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li><a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/" target="_blank" rel="noopener noreferrer">마이크로소프트 보안 블로그</a></li>
+<li><a href="https://support.microsoft.com/en-us/servicing/os/windows-server/2026/12/kb5143580-windows-server-2025-security-update" target="_blank" rel="noopener noreferrer">마이크로소프트 KB5143580 안내문</a></li>
+<li><a href="https://cert.europa.eu/publications/security-advisories/2026-024/" target="_blank" rel="noopener noreferrer">CERT-EU 권고 2026-024</a></li>
+<li><a href="https://github.com/cisagov/kev-data" target="_blank" rel="noopener noreferrer">CISA KEV 데이터</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer, 긴급 업데이트</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/" target="_blank" rel="noopener noreferrer">BleepingComputer, IIS2Bleed</a></li>
+</ul>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#IIS</span><span class="tag">#윈도우서버</span><span class="tag">#ASPNET</span><span class="tag">#NemesIIS</span><span class="tag">#IIS2Bleed</span><span class="tag">#웹방화벽</span><span class="tag">#보안업데이트</span><span class="tag">#보안뉴스</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2026-12-29-teamviewer-rce/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">팀뷰어 쓰고 있다면 버전부터 확인하세요, 위험도 10점 취약점</span></a>
+<span class="post-nav-link is-empty" aria-hidden="true"></span>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2026 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
