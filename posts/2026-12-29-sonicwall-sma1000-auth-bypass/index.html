@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EU8jTkCPPRSGf2YhHaOmTQ7UtXxF7EiMVSjIgNGC6q0">
+<title>소닉월 원격접속 장비 SMA1000, 로그인 없이 설정을 바꾸는 취약점 악용 확인 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="회사 밖에서 내부망에 접속할 때 쓰는 소닉월(SonicWall) SMA1000 장비의 취약점 CVE-2026-152654가 실제 공격에 쓰인 것으로 확인됐습니다. 미국 사이버보안청(CISA)이 현지 날짜 12월 28일 이 취약점을 악용 확인 목록(KEV)에 올렸습니다.">
+<meta name="keywords" content="보안뉴스, 소닉월, SonicWall, SMA1000, CVE2026152654, VPN보안, 원격접속, 취약점, 망분리">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2026-12-29-sonicwall-sma1000-auth-bypass/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="소닉월 원격접속 장비 SMA1000, 로그인 없이 설정을 바꾸는 취약점 악용 확인">
+<meta property="og:description" content="회사 밖에서 내부망에 접속할 때 쓰는 소닉월(SonicWall) SMA1000 장비의 취약점 CVE-2026-152654가 실제 공격에 쓰인 것으로 확인됐습니다. 미국 사이버보안청(CISA)이 현지 날짜 12월 28일 이 취약점을 악용 확인 목록(KEV)에 올렸습니다.">
+<meta property="og:url" content="https://daiskim.github.io/posts/2026-12-29-sonicwall-sma1000-auth-bypass/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="보안뉴스">
+<meta property="article:tag" content="소닉월">
+<meta property="article:tag" content="SonicWall">
+<meta property="article:tag" content="SMA1000">
+<meta property="article:tag" content="CVE2026152654">
+<meta property="article:tag" content="VPN보안">
+<meta property="article:tag" content="원격접속">
+<meta property="article:tag" content="취약점">
+<meta property="article:tag" content="망분리">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="소닉월 원격접속 장비 SMA1000, 로그인 없이 설정을 바꾸는 취약점 악용 확인">
+<meta name="twitter:description" content="회사 밖에서 내부망에 접속할 때 쓰는 소닉월(SonicWall) SMA1000 장비의 취약점 CVE-2026-152654가 실제 공격에 쓰인 것으로 확인됐습니다. 미국 사이버보안청(CISA)이 현지 날짜 12월 28일 이 취약점을 악용 확인 목록(KEV)에 올렸습니다.">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "소닉월 원격접속 장비 SMA1000, 로그인 없이 설정을 바꾸는 취약점 악용 확인", "description": "회사 밖에서 내부망에 접속할 때 쓰는 소닉월(SonicWall) SMA1000 장비의 취약점 CVE-2026-152654가 실제 공격에 쓰인 것으로 확인됐습니다. 미국 사이버보안청(CISA)이 현지 날짜 12월 28일 이 취약점을 악용 확인 목록(KEV)에 올렸습니다.", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-29-sonicwall-sma1000-auth-bypass/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-29-sonicwall-sma1000-auth-bypass/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "소닉월", "SonicWall", "SMA1000", "CVE2026152654", "VPN보안", "원격접속", "취약점", "망분리"], "wordCount": 1834, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2026-12-29">2026년 12월 29일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 4분 읽기</span>
+      
+    </div>
+    <h1 class="post-title">소닉월 원격접속 장비 SMA1000, 로그인 없이 설정을 바꾸는 취약점 악용 확인</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#sma1000">SMA1000은 어떤 장비인가</a></li><li><a href="#_1">어떤 취약점인가</a></li><li><a href="#_2">우리 장비도 해당하나</a></li><li><a href="#_3">실제 공격 상황</a></li><li><a href="#_4">대상별 할 일</a></li><li><a href="#_5">한 줄 정리</a></li><li><a href="#_6">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>기준일: 2026년 12월 29일 오후 4시 (한국시간)</p>
+<p>회사 밖에서 내부망에 접속할 때 쓰는 소닉월(SonicWall) SMA1000 장비의 취약점 CVE-2026-152654가 실제 공격에 쓰인 것으로 확인됐습니다. 미국 사이버보안청(CISA)이 현지 날짜 12월 28일 이 취약점을 악용 확인 목록(KEV)에 올렸습니다.</p>
+<p>미국 연방기관의 조치 기한은 12월 31일로 사흘뿐입니다. CISA는 업데이트와 함께 침해 흔적 조사도 요구하는 항목으로 분류했습니다. 국내 기업에 법적 의무는 없지만, 급한 정도를 가늠할 기준으로 볼 수 있습니다.</p>
+<h2 id="sma1000">SMA1000은 어떤 장비인가</h2>
+<p>직원이나 협력사가 외부에서 회사 시스템에 안전하게 접속하도록 해 주는 원격접속(VPN) 전용 장비입니다. 내부망으로 들어가는 문 역할을 하므로, 이 장비가 넘어가면 피해가 안쪽으로 번질 수 있습니다.</p>
+<h2 id="_1">어떤 취약점인가</h2>
+<p>관리 화면이 쓰는 프로그램용 접속 통로(REST API)에서 로그인 확인을 건너뛸 수 있는 문제입니다. 관리 화면에 접근할 수 있는 외부인은 다음과 같은 일을 할 수 있습니다.</p>
+<ul>
+<li>장비 설정을 읽습니다.</li>
+<li>보안과 관련된 설정을 바꿉니다.</li>
+<li>SSH(원격 명령 접속)까지 열려 있으면 장비의 운영체제를 장악할 수 있습니다.</li>
+</ul>
+<h2 id="_2">우리 장비도 해당하나</h2>
+<ul>
+<li><strong>영향 있음:</strong> SMA1000 시리즈 6210, 7210, 8200v 가운데 펌웨어 12.4.3-03670과 그 이전 버전</li>
+<li><strong>고친 버전:</strong> 12.4.3-04052 이상</li>
+<li><strong>영향 없음:</strong> 12.5.0 버전</li>
+</ul>
+<p>위 내용은 소닉월의 제품 안내문에서 직접 확인했습니다. 소닉월 방화벽의 SSL VPN과 SMA100 시리즈도 영향이 없다고 해외 보안 매체 두 곳이 전했지만, 제품 안내문에는 이 내용이 없습니다. 해당 제품을 쓴다면 소닉월이나 유지보수 업체에 확인하세요.</p>
+<h2 id="_3">실제 공격 상황</h2>
+<p>소닉월은 12월 17일 취약점을 공개하면서 악용 시도로 의심되는 정황이 있으나 고객 피해는 확인되지 않았다고 밝혔습니다. 이후 CISA가 악용 확인 목록에 추가했습니다. 공격자와 피해 규모는 공개되지 않았고, 랜섬웨어 공격에 쓰였는지도 확인되지 않았습니다.</p>
+<p>SMA1000은 올해 7월과 9월에도 다른 취약점 네 건이 같은 목록에 올랐습니다. 7월의 두 건은 랜섬웨어 공격에 쓰인 것으로 표시돼 있습니다.</p>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>SMA1000을 쓰는 기업</strong>
+1. 모델과 펌웨어 버전을 확인하고, 해당하면 고친 버전으로 올립니다. 원격접속이 끊길 수 있으니 직원에게 미리 알립니다.
+2. 관리 화면(기본 TCP 8443)과 SSH(TCP 22)를 앞단 방화벽에서 막고, 관리용 내부망에서만 열리게 합니다. 공격자가 장비 자체의 SSH 설정을 바꿀 수 있으므로, 장비 설정에만 기대지 말고 앞단에서 막아야 합니다. 이 조치는 노출을 줄일 뿐 취약점을 고치지는 않습니다.
+3. 업데이트 전에 로그와 설정을 따로 보관합니다.
+4. 소닉월이 안내한 침해 흔적을 찾습니다. 관리자 로그인 기록 없이 성공한 관리 API 요청, 예상하지 못한 설정 내보내기, 바뀐 SSH 설정과 모르는 SSH 키, 낯선 주소의 root 접속, 새로 생긴 계정과 예약 작업이 단서입니다. 업데이트를 해도 공격자가 이미 만든 계정이나 키는 사라지지 않습니다.
+5. 침해가 의심되면 장비를 격리하고 증거를 보존한 뒤 새로 구성합니다. 장비에 저장된 계정 비밀번호, 인증서, 연동 계정도 모두 바꿉니다.</p>
+<p><strong>개발자와 중소기업</strong>
+- 장비 관리를 외부 업체에 맡겼다면 "SMA1000을 쓰는지, 버전이 무엇인지, 관리 화면이 외부에 열려 있는지" 세 가지를 물어보세요.</p>
+<p><strong>일반 직원</strong>
+- 직접 할 일은 없습니다. 회사가 원격접속 비밀번호를 바꾸라고 안내하면 공식 경로인지 확인한 뒤 따르세요.</p>
+<p><strong>IPS, 웹방화벽 관점</strong>
+- 관리 화면은 원래 인터넷에 열려 있으면 안 됩니다. 외부에서 접속된다면 접근 권한 설정이 빠졌거나 관리망이 분리되지 않았을 가능성이 큽니다.
+- 원격접속 장비는 방화벽 바깥이나 옆에 놓여 IPS 검사를 거치지 않는 구성이 많습니다. 장비로 향하는 통신이 검사 구간을 지나는지 확인하세요.
+- 로그인 화면을 거치지 않는 관리 API 요청은 로그인 실패 횟수를 세는 규칙에 걸리지 않습니다. 허용된 관리자 주소가 아닌 곳에서 온 관리 포트 접속 자체를 경보로 잡는 편이 확실합니다.</p>
+<p>IPS와 웹방화벽 항목은 공개된 설명을 바탕으로 한 의견이며, 장비에서 시험한 결과는 아닙니다.</p>
+<h2 id="_5">한 줄 정리</h2>
+<p>SMA1000을 쓴다면 12.4.3-04052 이상으로 올리고, 관리 화면을 닫고, 침입 흔적까지 확인하세요.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>CISA: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152654" target="_blank" rel="noopener noreferrer">악용 확인 취약점 목록</a></li>
+<li>CVE: <a href="https://www.cve.org/CVERecord?id=CVE-2026-152654" target="_blank" rel="noopener noreferrer">CVE-2026-152654</a></li>
+<li>소닉월: <a href="https://www.sonicwall.com/support/notices/product-notice-sma-1000-series-12-4-3-firmware-affected-by-vulnerability/kA1VN000002vTyb0AE" target="_blank" rel="noopener noreferrer">SMA1000 12.4.3 펌웨어 제품 안내문</a></li>
+<li>소닉월: <a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024" target="_blank" rel="noopener noreferrer">SNWLID-2026-0024 보안 권고</a></li>
+<li>시큐리티온라인(SecurityOnline): <a href="https://securityonline.info/sonicwall-sma-1000-vulnerability-cve-2026-152654/" target="_blank" rel="noopener noreferrer">취약점 보도</a></li>
+<li>시큐어닷컴(Secure.com): <a href="https://www.secure.com/news/sonicwall-sma-1000-vulnerability-cve-2026-152654" target="_blank" rel="noopener noreferrer">취약점 보도</a></li>
+</ul>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#보안뉴스</span><span class="tag">#소닉월</span><span class="tag">#SonicWall</span><span class="tag">#SMA1000</span><span class="tag">#CVE2026152654</span><span class="tag">#VPN보안</span><span class="tag">#원격접속</span><span class="tag">#취약점</span><span class="tag">#망분리</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2026-12-29-samsung-supplier-certificate-leak/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">협력사 소스코드 저장소의 인증서 하나로 뚫린 삼성전자 업무용 클라우드</span></a>
+<a class="post-nav-link next" href="/posts/2026-12-29-teamviewer-rce/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">팀뷰어 쓰고 있다면 버전부터 확인하세요, 위험도 10점 취약점</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2026 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

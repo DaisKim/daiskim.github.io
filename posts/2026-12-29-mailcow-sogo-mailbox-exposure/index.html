@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EU8jTkCPPRSGf2YhHaOmTQ7UtXxF7EiMVSjIgNGC6q0">
+<title>자체 메일서버 메일카우, 로그인 없이 모든 메일함이 열릴 수 있는 취약점 악용 중 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="회사나 개인이 직접 메일서버를 만들 때 쓰는 공개 소프트웨어 메일카우(mailcow)가 긴급 업데이트를 냈습니다. 웹메일 프로그램 소고(SOGo)의 결함 때문에 로그인하지 않은 외부인이 서버 안의 파일을 읽을 수 있고, 그 정보로 모든 메일함이 노출될 수 있습니다.">
+<meta name="keywords" content="보안뉴스, 메일카우, mailcow, SOGo, 메일서버, 웹메일보안, 긴급패치, 중소기업보안, 웹방화벽">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2026-12-29-mailcow-sogo-mailbox-exposure/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="자체 메일서버 메일카우, 로그인 없이 모든 메일함이 열릴 수 있는 취약점 악용 중">
+<meta property="og:description" content="회사나 개인이 직접 메일서버를 만들 때 쓰는 공개 소프트웨어 메일카우(mailcow)가 긴급 업데이트를 냈습니다. 웹메일 프로그램 소고(SOGo)의 결함 때문에 로그인하지 않은 외부인이 서버 안의 파일을 읽을 수 있고, 그 정보로 모든 메일함이 노출될 수 있습니다.">
+<meta property="og:url" content="https://daiskim.github.io/posts/2026-12-29-mailcow-sogo-mailbox-exposure/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="보안뉴스">
+<meta property="article:tag" content="메일카우">
+<meta property="article:tag" content="mailcow">
+<meta property="article:tag" content="SOGo">
+<meta property="article:tag" content="메일서버">
+<meta property="article:tag" content="웹메일보안">
+<meta property="article:tag" content="긴급패치">
+<meta property="article:tag" content="중소기업보안">
+<meta property="article:tag" content="웹방화벽">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="자체 메일서버 메일카우, 로그인 없이 모든 메일함이 열릴 수 있는 취약점 악용 중">
+<meta name="twitter:description" content="회사나 개인이 직접 메일서버를 만들 때 쓰는 공개 소프트웨어 메일카우(mailcow)가 긴급 업데이트를 냈습니다. 웹메일 프로그램 소고(SOGo)의 결함 때문에 로그인하지 않은 외부인이 서버 안의 파일을 읽을 수 있고, 그 정보로 모든 메일함이 노출될 수 있습니다.">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "자체 메일서버 메일카우, 로그인 없이 모든 메일함이 열릴 수 있는 취약점 악용 중", "description": "회사나 개인이 직접 메일서버를 만들 때 쓰는 공개 소프트웨어 메일카우(mailcow)가 긴급 업데이트를 냈습니다. 웹메일 프로그램 소고(SOGo)의 결함 때문에 로그인하지 않은 외부인이 서버 안의 파일을 읽을 수 있고, 그 정보로 모든 메일함이 노출될 수 있습니다.", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-29-mailcow-sogo-mailbox-exposure/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-29-mailcow-sogo-mailbox-exposure/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "메일카우", "mailcow", "SOGo", "메일서버", "웹메일보안", "긴급패치", "중소기업보안", "웹방화벽"], "wordCount": 1594, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2026-12-29">2026년 12월 29일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 4분 읽기</span>
+      
+    </div>
+    <h1 class="post-title">자체 메일서버 메일카우, 로그인 없이 모든 메일함이 열릴 수 있는 취약점 악용 중</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">어떤 문제인가</a></li><li><a href="#sogo">같은 날 나온 SOGo의 다른 취약점</a></li><li><a href="#_2">대상별 할 일</a></li><li><a href="#_3">한 줄 정리</a></li><li><a href="#_4">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>기준일: 2026년 12월 29일 오후 4시 (한국시간)</p>
+<p>회사나 개인이 직접 메일서버를 만들 때 쓰는 공개 소프트웨어 메일카우(mailcow)가 긴급 업데이트를 냈습니다. 웹메일 프로그램 소고(SOGo)의 결함 때문에 로그인하지 않은 외부인이 서버 안의 파일을 읽을 수 있고, 그 정보로 모든 메일함이 노출될 수 있습니다.</p>
+<p>메일카우 운영진은 이미 공격에 쓰이고 있다는 신고를 받았다고 밝혔습니다. 네이버 메일, 지메일, 회사용 구글 메일처럼 업체가 운영하는 메일을 쓰는 사람은 해당하지 않습니다.</p>
+<h2 id="_1">어떤 문제인가</h2>
+<ul>
+<li><strong>영향:</strong> 2026-12b 이전 메일카우 가운데 SOGo를 켠 서버. SOGo는 기본으로 켜져 있습니다.</li>
+<li><strong>고친 버전:</strong> 메일카우 2026-12b (12월 28일 공개)</li>
+<li><strong>영향 없음:</strong> 설정에서 SOGo를 꺼 둔 서버</li>
+<li><strong>취약점 번호:</strong> 기준일까지 CVE 번호와 CVSS 점수가 붙지 않았습니다. 번호로만 자산을 점검하는 회사는 놓치기 쉽습니다.</li>
+</ul>
+<p>SOGo 원본 코드에는 3주 넘게 전에 수정 내용이 올라왔지만, 이를 담은 SOGo 정식 버전은 아직 없습니다. 메일카우가 수정 내용만 직접 가져와 먼저 배포했습니다.</p>
+<p>피해 서버 수와 공격자는 공개되지 않았습니다.</p>
+<h2 id="sogo">같은 날 나온 SOGo의 다른 취약점</h2>
+<p>SOGo를 메일카우 없이 따로 쓰는 곳도 확인이 필요합니다. 28일 공개된 CVE-2026-160954는 로그인하지 않은 공격자가 데이터베이스를 읽거나 바꾸고, 다른 사용자로 로그인할 수 있는 취약점입니다. CVSS 3.1 기준 9.8점이며 SOGo 5.12.13에서 고쳐졌습니다.</p>
+<p>이번 파일 노출 문제와는 다른 결함입니다. SOGo 5.12.13 이상이라도 파일 노출 문제는 남아 있을 수 있으니, 단독 사용자는 제작사 알린토(Alinto)의 안내를 확인하세요.</p>
+<h2 id="_2">대상별 할 일</h2>
+<p><strong>메일카우 운영자, 제작진이 안내한 조치</strong>
+1. 2026-12b로 바로 업데이트합니다. SOGo 버전은 수정 전후 모두 5.12.14로 표시되므로, SOGo 버전이 아니라 메일카우 버전이 2026-12b인지 확인합니다.
+2. 바로 올릴 수 없으면 설정 파일 mailcow.conf에서 SKIP_SOGO=y로 바꾸고 서비스를 다시 적용합니다. 웹메일, 일정과 연락처 동기화, 모바일 동기화가 멈춥니다. 일반 메일 프로그램의 IMAP 접속은 별도 기능입니다.
+3. SOGo를 끌 수 없으면 제작진이 공개한 웹서버 차단 규칙을 임시로 적용합니다.
+4. 설정에 DOVECOT_MASTER_PASS(모든 메일함을 여는 관리용 비밀번호)를 직접 지정했다면 업데이트한 뒤 바꿉니다.</p>
+<p><strong>메일카우 운영자, 추가로 권하는 조치</strong>
+1. 업데이트 전에 웹서버와 메일 접속 기록을 따로 보관합니다.
+2. 기록에서 SOGo 주소로 온 비정상 경로 요청과, 낯선 주소에서 여러 메일함에 잇달아 접속한 흔적을 찾습니다.
+3. 침해가 의심되면 서버를 격리하고, 메일로 주고받은 비밀번호와 계약 정보까지 노출됐다고 보고 대응합니다.</p>
+<p><strong>메일 관리를 맡긴 중소기업</strong>
+- 업체에 "메일카우나 SOGo를 쓰는지, 12월 28일 이후 업데이트했는지" 물어보세요.</p>
+<p><strong>회사 메일을 쓰는 직원</strong>
+- 거래처 계좌 변경이나 송금을 요청하는 메일은 전화로 다시 확인합니다. 메일함을 들여다본 공격자는 진행 중인 거래에 끼어들기 쉽습니다.</p>
+<p><strong>IPS, 웹방화벽 관점</strong>
+- 제작진의 임시 규칙은 요청 주소에 섞인 비정상 경로 표기를 막는 방식입니다. 웹방화벽에서도 경로 우회 탐지와 주소 정규화 기능이 켜져 있는지 확인하세요.
+- 앞단 장비와 웹서버가 주소를 다르게 해석하면 우회가 생길 수 있습니다. 차단 결과를 웹서버 기록과 맞춰 봐야 합니다.
+- 메일서버는 메일 포트만 보호하고 웹메일 주소는 웹방화벽에서 빠뜨리는 경우가 있습니다.</p>
+<p>IPS와 웹방화벽 항목은 공개된 설명을 바탕으로 한 의견이며, 장비에서 시험한 결과는 아닙니다.</p>
+<h2 id="_3">한 줄 정리</h2>
+<p>메일카우를 쓴다면 2026-12b로 바로 올리고, 관리용 비밀번호를 바꾸고, 접속 기록을 확인하세요.</p>
+<h2 id="_4">출처</h2>
+<ul>
+<li>메일카우: <a href="https://github.com/mailcow/mailcow-dockerized/releases/tag/2026-12b" target="_blank" rel="noopener noreferrer">2026-12b 배포 공지</a></li>
+<li>CVE: <a href="https://www.cve.org/CVERecord?id=CVE-2026-160954" target="_blank" rel="noopener noreferrer">CVE-2026-160954</a></li>
+<li>포스렛(ForeThreat): <a href="https://forethreat.com/news/mailcow-sogo-unauthenticated-file-read-exploited-dec-2026/" target="_blank" rel="noopener noreferrer">수정 전후 버전 비교</a></li>
+<li>시큐리티온라인(SecurityOnline): <a href="https://securityonline.info/mailcow-sogo-file-read-exploited/" target="_blank" rel="noopener noreferrer">메일카우 악용 보도</a></li>
+</ul>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#보안뉴스</span><span class="tag">#메일카우</span><span class="tag">#mailcow</span><span class="tag">#SOGo</span><span class="tag">#메일서버</span><span class="tag">#웹메일보안</span><span class="tag">#긴급패치</span><span class="tag">#중소기업보안</span><span class="tag">#웹방화벽</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2026-12-29-jeonbuk-public-systems-hack/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">전북 공공기관 9곳 업무시스템 해킹, 카카오클라우드 사고보다 6일 빨랐다</span></a>
+<a class="post-nav-link next" href="/posts/2026-12-29-mongodb-ops-manager/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">MongoDB Ops Manager 취약점, 로그인 없이 최고 관리자 비밀번호 변경 가능</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2026 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

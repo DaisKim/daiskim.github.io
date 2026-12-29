@@ -25,7 +25,25 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-webmin-login-bypass/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-tmax-data-leak-possibility/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://daiskim.github.io/posts/2026-12-29-teamviewer-rce/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-sonicwall-sma1000-auth-bypass/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -37,13 +55,37 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-ottogi-callcenter-hack/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://daiskim.github.io/posts/2026-12-29-openwrt-router-vulnerability/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-muberble-type-vulnerability/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://daiskim.github.io/posts/2026-12-29-mongodb-ops-manager/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-mailcow-sogo-mailbox-exposure/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-jeonbuk-public-systems-hack/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -61,7 +103,31 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-gs25-getsmart-hack/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-grafana-sql-expression-vulnerability/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://daiskim.github.io/posts/2026-12-29-coinbase-deposit-bug/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-citrix-endpoint-management-hack/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-ansible-galaxy-hack/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
