@@ -44,7 +44,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
 <script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "리눅스 서버 관리 도구 웹민, 로그인에 실패해도 관리자가 되는 취약점", "description": "웹 화면으로 리눅스 서버를 관리하는 무료 도구 웹민(Webmin)에서 로그인 우회 취약점 CVE-2026-156569가 공개됐습니다. 특정 인증 설정을 켠 서버라면, 비밀번호를 모르는 외부인이 최고 관리자(root) 권한을 얻을 수 있습니다. 웹민 2.690에서…", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-29-webmin-login-bypass/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-29-webmin-login-bypass/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "웹민", "Webmin", "CVE2026156569", "리눅스서버", "서버관리", "로그인우회", "취약점", "웹방화벽"], "wordCount": 1816, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "리눅스 서버 관리 도구 웹민, 로그인에 실패해도 관리자가 되는 취약점", "description": "웹 화면으로 리눅스 서버를 관리하는 무료 도구 웹민(Webmin)에서 로그인 우회 취약점 CVE-2026-156569가 공개됐습니다. 특정 인증 설정을 켠 서버라면, 비밀번호를 모르는 외부인이 최고 관리자(root) 권한을 얻을 수 있습니다. 웹민 2.690에서…", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-29-webmin-login-bypass/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-29-webmin-login-bypass/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "웹민", "Webmin", "CVE2026156569", "리눅스서버", "서버관리", "로그인우회", "취약점", "웹방화벽"], "wordCount": 1795, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -102,23 +102,31 @@
 <p>웹민의 공식 변경 기록에는 12월 29일 자로 2.691이 올라왔습니다. 권한이 제한된 사용자가 데이터베이스 관리 기능을 통해 root 권한으로 명령을 실행할 수 있는 문제 등 다른 보안 수정이 들어 있습니다. 기준일에는 정식 배포판이 아직 보이지 않았습니다.</p>
 <p>이번 로그인 우회를 막는 데는 2.690이면 됩니다. 2.691을 기다리느라 업데이트를 미루지 말고, 나오면 한 번 더 올리세요. 여러 사람에게 제한된 웹민 계정을 나눠 준 서버라면 특히 챙겨야 합니다.</p>
 <h2 id="_2">대상별 할 일</h2>
-<p><strong>서버 관리자, 개발자</strong>
-1. 웹민을 설치한 서버가 있는지 찾습니다. 기본 포트는 10000번입니다. 예전에 설치하고 잊은 서버가 있는지도 봅니다.
-2. 버전이 2.680 이하이면 2.690 이상으로 올립니다. 사용하는 저장소에 새 버전이 아직 없을 수 있으니 설치된 버전을 다시 확인합니다.
-3. 설정 파일 /etc/webmin/miniserv.conf에서 pam_conv와 pamany 항목이 켜져 있는지 확인합니다.
-4. 바로 올릴 수 없다면 pam_conv를 0으로 바꾸거나 pamany 항목을 지운 뒤 웹민을 다시 시작합니다. 로그인 방식이 바뀌므로 다른 접속 방법을 먼저 확보하세요. 이 조치는 임시 대책입니다.</p>
-<p><strong>기업 보안 담당자</strong>
-1. 외부에서 10000번 포트로 접속되는 서버가 있는지 점검합니다.
-2. 관리 화면은 VPN이나 관리용 내부망에서만 열리게 합니다.
-3. 조건에 맞는 설정으로 외부에 열려 있던 서버는 업데이트만 하고 끝내지 말고, 모르는 로그인 기록과 새 계정, 예약 작업을 확인합니다.
-4. 침해 흔적이 있으면 서버를 격리하고 기록을 보존한 뒤 새로 구축합니다.</p>
-<p><strong>일반 이용자</strong>
-- 직접 할 일은 없습니다. 개인 서버나 웹호스팅 서버를 직접 운영한다면 웹민이 깔려 있는지 확인하세요.</p>
-<p><strong>IPS, 웹방화벽 관점</strong>
-- 웹민은 일반 웹 포트가 아닌 10000번을 쓰기 때문에 웹방화벽 보호 대상에서 빠져 있기 쉽습니다.
-- 암호화된 통신을 풀어 보지 않는 IPS는 이 요청의 내용을 볼 수 없습니다.
-- Host 헤더나 사용자 이름에 공백이 섞인 비정상 요청은 탐지 기준으로 검토할 만합니다. 정상 사용자에게 영향이 없는지 탐지 모드로 먼저 확인하세요.
-- 탐지 규칙은 보조 수단이며, 근본 대책은 업데이트와 접근 제한입니다.</p>
+<p><strong>서버 관리자, 개발자</strong></p>
+<ol>
+<li>웹민을 설치한 서버가 있는지 찾습니다. 기본 포트는 10000번입니다. 예전에 설치하고 잊은 서버가 있는지도 봅니다.</li>
+<li>버전이 2.680 이하이면 2.690 이상으로 올립니다. 사용하는 저장소에 새 버전이 아직 없을 수 있으니 설치된 버전을 다시 확인합니다.</li>
+<li>설정 파일 /etc/webmin/miniserv.conf에서 pam_conv와 pamany 항목이 켜져 있는지 확인합니다.</li>
+<li>바로 올릴 수 없다면 pam_conv를 0으로 바꾸거나 pamany 항목을 지운 뒤 웹민을 다시 시작합니다. 로그인 방식이 바뀌므로 다른 접속 방법을 먼저 확보하세요. 이 조치는 임시 대책입니다.</li>
+</ol>
+<p><strong>기업 보안 담당자</strong></p>
+<ol>
+<li>외부에서 10000번 포트로 접속되는 서버가 있는지 점검합니다.</li>
+<li>관리 화면은 VPN이나 관리용 내부망에서만 열리게 합니다.</li>
+<li>조건에 맞는 설정으로 외부에 열려 있던 서버는 업데이트만 하고 끝내지 말고, 모르는 로그인 기록과 새 계정, 예약 작업을 확인합니다.</li>
+<li>침해 흔적이 있으면 서버를 격리하고 기록을 보존한 뒤 새로 구축합니다.</li>
+</ol>
+<p><strong>일반 이용자</strong></p>
+<ul>
+<li>직접 할 일은 없습니다. 개인 서버나 웹호스팅 서버를 직접 운영한다면 웹민이 깔려 있는지 확인하세요.</li>
+</ul>
+<p><strong>IPS, 웹방화벽 관점</strong></p>
+<ul>
+<li>웹민은 일반 웹 포트가 아닌 10000번을 쓰기 때문에 웹방화벽 보호 대상에서 빠져 있기 쉽습니다.</li>
+<li>암호화된 통신을 풀어 보지 않는 IPS는 이 요청의 내용을 볼 수 없습니다.</li>
+<li>Host 헤더나 사용자 이름에 공백이 섞인 비정상 요청은 탐지 기준으로 검토할 만합니다. 정상 사용자에게 영향이 없는지 탐지 모드로 먼저 확인하세요.</li>
+<li>탐지 규칙은 보조 수단이며, 근본 대책은 업데이트와 접근 제한입니다.</li>
+</ul>
 <p>IPS와 웹방화벽 항목은 공개된 취약점 설명을 바탕으로 한 의견이며, 장비에서 시험한 결과는 아닙니다.</p>
 <h2 id="_3">한 줄 정리</h2>
 <p>웹민을 쓴다면 2.690 이상인지 확인하고, 관리 화면은 인터넷에 열어 두지 마세요.</p>

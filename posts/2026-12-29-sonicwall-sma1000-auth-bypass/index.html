@@ -44,7 +44,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
 <script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "소닉월 원격접속 장비 SMA1000, 로그인 없이 설정을 바꾸는 취약점 악용 확인", "description": "회사 밖에서 내부망에 접속할 때 쓰는 소닉월(SonicWall) SMA1000 장비의 취약점 CVE-2026-152654가 실제 공격에 쓰인 것으로 확인됐습니다. 미국 사이버보안청(CISA)이 현지 날짜 12월 28일 이 취약점을 악용 확인 목록(KEV)에 올렸습니다.", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-29-sonicwall-sma1000-auth-bypass/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-29-sonicwall-sma1000-auth-bypass/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "소닉월", "SonicWall", "SMA1000", "CVE2026152654", "VPN보안", "원격접속", "취약점", "망분리"], "wordCount": 1834, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "소닉월 원격접속 장비 SMA1000, 로그인 없이 설정을 바꾸는 취약점 악용 확인", "description": "회사 밖에서 내부망에 접속할 때 쓰는 소닉월(SonicWall) SMA1000 장비의 취약점 CVE-2026-152654가 실제 공격에 쓰인 것으로 확인됐습니다. 미국 사이버보안청(CISA)이 현지 날짜 12월 28일 이 취약점을 악용 확인 목록(KEV)에 올렸습니다.", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-29-sonicwall-sma1000-auth-bypass/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-29-sonicwall-sma1000-auth-bypass/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "소닉월", "SonicWall", "SMA1000", "CVE2026152654", "VPN보안", "원격접속", "취약점", "망분리"], "wordCount": 1819, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -105,20 +105,28 @@
 <p>소닉월은 12월 17일 취약점을 공개하면서 악용 시도로 의심되는 정황이 있으나 고객 피해는 확인되지 않았다고 밝혔습니다. 이후 CISA가 악용 확인 목록에 추가했습니다. 공격자와 피해 규모는 공개되지 않았고, 랜섬웨어 공격에 쓰였는지도 확인되지 않았습니다.</p>
 <p>SMA1000은 올해 7월과 9월에도 다른 취약점 네 건이 같은 목록에 올랐습니다. 7월의 두 건은 랜섬웨어 공격에 쓰인 것으로 표시돼 있습니다.</p>
 <h2 id="_4">대상별 할 일</h2>
-<p><strong>SMA1000을 쓰는 기업</strong>
-1. 모델과 펌웨어 버전을 확인하고, 해당하면 고친 버전으로 올립니다. 원격접속이 끊길 수 있으니 직원에게 미리 알립니다.
-2. 관리 화면(기본 TCP 8443)과 SSH(TCP 22)를 앞단 방화벽에서 막고, 관리용 내부망에서만 열리게 합니다. 공격자가 장비 자체의 SSH 설정을 바꿀 수 있으므로, 장비 설정에만 기대지 말고 앞단에서 막아야 합니다. 이 조치는 노출을 줄일 뿐 취약점을 고치지는 않습니다.
-3. 업데이트 전에 로그와 설정을 따로 보관합니다.
-4. 소닉월이 안내한 침해 흔적을 찾습니다. 관리자 로그인 기록 없이 성공한 관리 API 요청, 예상하지 못한 설정 내보내기, 바뀐 SSH 설정과 모르는 SSH 키, 낯선 주소의 root 접속, 새로 생긴 계정과 예약 작업이 단서입니다. 업데이트를 해도 공격자가 이미 만든 계정이나 키는 사라지지 않습니다.
-5. 침해가 의심되면 장비를 격리하고 증거를 보존한 뒤 새로 구성합니다. 장비에 저장된 계정 비밀번호, 인증서, 연동 계정도 모두 바꿉니다.</p>
-<p><strong>개발자와 중소기업</strong>
-- 장비 관리를 외부 업체에 맡겼다면 "SMA1000을 쓰는지, 버전이 무엇인지, 관리 화면이 외부에 열려 있는지" 세 가지를 물어보세요.</p>
-<p><strong>일반 직원</strong>
-- 직접 할 일은 없습니다. 회사가 원격접속 비밀번호를 바꾸라고 안내하면 공식 경로인지 확인한 뒤 따르세요.</p>
-<p><strong>IPS, 웹방화벽 관점</strong>
-- 관리 화면은 원래 인터넷에 열려 있으면 안 됩니다. 외부에서 접속된다면 접근 권한 설정이 빠졌거나 관리망이 분리되지 않았을 가능성이 큽니다.
-- 원격접속 장비는 방화벽 바깥이나 옆에 놓여 IPS 검사를 거치지 않는 구성이 많습니다. 장비로 향하는 통신이 검사 구간을 지나는지 확인하세요.
-- 로그인 화면을 거치지 않는 관리 API 요청은 로그인 실패 횟수를 세는 규칙에 걸리지 않습니다. 허용된 관리자 주소가 아닌 곳에서 온 관리 포트 접속 자체를 경보로 잡는 편이 확실합니다.</p>
+<p><strong>SMA1000을 쓰는 기업</strong></p>
+<ol>
+<li>모델과 펌웨어 버전을 확인하고, 해당하면 고친 버전으로 올립니다. 원격접속이 끊길 수 있으니 직원에게 미리 알립니다.</li>
+<li>관리 화면(기본 TCP 8443)과 SSH(TCP 22)를 앞단 방화벽에서 막고, 관리용 내부망에서만 열리게 합니다. 공격자가 장비 자체의 SSH 설정을 바꿀 수 있으므로, 장비 설정에만 기대지 말고 앞단에서 막아야 합니다. 이 조치는 노출을 줄일 뿐 취약점을 고치지는 않습니다.</li>
+<li>업데이트 전에 로그와 설정을 따로 보관합니다.</li>
+<li>소닉월이 안내한 침해 흔적을 찾습니다. 관리자 로그인 기록 없이 성공한 관리 API 요청, 예상하지 못한 설정 내보내기, 바뀐 SSH 설정과 모르는 SSH 키, 낯선 주소의 root 접속, 새로 생긴 계정과 예약 작업이 단서입니다. 업데이트를 해도 공격자가 이미 만든 계정이나 키는 사라지지 않습니다.</li>
+<li>침해가 의심되면 장비를 격리하고 증거를 보존한 뒤 새로 구성합니다. 장비에 저장된 계정 비밀번호, 인증서, 연동 계정도 모두 바꿉니다.</li>
+</ol>
+<p><strong>개발자와 중소기업</strong></p>
+<ul>
+<li>장비 관리를 외부 업체에 맡겼다면 "SMA1000을 쓰는지, 버전이 무엇인지, 관리 화면이 외부에 열려 있는지" 세 가지를 물어보세요.</li>
+</ul>
+<p><strong>일반 직원</strong></p>
+<ul>
+<li>직접 할 일은 없습니다. 회사가 원격접속 비밀번호를 바꾸라고 안내하면 공식 경로인지 확인한 뒤 따르세요.</li>
+</ul>
+<p><strong>IPS, 웹방화벽 관점</strong></p>
+<ul>
+<li>관리 화면은 원래 인터넷에 열려 있으면 안 됩니다. 외부에서 접속된다면 접근 권한 설정이 빠졌거나 관리망이 분리되지 않았을 가능성이 큽니다.</li>
+<li>원격접속 장비는 방화벽 바깥이나 옆에 놓여 IPS 검사를 거치지 않는 구성이 많습니다. 장비로 향하는 통신이 검사 구간을 지나는지 확인하세요.</li>
+<li>로그인 화면을 거치지 않는 관리 API 요청은 로그인 실패 횟수를 세는 규칙에 걸리지 않습니다. 허용된 관리자 주소가 아닌 곳에서 온 관리 포트 접속 자체를 경보로 잡는 편이 확실합니다.</li>
+</ul>
 <p>IPS와 웹방화벽 항목은 공개된 설명을 바탕으로 한 의견이며, 장비에서 시험한 결과는 아닙니다.</p>
 <h2 id="_5">한 줄 정리</h2>
 <p>SMA1000을 쓴다면 12.4.3-04052 이상으로 올리고, 관리 화면을 닫고, 침입 흔적까지 확인하세요.</p>

@@ -46,7 +46,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
 <script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "MongoDB Ops Manager 취약점, 로그인 없이 최고 관리자 비밀번호 변경 가능", "description": "데이터베이스 회사 몽고DB(MongoDB)의 관리 도구 Ops Manager에서 심각한 취약점 CVE-2026-155101이 공개됐습니다. 로그인하지 않은 공격자가 최고 관리자(Global Owner)를 포함한 다른 사용자의 비밀번호를 바꿀 수 있습니다. CVSS…", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-29-mongodb-ops-manager/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-29-mongodb-ops-manager/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "취약점", "MongoDB", "몽고DB", "OpsManager", "데이터베이스보안", "비밀번호재설정", "보안패치", "웹방화벽", "IPS", "개발보안"], "wordCount": 1358, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "MongoDB Ops Manager 취약점, 로그인 없이 최고 관리자 비밀번호 변경 가능", "description": "데이터베이스 회사 몽고DB(MongoDB)의 관리 도구 Ops Manager에서 심각한 취약점 CVE-2026-155101이 공개됐습니다. 로그인하지 않은 공격자가 최고 관리자(Global Owner)를 포함한 다른 사용자의 비밀번호를 바꿀 수 있습니다. CVSS…", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-29-mongodb-ops-manager/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-29-mongodb-ops-manager/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "취약점", "MongoDB", "몽고DB", "OpsManager", "데이터베이스보안", "비밀번호재설정", "보안패치", "웹방화벽", "IPS", "개발보안"], "wordCount": 1343, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -100,20 +100,28 @@
 <h2 id="_4">공격이 일어나고 있나</h2>
 <p>지금까지 공개된 실제 악용 사례는 확인하지 못했고, CISA의 악용 확인 목록(KEV)에도 없습니다. 다만 공격 방법을 보여 주는 코드가 공개됐다는 보도가 있어 업데이트를 미루지 않는 편이 안전합니다.</p>
 <h2 id="_5">대상별 할 일</h2>
-<p><strong>일반인</strong>
-- 직접 할 일은 없습니다.</p>
-<p><strong>개발자</strong>
-- 회원가입, 로그인, 비밀번호 재설정에서 아이디와 이메일을 비교하는 방식이 모두 같은지 확인하세요. 한 곳은 대소문자를 구분하고 다른 곳은 구분하지 않으면 비슷한 문제가 생깁니다.
-- 비밀번호 재설정 토큰은 이메일 문자열이 아니라 사용자 고유 번호에 묶으세요.</p>
-<p><strong>기업 담당자</strong>
-1. Ops Manager를 쓰는지, 버전이 무엇인지 확인합니다. 개발팀이 따로 설치한 서버도 찾아봅니다.
-2. 9.0.3 또는 8.0.29 이상으로 업데이트합니다.
-3. 바로 올릴 수 없다면 mms.user.invitationOnly 설정을 true로 바꿔 초대받은 사람만 가입하게 합니다. 노출을 줄이는 조치일 뿐 해결책은 아닙니다.
-4. 감사 기록에서 요청하지 않은 비밀번호 재설정과, 기존 사용자와 이름이 비슷한 새 계정이 있는지 봅니다.
-5. 관리 화면은 인터넷에서 분리하고 관리망에서만 접속하게 합니다.</p>
-<p><strong>IPS, 웹방화벽 관점</strong>
-- 관리 화면 앞에 웹방화벽이 있다면, 외부에서 오는 가입과 비밀번호 재설정 요청을 막거나 허용 IP로 제한하는 방법을 임시로 쓸 수 있습니다.
-- 요청 형식 자체는 정상 가입과 비슷할 수 있어 문자열 시그니처만으로는 놓칠 수 있습니다. 비영어 문자가 섞인 아이디를 탐지할 때는 정상 사용자가 걸리는지 먼저 확인하세요.</p>
+<p><strong>일반인</strong></p>
+<ul>
+<li>직접 할 일은 없습니다.</li>
+</ul>
+<p><strong>개발자</strong></p>
+<ul>
+<li>회원가입, 로그인, 비밀번호 재설정에서 아이디와 이메일을 비교하는 방식이 모두 같은지 확인하세요. 한 곳은 대소문자를 구분하고 다른 곳은 구분하지 않으면 비슷한 문제가 생깁니다.</li>
+<li>비밀번호 재설정 토큰은 이메일 문자열이 아니라 사용자 고유 번호에 묶으세요.</li>
+</ul>
+<p><strong>기업 담당자</strong></p>
+<ol>
+<li>Ops Manager를 쓰는지, 버전이 무엇인지 확인합니다. 개발팀이 따로 설치한 서버도 찾아봅니다.</li>
+<li>9.0.3 또는 8.0.29 이상으로 업데이트합니다.</li>
+<li>바로 올릴 수 없다면 mms.user.invitationOnly 설정을 true로 바꿔 초대받은 사람만 가입하게 합니다. 노출을 줄이는 조치일 뿐 해결책은 아닙니다.</li>
+<li>감사 기록에서 요청하지 않은 비밀번호 재설정과, 기존 사용자와 이름이 비슷한 새 계정이 있는지 봅니다.</li>
+<li>관리 화면은 인터넷에서 분리하고 관리망에서만 접속하게 합니다.</li>
+</ol>
+<p><strong>IPS, 웹방화벽 관점</strong></p>
+<ul>
+<li>관리 화면 앞에 웹방화벽이 있다면, 외부에서 오는 가입과 비밀번호 재설정 요청을 막거나 허용 IP로 제한하는 방법을 임시로 쓸 수 있습니다.</li>
+<li>요청 형식 자체는 정상 가입과 비슷할 수 있어 문자열 시그니처만으로는 놓칠 수 있습니다. 비영어 문자가 섞인 아이디를 탐지할 때는 정상 사용자가 걸리는지 먼저 확인하세요.</li>
+</ul>
 <p>웹방화벽 항목은 제조사 안내가 아닌 일반 권고입니다.</p>
 <h2 id="_6">한 줄 정리</h2>
 <p>Ops Manager를 직접 운영한다면 9.0.3 또는 8.0.29 이상인지 오늘 확인하고, 자유 가입 설정을 끄세요.</p>

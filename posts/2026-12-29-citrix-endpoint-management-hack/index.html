@@ -44,7 +44,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
 <script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "시트릭스 단말관리 클라우드 해킹, 오래된 부품 아파치 Axis 1.x가 입구였다", "description": "회사 휴대전화와 노트북을 원격으로 관리하는 시트릭스 엔드포인트 매니지먼트(Citrix Endpoint Management) 클라우드가 해킹돼 고객사 정보가 복사됐습니다. 시트릭스는 이 서비스를 쓰는 모든 고객에게 저장된 비밀번호와 키를 전부 바꾸라고 권했습니다.", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-29-citrix-endpoint-management-hack/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-29-citrix-endpoint-management-hack/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "시트릭스", "Citrix", "아파치Axis", "CVE202690436", "단말관리", "클라우드보안", "레거시시스템", "웹방화벽"], "wordCount": 1750, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "시트릭스 단말관리 클라우드 해킹, 오래된 부품 아파치 Axis 1.x가 입구였다", "description": "회사 휴대전화와 노트북을 원격으로 관리하는 시트릭스 엔드포인트 매니지먼트(Citrix Endpoint Management) 클라우드가 해킹돼 고객사 정보가 복사됐습니다. 시트릭스는 이 서비스를 쓰는 모든 고객에게 저장된 비밀번호와 키를 전부 바꾸라고 권했습니다.", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-29-citrix-endpoint-management-hack/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-29-citrix-endpoint-management-hack/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "시트릭스", "Citrix", "아파치Axis", "CVE202690436", "단말관리", "클라우드보안", "레거시시스템", "웹방화벽"], "wordCount": 1723, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -103,28 +103,38 @@
 </ul>
 <p>시트릭스는 영향을 받은 고객의 경우 암호화된 값까지 모두 노출된 것으로 본다고 밝혔습니다. 피해 고객사 수와 공격자는 공개되지 않았고, 다른 시트릭스 제품에 접근한 증거는 없다고 했습니다.</p>
 <h2 id="_3">대상별 할 일</h2>
-<p><strong>이 클라우드를 쓰는 기업, 시트릭스가 안내한 조치</strong>
-1. API 키와 토큰을 새로 발급합니다. 애플 기기 관리용 토큰도 포함합니다.
-2. 애플 푸시(APNs) 인증서 등 인증서를 갱신하거나 바꿉니다.
-3. 연동에 쓴 Active Directory와 Entra ID 계정 비밀번호를 바꿉니다.
-4. 정책으로 배포한 와이파이와 VPN 비밀번호를 바꿉니다.
-5. 12월 24일 이후 낯선 기기와 계정이 등록됐는지 확인합니다.
-6. 직원에게 이름과 연락처를 이용한 피싱을 알립니다.
-7. 개인정보가 포함됐다면 우리 회사의 통지와 신고 의무를 확인합니다.</p>
+<p><strong>이 클라우드를 쓰는 기업, 시트릭스가 안내한 조치</strong></p>
+<ol>
+<li>API 키와 토큰을 새로 발급합니다. 애플 기기 관리용 토큰도 포함합니다.</li>
+<li>애플 푸시(APNs) 인증서 등 인증서를 갱신하거나 바꿉니다.</li>
+<li>연동에 쓴 Active Directory와 Entra ID 계정 비밀번호를 바꿉니다.</li>
+<li>정책으로 배포한 와이파이와 VPN 비밀번호를 바꿉니다.</li>
+<li>12월 24일 이후 낯선 기기와 계정이 등록됐는지 확인합니다.</li>
+<li>직원에게 이름과 연락처를 이용한 피싱을 알립니다.</li>
+<li>개인정보가 포함됐다면 우리 회사의 통지와 신고 의무를 확인합니다.</li>
+</ol>
 <p>애플 인증서는 기존과 같은 애플 계정으로 갱신해야 합니다. 다르게 만들면 기기를 처음부터 다시 등록해야 할 수 있습니다.</p>
-<p><strong>직접 설치한 XenMobile Server를 쓰는 기업</strong>
-- 이번 유출과는 관련이 없다고 시트릭스가 밝혔지만 같은 취약점이 있습니다. 10.15 Rolling Patch 15 Hotfix, 10.16 Rolling Patch 10 Hotfix 또는 그 이후 버전을 설치합니다. 이름에 Hotfix가 붙은 것까지 확인하세요.</p>
-<p><strong>개발자와 시스템 운영자</strong>
-1. 자바로 만든 오래된 연동 시스템에서 Axis 1.x를 찾습니다. axis.jar나 axis-1.4.jar 같은 파일이 단서입니다. 2000년대에 만든 웹서비스(SOAP) 연동에 많이 쓰였습니다.
-2. Axis 1.x는 지원이 끝나 정식 수정 버전이 나오지 않습니다. 아파치는 Axis2 같은 다른 제품으로 옮기거나, 공개된 수정 코드를 적용해 직접 빌드하라고 안내합니다.
-3. 로그인 확인을 붙여 둔 서비스도 안전하지 않습니다. 이 결함은 인증 단계보다 먼저 작동합니다.
-4. 바로 옮길 수 없으면 외부 접속을 막고, 연동하는 상대 서버만 허용합니다.</p>
-<p><strong>직원</strong>
-- 회사 전산팀을 사칭해 기기 재등록이나 비밀번호 입력을 요구하는 문자를 조심합니다.</p>
-<p><strong>IPS, 웹방화벽 관점</strong>
-- 시트릭스는 자사 웹방화벽(NetScaler) 시그니처를 갱신하면 피해를 줄이는 데 도움이 된다고 안내한 것으로 보도됐습니다. 다른 장비를 쓴다면 이 CVE의 시그니처가 있는지 제조사에 확인하세요.
-- 연동용 SOAP 주소는 사람이 보는 화면이 아니라 보호 대상에서 빠지기 쉽습니다. XML 본문 검사가 켜져 있는지도 봐야 합니다.
-- 기관 간 연동은 상대 주소가 정해져 있습니다. 시그니처보다 허용 주소 제한이 먼저입니다.</p>
+<p><strong>직접 설치한 XenMobile Server를 쓰는 기업</strong></p>
+<ul>
+<li>이번 유출과는 관련이 없다고 시트릭스가 밝혔지만 같은 취약점이 있습니다. 10.15 Rolling Patch 15 Hotfix, 10.16 Rolling Patch 10 Hotfix 또는 그 이후 버전을 설치합니다. 이름에 Hotfix가 붙은 것까지 확인하세요.</li>
+</ul>
+<p><strong>개발자와 시스템 운영자</strong></p>
+<ol>
+<li>자바로 만든 오래된 연동 시스템에서 Axis 1.x를 찾습니다. axis.jar나 axis-1.4.jar 같은 파일이 단서입니다. 2000년대에 만든 웹서비스(SOAP) 연동에 많이 쓰였습니다.</li>
+<li>Axis 1.x는 지원이 끝나 정식 수정 버전이 나오지 않습니다. 아파치는 Axis2 같은 다른 제품으로 옮기거나, 공개된 수정 코드를 적용해 직접 빌드하라고 안내합니다.</li>
+<li>로그인 확인을 붙여 둔 서비스도 안전하지 않습니다. 이 결함은 인증 단계보다 먼저 작동합니다.</li>
+<li>바로 옮길 수 없으면 외부 접속을 막고, 연동하는 상대 서버만 허용합니다.</li>
+</ol>
+<p><strong>직원</strong></p>
+<ul>
+<li>회사 전산팀을 사칭해 기기 재등록이나 비밀번호 입력을 요구하는 문자를 조심합니다.</li>
+</ul>
+<p><strong>IPS, 웹방화벽 관점</strong></p>
+<ul>
+<li>시트릭스는 자사 웹방화벽(NetScaler) 시그니처를 갱신하면 피해를 줄이는 데 도움이 된다고 안내한 것으로 보도됐습니다. 다른 장비를 쓴다면 이 CVE의 시그니처가 있는지 제조사에 확인하세요.</li>
+<li>연동용 SOAP 주소는 사람이 보는 화면이 아니라 보호 대상에서 빠지기 쉽습니다. XML 본문 검사가 켜져 있는지도 봐야 합니다.</li>
+<li>기관 간 연동은 상대 주소가 정해져 있습니다. 시그니처보다 허용 주소 제한이 먼저입니다.</li>
+</ul>
 <p>IPS와 웹방화벽 항목의 점검 방법은 우리의 의견이며, 장비에서 시험한 결과는 아닙니다.</p>
 <h2 id="_4">한 줄 정리</h2>
 <p>시트릭스 고객은 저장한 키를 모두 바꾸고, 다른 회사도 오래된 Axis 1.x가 남아 있는지 지금 찾아보세요.</p>

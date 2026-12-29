@@ -50,7 +50,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
 <script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "온프레미스 LLM 주간 동향: GLM-5.4 가중치 공개와 vLLM·SGLang의 ROCm 지원 확대", "description": "이번 주 글로벌 기업용 온프레미스 LLM 시장에서 가장 눈여겨볼 변화는 GLM-5.4의 공개 가중치 배포, vLLM 0.36.0 출시, SGLang 1.0.1의 GitHub 정식 릴리스입니다. 특히 Qwen4의 ROCm 지원 확대와 SGLang의 AMD GPU 전용…", "datePublished": "2026-12-28T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-28-onprem-llm-weekly-briefing/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-28-onprem-llm-weekly-briefing/"}, "image": "https://daiskim.github.io/assets/images/2026-12-28-llm-briefing/01-main-changes.png", "articleSection": "AI", "keywords": ["온프레미스LLM", "AI어플라이언스", "LLM", "GLM", "GLM54", "vLLM", "SGLang", "AMD", "MI300X", "ROCm", "기업용AI", "AI인프라", "GPU", "추론엔진", "모델배포"], "wordCount": 8718, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "온프레미스 LLM 주간 동향: GLM-5.4 가중치 공개와 vLLM·SGLang의 ROCm 지원 확대", "description": "이번 주 글로벌 기업용 온프레미스 LLM 시장에서 가장 눈여겨볼 변화는 GLM-5.4의 공개 가중치 배포, vLLM 0.36.0 출시, SGLang 1.0.1의 GitHub 정식 릴리스입니다. 특히 Qwen4의 ROCm 지원 확대와 SGLang의 AMD GPU 전용…", "datePublished": "2026-12-28T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-28-onprem-llm-weekly-briefing/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-28-onprem-llm-weekly-briefing/"}, "image": "https://daiskim.github.io/assets/images/2026-12-28-llm-briefing/01-main-changes.png", "articleSection": "AI", "keywords": ["온프레미스LLM", "AI어플라이언스", "LLM", "GLM", "GLM54", "vLLM", "SGLang", "AMD", "MI300X", "ROCm", "기업용AI", "AI인프라", "GPU", "추론엔진", "모델배포"], "wordCount": 8702, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -228,12 +228,14 @@
 <p>GLM-5.4는 가중치를 공개했지만 범용 오픈소스 라이선스가 아닌 자체 라이선스를 적용합니다. 현재 공개 라이선스에는 MaaS(모델 서비스) 사업을 운영하는 라이선스 사용자 또는 계열사의 연속 12개월 합산 매출이 10억 달러(USD 1B)를 초과하면, 상용 사용 전 Z.ai의 보안 심사를 받아야 한다는 조건이 명시되어 있습니다.</p>
 <p>Hugging Face 커밋 이력에는 12월 23일 11:21 최초 등록 후 15:32 라이선스 갱신 기록이 있습니다. 초기 기준 100억 달러에서 10억 달러로 강화됐다는 공개 보도가 있으며, 현재 적용 기준은 최신 라이선스 전문에서 확인해야 합니다. 단순 제품 내 특정 기능에 모델을 넣거나 다른 사업자의 호스팅 모델 요청을 중계하는 형태는 MaaS 정의에서 제외되는 경우가 있으므로 사업 모델별 적용 여부를 검토해야 합니다.</p>
 <p><strong>제품·사업 시사점:</strong> 상용 어플라이언스 탑재, 모델 가중치 재배포, 고객 대상 추론 서비스의 권리·의무를 각각 검토하고, 배포 당시 라이선스 전문과 체크섬·리비전을 함께 보관하는 것이 좋습니다. 이 설명은 법률 의견이 아니라 제품 컴플라이언스 검토 항목입니다.</p>
-<p>공식·참고 자료:
-- <a href="https://z.ai/blog/glm-5.4" target="_blank" rel="noopener noreferrer">GLM-5.4 최초 소개</a>
-- <a href="https://huggingface.co/zai-org/GLM-5.4" target="_blank" rel="noopener noreferrer">GLM-5.4 가중치 및 모델 카드</a>
-- <a href="https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">최신 라이선스</a>
-- <a href="https://huggingface.co/zai-org/GLM-5.4/commits/main" target="_blank" rel="noopener noreferrer">라이선스 변경 이력</a>
-- <a href="https://tokenstead.ai/guides/glm-54-open-weights" target="_blank" rel="noopener noreferrer">초기 라이선스 변경 관련 보도</a></p>
+<p>공식·참고 자료:</p>
+<ul>
+<li><a href="https://z.ai/blog/glm-5.4" target="_blank" rel="noopener noreferrer">GLM-5.4 최초 소개</a></li>
+<li><a href="https://huggingface.co/zai-org/GLM-5.4" target="_blank" rel="noopener noreferrer">GLM-5.4 가중치 및 모델 카드</a></li>
+<li><a href="https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">최신 라이선스</a></li>
+<li><a href="https://huggingface.co/zai-org/GLM-5.4/commits/main" target="_blank" rel="noopener noreferrer">라이선스 변경 이력</a></li>
+<li><a href="https://tokenstead.ai/guides/glm-54-open-weights" target="_blank" rel="noopener noreferrer">초기 라이선스 변경 관련 보도</a></li>
+</ul>
 <h2 id="3">3. 추론·배포 소프트웨어</h2>
 <h3 id="vllm-0360">vLLM 0.36.0 정식 출시</h3>
 <p>12월 25일 공개된 vLLM 0.36.0은 1,055개 커밋과 427명의 기여자가 참여한 릴리스입니다. 직전 정식 버전 0.35.0은 12월 8일 공개됐습니다. 그렇기 때문에 아래 비교는 지난주 출시 대비가 아니라 직전 정식 버전 대비입니다.</p>
@@ -292,10 +294,12 @@
 <pre><code class="language-bash">docker pull vllm/vllm-openai-rocm:v0.36.0
 </code></pre>
 <p>중요한 구분: GLM-5.4는 이 정식 vLLM 0.36.0 이미지에서 지원이 확인된 모델이 아닙니다. GLM-5.4 공식 vLLM 배포 가이드는 전용 프리뷰 이미지 또는 0.37.0 이상 개발 빌드를 요구하며, AMD의 검증 대상은 MI350X·MI355X입니다. MI300X 실행 가능성은 별도의 실험 과제입니다.</p>
-<p>공식 자료:
-- <a href="https://github.com/vllm-project/vllm/releases/tag/v0.35.0" target="_blank" rel="noopener noreferrer">vLLM 0.35.0</a>
-- <a href="https://github.com/vllm-project/vllm/releases/tag/v0.36.0" target="_blank" rel="noopener noreferrer">vLLM 0.36.0</a>
-- <a href="https://recipes.vllm.ai/zai-org/GLM-5.4" target="_blank" rel="noopener noreferrer">GLM-5.4 전용 vLLM 배포 가이드</a></p>
+<p>공식 자료:</p>
+<ul>
+<li><a href="https://github.com/vllm-project/vllm/releases/tag/v0.35.0" target="_blank" rel="noopener noreferrer">vLLM 0.35.0</a></li>
+<li><a href="https://github.com/vllm-project/vllm/releases/tag/v0.36.0" target="_blank" rel="noopener noreferrer">vLLM 0.36.0</a></li>
+<li><a href="https://recipes.vllm.ai/zai-org/GLM-5.4" target="_blank" rel="noopener noreferrer">GLM-5.4 전용 vLLM 배포 가이드</a></li>
+</ul>
 <h3 id="sglang-101-amd">SGLang 1.0.1 — AMD 전용 이미지와 성능 개선</h3>
 <p>SGLang 1.0.1의 GitHub 릴리스 날짜는 12월 22일(UTC)입니다. PyPI의 1.0.1 배포 파일에는 12월 19일 업로드 날짜가 표시됩니다. 패키지 업로드일과 GitHub 정식 릴리스 발표일은 구분해야 합니다. 직전 GitHub 정식 버전 1.0.0은 12월 4일 공개됐습니다.</p>
 <p>이번 릴리스는 GPU 플랫폼별 Docker 저장소를 명확히 분리하고 Nightly Build와 정식 릴리스 저장소를 구분했습니다. NVIDIA의 기본 환경은 CUDA 13.4와 PyTorch 2.15 조합입니다.</p>
@@ -373,12 +377,14 @@
 <pre><code class="language-bash">docker pull lmsysorg/sglang-rocm:v1.0.1-rocm10-mi30x
 </code></pre>
 <p>GLM-5.4 Day-0 지원은 12월 23일 별도의 프리뷰 빌드 및 공식 배포 레시피로 발표됐습니다. 따라서 일반 SGLang 1.0.1 MI30x 이미지가 GLM-5.4까지 지원한다고 가정해서는 안 됩니다.</p>
-<p>공식 자료:
-- <a href="https://github.com/sgl-project/sglang/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">SGLang 1.0.0</a>
-- <a href="https://github.com/sgl-project/sglang/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">SGLang 1.0.1</a>
-- <a href="https://pypi.org/project/sglang/1.0.1/" target="_blank" rel="noopener noreferrer">SGLang 1.0.1 PyPI 파일</a>
-- <a href="https://www.sglang.io/blog/glm-5.4-day0-support" target="_blank" rel="noopener noreferrer">GLM-5.4 Day-0 발표</a>
-- <a href="https://docs.sglang.io/cookbook/autoregressive/GLM/GLM-5.4" target="_blank" rel="noopener noreferrer">GLM-5.4 배포 가이드</a></p>
+<p>공식 자료:</p>
+<ul>
+<li><a href="https://github.com/sgl-project/sglang/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">SGLang 1.0.0</a></li>
+<li><a href="https://github.com/sgl-project/sglang/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">SGLang 1.0.1</a></li>
+<li><a href="https://pypi.org/project/sglang/1.0.1/" target="_blank" rel="noopener noreferrer">SGLang 1.0.1 PyPI 파일</a></li>
+<li><a href="https://www.sglang.io/blog/glm-5.4-day0-support" target="_blank" rel="noopener noreferrer">GLM-5.4 Day-0 발표</a></li>
+<li><a href="https://docs.sglang.io/cookbook/autoregressive/GLM/GLM-5.4" target="_blank" rel="noopener noreferrer">GLM-5.4 배포 가이드</a></li>
+</ul>
 <h3 id="vllm-sglang">vLLM과 SGLang 비교</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -788,10 +794,12 @@
 </table></div>
 <figure class="post-figure"><img alt="가격·기업 도입·하드웨어 시장" src="/assets/images/2026-12-28-llm-briefing/13-market-trends.png" loading="lazy" decoding="async" /></figure>
 <p><em>GLM-5.4 가중치 공개는 모델 공급 방식의 변화이며, GPU 가격 또는 API 가격 인하를 의미하지 않습니다.</em></p>
-<p>공식 추적 자료:
-- <a href="https://newsroom.amd.com/" target="_blank" rel="noopener noreferrer">AMD Newsroom</a>
-- <a href="https://nvidianews.nvidia.com/" target="_blank" rel="noopener noreferrer">NVIDIA Newsroom</a>
-- <a href="https://www.hpe.com/us/en/newsroom.html" target="_blank" rel="noopener noreferrer">HPE Newsroom</a></p>
+<p>공식 추적 자료:</p>
+<ul>
+<li><a href="https://newsroom.amd.com/" target="_blank" rel="noopener noreferrer">AMD Newsroom</a></li>
+<li><a href="https://nvidianews.nvidia.com/" target="_blank" rel="noopener noreferrer">NVIDIA Newsroom</a></li>
+<li><a href="https://www.hpe.com/us/en/newsroom.html" target="_blank" rel="noopener noreferrer">HPE Newsroom</a></li>
+</ul>
 <h2 id="7">7. 이번 주 제품 개발 우선순위 및 권장 벤치마크</h2>
 <p>온프레미스 AI 어플라이언스의 관점에서 신규 하드웨어 구입보다 우선 기존 GPU에서 추론 엔진의 안정성, 성능 및 모델 호환성을 검증하는 것이 합리적입니다. 아래는 확인된 우선순위 6개를 보존한 후 이번 팩트체크에서 확인한 사항을 별도 추가한 실무 검증 계획입니다.</p>
 <div class="table-wrap"><table>

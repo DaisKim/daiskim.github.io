@@ -46,7 +46,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
 <script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "코인베이스, 크리스마스에 입금 처리 버그로 회사 자금 탈취", "description": "미국 최대 가상자산 거래소 코인베이스(Coinbase)가 12월 25일 입금 처리 버그를 악용당해 회사 자금을 도난당했다고 인정했습니다. 회사는 고객 자금에는 영향이 없다고 밝혔습니다. 다만 피해 규모를 두고 회사의 표현과 외부 추정의 차이가 큽니다.", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-29-coinbase-deposit-bug/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-29-coinbase-deposit-bug/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "코인베이스", "Coinbase", "가상자산", "암호화폐", "해킹", "USDC", "피싱주의", "이상거래탐지", "웹방화벽", "개발보안"], "wordCount": 1326, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "코인베이스, 크리스마스에 입금 처리 버그로 회사 자금 탈취", "description": "미국 최대 가상자산 거래소 코인베이스(Coinbase)가 12월 25일 입금 처리 버그를 악용당해 회사 자금을 도난당했다고 인정했습니다. 회사는 고객 자금에는 영향이 없다고 밝혔습니다. 다만 피해 규모를 두고 회사의 표현과 외부 추정의 차이가 큽니다.", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-29-coinbase-deposit-bug/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-29-coinbase-deposit-bug/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "코인베이스", "Coinbase", "가상자산", "암호화폐", "해킹", "USDC", "피싱주의", "이상거래탐지", "웹방화벽", "개발보안"], "wordCount": 1318, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -104,17 +104,23 @@
 <p>이번 사고는 비밀번호나 계정이 털린 유형이 아니라, 돈을 처리하는 순서와 검증의 허점을 노린 유형으로 보입니다. 구체적인 원인은 공개되지 않았습니다.</p>
 <p>이런 공격은 정상 사용자의 요청과 모양이 같을 수 있습니다. 웹방화벽과 IPS는 알려진 공격 문자열이나 비정상 형식을 찾는 데 강하지만, 형식이 정상인 요청이 업무 규칙을 어기는지는 판단하기 어렵습니다. 그래서 서비스 안쪽의 검증과 이상 거래 탐지가 따로 필요합니다.</p>
 <h2 id="_4">대상별 할 일</h2>
-<p><strong>일반인</strong>
-- 회사 발표대로라면 코인베이스 이용자가 급히 할 일은 없습니다.
-- "코인베이스 사고 보상", "자산을 안전한 지갑으로 옮기세요" 같은 문자, 메일, 전화는 사기를 의심하세요. 링크를 누르지 말고 공식 앱에서 직접 확인하세요.
-- 코인베이스는 같은 주에 신원확인 업체 AU10TIX 침해로 고객 이름과 신분증 정보 등이 노출됐다고도 알렸습니다. 이번 사고와는 별개입니다. 안내를 받은 이용자는 사칭 연락을 특히 조심하세요.</p>
-<p><strong>개발자</strong>
-- 입금 확정 전에 출금이나 전환이 가능한 구간이 있는지 확인하세요.
-- 같은 요청의 반복 처리, 동시 요청, 취소와 재시도 상황을 시험 항목에 넣으세요.
-- 장부 잔액과 실제 보유액을 자동으로 자주 대조하세요.</p>
-<p><strong>기업</strong>
-- 짧은 시간에 큰 금액이 빠져나갈 때 자동으로 멈추는 한도를 두세요.
-- 연휴와 야간에도 출금을 멈출 수 있는 담당자와 연락 순서를 정해 두세요. 이번 일도 크리스마스에 일어났습니다.</p>
+<p><strong>일반인</strong></p>
+<ul>
+<li>회사 발표대로라면 코인베이스 이용자가 급히 할 일은 없습니다.</li>
+<li>"코인베이스 사고 보상", "자산을 안전한 지갑으로 옮기세요" 같은 문자, 메일, 전화는 사기를 의심하세요. 링크를 누르지 말고 공식 앱에서 직접 확인하세요.</li>
+<li>코인베이스는 같은 주에 신원확인 업체 AU10TIX 침해로 고객 이름과 신분증 정보 등이 노출됐다고도 알렸습니다. 이번 사고와는 별개입니다. 안내를 받은 이용자는 사칭 연락을 특히 조심하세요.</li>
+</ul>
+<p><strong>개발자</strong></p>
+<ul>
+<li>입금 확정 전에 출금이나 전환이 가능한 구간이 있는지 확인하세요.</li>
+<li>같은 요청의 반복 처리, 동시 요청, 취소와 재시도 상황을 시험 항목에 넣으세요.</li>
+<li>장부 잔액과 실제 보유액을 자동으로 자주 대조하세요.</li>
+</ul>
+<p><strong>기업</strong></p>
+<ul>
+<li>짧은 시간에 큰 금액이 빠져나갈 때 자동으로 멈추는 한도를 두세요.</li>
+<li>연휴와 야간에도 출금을 멈출 수 있는 담당자와 연락 순서를 정해 두세요. 이번 일도 크리스마스에 일어났습니다.</li>
+</ul>
 <p>위 개발자와 기업 항목은 코인베이스가 밝힌 원인이 아니라 일반 권고입니다.</p>
 <h2 id="_5">한 줄 정리</h2>
 <p>고객 돈은 안전하다는 것이 회사의 설명이지만 피해액은 아직 확정되지 않았고, 이용자는 사고를 핑계로 한 사칭 연락부터 조심해야 합니다.</p>

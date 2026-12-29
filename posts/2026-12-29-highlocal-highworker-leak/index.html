@@ -44,7 +44,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
 <script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "언어교환 앱 하이로컬과 외국인 근로자 앱 하이워커, 대화 내용까지 유출", "description": "언어교환 앱 하이로컬(Hilokal)과 외국인 근로자용 통번역 앱 하이워커를 운영하는 회사가 해킹됐습니다. 이름과 전화번호뿐 아니라 이용자가 쓴 메시지 일부와 작업장 안전 대화까지 유출됐습니다. 피해 인원은 공개되지 않았습니다.", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-29-highlocal-highworker-leak/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-29-highlocal-highworker-leak/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "하이로컬", "하이워커", "개인정보유출", "언어교환앱", "외국인근로자", "페이팔", "피싱주의", "정보보안"], "wordCount": 1478, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "언어교환 앱 하이로컬과 외국인 근로자 앱 하이워커, 대화 내용까지 유출", "description": "언어교환 앱 하이로컬(Hilokal)과 외국인 근로자용 통번역 앱 하이워커를 운영하는 회사가 해킹됐습니다. 이름과 전화번호뿐 아니라 이용자가 쓴 메시지 일부와 작업장 안전 대화까지 유출됐습니다. 피해 인원은 공개되지 않았습니다.", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-29-highlocal-highworker-leak/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-29-highlocal-highworker-leak/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "하이로컬", "하이워커", "개인정보유출", "언어교환앱", "외국인근로자", "페이팔", "피싱주의", "정보보안"], "wordCount": 1447, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -94,38 +94,54 @@
 </ul>
 <p>회사는 접근을 막고 모든 이용자를 로그아웃했으며 취약점을 고쳤다고 밝혔습니다. 어떤 취약점이었는지는 공개하지 않았습니다.</p>
 <h2 id="_2">무엇이 유출됐나</h2>
-<p><strong>하이로컬 회원</strong>
-- 이메일, 이름, 전화번호, 생일, 성별, 국가, 최근 접속 IP
-- 직접 쓴 글, 일부 노트와 메시지 내용
-- 일부 회원은 암호화된 비밀번호, 페이팔(PayPal) 계정 정보, 정산 관련 정보 (정산 정보의 구체적인 항목은 회사가 확인 중)</p>
-<p><strong>하이로컬 트레이너 지원자</strong>
-- 연락처와 생년월일, 자기소개서, 지원 상태, 페이팔 계정 정보, 음성 메시지 링크</p>
-<p><strong>하이워커 이용자와 고객사</strong>
-- 이름, 로그인 아이디, 부서, 직무, 직위
-- 일부는 작업 전 안전 회의(TBM) 대화 내용과 유해물질 취급 기록
-- 상담한 고객사 담당자의 명함 정보</p>
+<p><strong>하이로컬 회원</strong></p>
+<ul>
+<li>이메일, 이름, 전화번호, 생일, 성별, 국가, 최근 접속 IP</li>
+<li>직접 쓴 글, 일부 노트와 메시지 내용</li>
+<li>일부 회원은 암호화된 비밀번호, 페이팔(PayPal) 계정 정보, 정산 관련 정보 (정산 정보의 구체적인 항목은 회사가 확인 중)</li>
+</ul>
+<p><strong>하이로컬 트레이너 지원자</strong></p>
+<ul>
+<li>연락처와 생년월일, 자기소개서, 지원 상태, 페이팔 계정 정보, 음성 메시지 링크</li>
+</ul>
+<p><strong>하이워커 이용자와 고객사</strong></p>
+<ul>
+<li>이름, 로그인 아이디, 부서, 직무, 직위</li>
+<li>일부는 작업 전 안전 회의(TBM) 대화 내용과 유해물질 취급 기록</li>
+<li>상담한 고객사 담당자의 명함 정보</li>
+</ul>
 <p>회사는 하이워커에서 조회된 구성원 목록에 전화번호와 비밀번호는 없었다고 설명했습니다.</p>
 <h2 id="_3">왜 더 조심해야 하나</h2>
 <p>대화 내용을 아는 사람은 친구나 선생님을 사칭하기 쉽습니다. 외국인 근로자는 한국어 안내가 익숙하지 않아 회사나 기관을 사칭한 연락에 더 취약할 수 있습니다. 주변에 이 앱을 쓰는 동료가 있다면 내용을 전해 주세요.</p>
 <h2 id="_4">대상별 할 일</h2>
-<p><strong>이용자, 회사가 안내한 조치</strong>
-1. 하이로컬 비밀번호를 바꾸고, 같은 비밀번호를 쓰는 다른 서비스도 바꿉니다.
-2. 페이팔을 연결했다면 로그인 기록과 거래 내역을 확인합니다.
-3. 사칭 이메일, 문자, 전화와 출처를 모르는 링크를 조심합니다.</p>
-<p><strong>이용자, 추가로 권하는 조치</strong>
-1. 페이팔과 이메일에 2단계 인증을 켭니다.
-2. 예전 대화 내용을 꺼내며 돈이나 인증번호를 요구하면 다른 방법으로 본인인지 확인합니다.</p>
-<p><strong>하이워커를 쓰는 회사</strong>
-1. 우리 회사 정보가 조회됐는지 운영사에 확인합니다. 회사는 조회가 확인된 고객사에 전화와 이메일로 알렸다고 합니다.
-2. 직원에게 사고 내용을 알기 쉬운 말과 직원의 언어로 안내합니다.
-3. 직원 정보의 처리를 맡긴 관계라면 회사가 따로 해야 할 통지나 신고가 있는지 확인합니다.</p>
-<p><strong>개발자</strong>
-1. 백업 파일을 서비스 서버와 다른 곳에 두고, 암호화 키는 따로 보관합니다.
-2. 메시지와 안전 기록은 필요한 기간만 보관하고 지웁니다.
-3. 두 서비스가 관리자 계정이나 내부망을 함께 쓰는지 점검합니다. 한쪽이 뚫리면 다른 쪽도 위험해집니다.</p>
-<p><strong>IPS, 웹방화벽 관점</strong>
-- 백업 파일은 크기가 크기 때문에, 서버에서 바깥으로 나가는 전송량을 감시하면 늦게라도 알아챌 수 있습니다. 들어오는 공격만 검사하는 설정이라면 이 부분을 놓칩니다.
-- 관리용 시스템과 영업 시스템도 웹방화벽 보호 대상인지, 외부에서 접속할 필요가 있는지 확인하세요.</p>
+<p><strong>이용자, 회사가 안내한 조치</strong></p>
+<ol>
+<li>하이로컬 비밀번호를 바꾸고, 같은 비밀번호를 쓰는 다른 서비스도 바꿉니다.</li>
+<li>페이팔을 연결했다면 로그인 기록과 거래 내역을 확인합니다.</li>
+<li>사칭 이메일, 문자, 전화와 출처를 모르는 링크를 조심합니다.</li>
+</ol>
+<p><strong>이용자, 추가로 권하는 조치</strong></p>
+<ol>
+<li>페이팔과 이메일에 2단계 인증을 켭니다.</li>
+<li>예전 대화 내용을 꺼내며 돈이나 인증번호를 요구하면 다른 방법으로 본인인지 확인합니다.</li>
+</ol>
+<p><strong>하이워커를 쓰는 회사</strong></p>
+<ol>
+<li>우리 회사 정보가 조회됐는지 운영사에 확인합니다. 회사는 조회가 확인된 고객사에 전화와 이메일로 알렸다고 합니다.</li>
+<li>직원에게 사고 내용을 알기 쉬운 말과 직원의 언어로 안내합니다.</li>
+<li>직원 정보의 처리를 맡긴 관계라면 회사가 따로 해야 할 통지나 신고가 있는지 확인합니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ol>
+<li>백업 파일을 서비스 서버와 다른 곳에 두고, 암호화 키는 따로 보관합니다.</li>
+<li>메시지와 안전 기록은 필요한 기간만 보관하고 지웁니다.</li>
+<li>두 서비스가 관리자 계정이나 내부망을 함께 쓰는지 점검합니다. 한쪽이 뚫리면 다른 쪽도 위험해집니다.</li>
+</ol>
+<p><strong>IPS, 웹방화벽 관점</strong></p>
+<ul>
+<li>백업 파일은 크기가 크기 때문에, 서버에서 바깥으로 나가는 전송량을 감시하면 늦게라도 알아챌 수 있습니다. 들어오는 공격만 검사하는 설정이라면 이 부분을 놓칩니다.</li>
+<li>관리용 시스템과 영업 시스템도 웹방화벽 보호 대상인지, 외부에서 접속할 필요가 있는지 확인하세요.</li>
+</ul>
 <p>개발자와 IPS 항목은 일반 권고이며 이번 사고의 원인을 뜻하지 않습니다.</p>
 <h2 id="_5">한 줄 정리</h2>
 <p>내 대화 내용을 아는 연락이라도 믿지 말고, 비밀번호와 페이팔 거래 내역부터 확인하세요.</p>

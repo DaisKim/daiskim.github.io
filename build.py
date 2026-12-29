@@ -135,9 +135,78 @@ def clean_md_text(md_text: str) -> str:
     return t.strip()
 
 
+# --------------------------------------------------------------------------- #
+# Markdown preprocessing
+# --------------------------------------------------------------------------- #
+
+# A list item that starts a new top-level list (up to 3 spaces of indentation).
+_LIST_ITEM_RE = re.compile(r"^\s{0,3}(?:[-*+]|\d+\.)\s+")
+# Any list item line, including nested ones, used to classify the previous line.
+_ANY_LIST_ITEM_RE = re.compile(r"^\s*(?:[-*+]|\d+\.)\s+")
+_ATX_HEADING_RE = re.compile(r"^\s{0,3}#{1,6}(?:\s|$)")
+_BLOCKQUOTE_RE = re.compile(r"^\s{0,3}>")
+_TABLE_ROW_RE = re.compile(r"^\s*\|")
+_HR_RE = re.compile(r"^\s{0,3}([-*_])(?:\s*\1){2,}\s*$")
+_HTML_LINE_RE = re.compile(r"^\s{0,3}<(?:/?[A-Za-z][A-Za-z0-9-]*(?:\s|/?>|$)|!--)")
+_FENCE_OPEN_RE = re.compile(r"^\s{0,3}(`{3,}|~{3,})(.*)$")
+
+
+def _is_block_start(line: str) -> bool:
+    """True when the line already begins a block (list, heading, quote, table, rule, HTML)."""
+    return bool(
+        _ANY_LIST_ITEM_RE.match(line)
+        or _ATX_HEADING_RE.match(line)
+        or _BLOCKQUOTE_RE.match(line)
+        or _TABLE_ROW_RE.match(line)
+        or _HR_RE.match(line)
+        or _HTML_LINE_RE.match(line)
+    )
+
+
+def preprocess_markdown(md_text: str) -> str:
+    """Ensure a blank line separates a plain paragraph line from a following list item.
+
+    Python-Markdown (with sane_lists) only recognises a list when a blank line
+    precedes it. Posts often put a bold lead-in line such as
+    ``**홈페이지 운영자와 기업**`` directly above ``1. ...``; without the blank
+    line the items collapse into the preceding paragraph. Fenced code blocks
+    (``` or ~~~) are left untouched.
+    """
+    lines = md_text.split("\n")
+    out = []
+    fence_char = None  # fence character while inside a fenced code block
+    fence_len = 0
+    for line in lines:
+        if fence_char is None:
+            fm = _FENCE_OPEN_RE.match(line)
+            # A backtick fence's info string may not contain a backtick.
+            if fm and not (fm.group(1)[0] == "`" and "`" in fm.group(2)):
+                fence_char = fm.group(1)[0]
+                fence_len = len(fm.group(1))
+                out.append(line)
+                continue
+            prev = out[-1] if out else ""
+            if (
+                _LIST_ITEM_RE.match(line)
+                and prev.strip()
+                and not _is_block_start(prev)
+            ):
+                out.append("")
+            out.append(line)
+        else:
+            out.append(line)
+            close = re.match(
+                r"^\s{0,3}(%s{%d,})\s*$" % (re.escape(fence_char), fence_len), line
+            )
+            if close:
+                fence_char = None
+                fence_len = 0
+    return "\n".join(out)
+
+
 def render_markdown(md_text: str) -> str:
     MD.reset()
-    out = MD.convert(md_text)
+    out = MD.convert(preprocess_markdown(md_text))
     # external links open in a new tab
     def add_target(m):
         tag = m.group(0)
