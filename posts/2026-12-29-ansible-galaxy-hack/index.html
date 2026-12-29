@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="DaisKim 보안·AI 노트">
 <meta property="article:published_time" content="2026-12-29T09:00:00+09:00">
-<meta property="article:modified_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-30T09:00:00+09:00">
 <meta property="article:section" content="보안">
 <meta property="article:tag" content="보안뉴스">
 <meta property="article:tag" content="앤서블">
@@ -44,7 +44,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
 <script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var v=localStorage.getItem('daiskim-view');document.documentElement.setAttribute('data-view',v==='card'?'card':'list');}catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "서버 자동화 저장소 앤서블 갤럭시 해킹, 12월 7일 이후 받은 파일을 확인하세요", "description": "서버 설정을 자동으로 처리하는 도구 앤서블(Ansible)의 공식 공유 저장소 앤서블 갤럭시(Ansible Galaxy)가 보안 사고로 멈췄습니다. 운영진은 28일 사고를 공식 확인하고 사이트를 닫은 채 조사하고 있습니다.", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-29T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-29-ansible-galaxy-hack/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-29-ansible-galaxy-hack/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "앤서블", "Ansible", "앤서블갤럭시", "레드햇", "공급망공격", "데브옵스", "깃허브", "서버보안"], "wordCount": 1708, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "서버 자동화 저장소 앤서블 갤럭시 해킹, 12월 7일 이후 받은 파일을 확인하세요", "description": "서버 설정을 자동으로 처리하는 도구 앤서블(Ansible)의 공식 공유 저장소 앤서블 갤럭시(Ansible Galaxy)가 보안 사고로 멈췄습니다. 운영진은 28일 사고를 공식 확인하고 사이트를 닫은 채 조사하고 있습니다.", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-30T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-29-ansible-galaxy-hack/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-29-ansible-galaxy-hack/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "앤서블", "Ansible", "앤서블갤럭시", "레드햇", "공급망공격", "데브옵스", "깃허브", "서버보안"], "wordCount": 2138, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -75,16 +75,17 @@
       <a class="badge badge--security" href="/category/security/">보안</a>
       <time datetime="2026-12-29">2026년 12월 29일</time>
       <span class="dot" aria-hidden="true">·</span>
-      <span>약 4분 읽기</span>
-      
+      <span>약 5분 읽기</span>
+      <span class="post-updated">최종 수정 2026년 12월 30일</span>
     </div>
     <h1 class="post-title">서버 자동화 저장소 앤서블 갤럭시 해킹, 12월 7일 이후 받은 파일을 확인하세요</h1>
   </header>
   <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">앤서블 갤럭시는 무엇인가</a></li><li><a href="#_2">확인된 것과 확인되지 않은 것</a></li><li><a href="#_3">대상별 할 일</a></li><li><a href="#_4">한 줄 정리</a></li><li><a href="#_5">출처</a></li></ol></nav>
   <div class="post-body">
-<p>기준일: 2026년 12월 29일 오후 4시 (한국시간)</p>
+<p>기준일: 2026년 12월 30일 오전 1시 30분 (한국시간)</p>
+<p>보완(12월 30일): 라바의 상세 보고에서 이용자 인증값이 공개 기록에 노출된 사실이 나와 관련 내용과 할 일을 고쳤습니다.</p>
 <p>서버 설정을 자동으로 처리하는 도구 앤서블(Ansible)의 공식 공유 저장소 앤서블 갤럭시(Ansible Galaxy)가 보안 사고로 멈췄습니다. 운영진은 28일 사고를 공식 확인하고 사이트를 닫은 채 조사하고 있습니다.</p>
-<p>발견한 보안업체 라바(Lava Security)는 공격이 12월 7일에 있었다고 밝혔습니다. 그 뒤 26일까지 사이트가 계속 열려 있었으므로, 이 기간에 파일을 받은 회사와 개발자는 확인이 필요합니다. 배포된 파일에 악성코드가 들어갔는지는 아직 확인되지 않았습니다.</p>
+<p>발견한 보안업체 라바(Lava Security)는 공격이 12월 7일에 있었다고 밝혔습니다. 그 뒤 26일까지 사이트가 계속 열려 있었으므로, 이 기간에 파일을 받은 회사와 개발자는 확인이 필요합니다. 깃허브로 로그인한 이용자 일부의 인증값도 노출됐습니다. 기존에 배포되던 파일이 바뀌었는지는 아직 확인되지 않았습니다.</p>
 <h2 id="_1">앤서블 갤럭시는 무엇인가</h2>
 <p>앤서블은 서버 수십, 수백 대에 같은 설정을 한 번에 적용하는 도구입니다. 갤럭시는 다른 사람이 만든 설정 묶음(컬렉션, 롤)을 내려받는 곳입니다. 앤서블은 서버 관리자 권한으로 움직이는 경우가 많아, 받은 묶음이 오염되면 관리하는 서버 전체가 위험해질 수 있습니다.</p>
 <h2 id="_2">확인된 것과 확인되지 않은 것</h2>
@@ -96,14 +97,16 @@
 </ul>
 <p><strong>보안업체의 조사 내용</strong></p>
 <ul>
-<li>라바는 알려지지 않은 취약점(제로데이)이 쓰였다고 밝혔습니다. 자세한 내용은 레드햇(Red Hat)과 협의해 공개하지 않았습니다.</li>
+<li>라바는 알려지지 않은 취약점(제로데이)이 쓰였다고 밝혔습니다. 새로 올라온 파일을 처리하는 과정에서 그 안의 코드가 실행되는 문제였습니다.</li>
+<li>라바의 상세 보고에 따르면 누구나 볼 수 있는 처리 기록에 갤럭시 토큰 31개, 깃허브 이용자 토큰 62개, 운영 데이터베이스 비밀번호, 클라우드 키가 남았습니다. 12월 7일 올라온 악성 컬렉션은 6개(14개 버전)입니다.</li>
+<li>라바는 공격자가 갤럭시 관리자 인증정보도 얻었다고 밝혔습니다. 기존 컬렉션을 바꿀 수 있는 권한이지만, 실제로 바꾼 흔적을 찾았다는 내용은 없습니다.</li>
 <li>스텝시큐리티(StepSecurity)는 공격자가 갤럭시의 클라우드 인증정보, 데이터베이스, 이용자의 깃허브(GitHub) 연동 인증값을 노렸다고 분석했습니다.</li>
 <li>스텝시큐리티는 이 기간에 올라온 1,026개 버전을 다른 저장소의 사본으로 살폈고, 악성 변경은 찾지 못했다고 했습니다. 다만 사본이 남지 않은 파일이 있어 안전하다는 뜻은 아니라고 덧붙였습니다.</li>
 <li>라바는 공격 속도를 근거로 AI 도구가 쓰였을 가능성을 제기했습니다. 확인된 사실은 아닙니다.</li>
 </ul>
 <p><strong>아직 모르는 것</strong></p>
 <ul>
-<li>바뀐 파일이 있는지, 깃허브 인증값이 실제로 빠져나갔는지, 공격자가 누구인지는 공개되지 않았습니다.</li>
+<li>기존 컬렉션이 바뀌었는지, 노출된 깃허브 토큰이 실제로 쓰였는지, 공격자가 누구인지는 공개되지 않았습니다.</li>
 </ul>
 <h2 id="_3">대상별 할 일</h2>
 <p>아래는 두 보안업체의 권고를 바탕으로 정리한 것입니다. 운영진의 공식 점검 목록은 아직 나오지 않았습니다.</p>
@@ -113,7 +116,7 @@
 <li>내려받은 파일, 작업 기록, 캐시를 지우지 말고 보관합니다. 비교할 증거가 됩니다.</li>
 <li>설치된 파일을 제작자의 깃허브 저장소에 있는 같은 버전과 비교합니다. 갤럭시의 값과 비교하는 것은 근거가 되지 않습니다.</li>
 <li>설명할 수 없는 차이가 있으면 그 묶음을 실행한 서버까지 점검 대상으로 보고, 앤서블이 쓰던 비밀번호와 키를 바꿉니다.</li>
-<li>갤럭시에 깃허브 계정으로 로그인한 적이 있다면 깃허브 설정에서 Ansible Galaxy 연동을 해제합니다.</li>
+<li>갤럭시에 깃허브 계정으로 로그인한 적이 있다면 깃허브 설정에서 Ansible Galaxy 연동을 해제하고, 12월 7일 이후 모르는 저장소 접근이나 변경이 있었는지 살펴봅니다.</li>
 </ol>
 <p><strong>컬렉션을 배포하는 개발자</strong></p>
 <ol>
@@ -124,7 +127,7 @@
 <ol>
 <li>사이트가 다시 열려도 바로 새로 받지 말고, 레드햇이 영향받은 버전을 발표하는지 먼저 확인합니다.</li>
 <li>외부 묶음은 사내 저장소에 검토한 버전만 두고 쓰게 합니다.</li>
-<li>자체 갤럭시 서버를 운영한다면 레드햇의 후속 안내를 우선 확인합니다.</li>
+<li>사내에 Private Automation Hub나 Galaxy NG를 운영한다면 같은 처리 부품을 쓰므로 영향을 받을 가능성이 높다고 라바가 밝혔습니다. 피해가 확인된 것은 아닙니다. 정식 수정이 나올 때까지 라바가 권고한 대로 가져오기 설정에서 run_ansible_doc을 False로 바꾸고, 컬렉션을 올릴 수 있는 계정을 줄이세요.</li>
 </ol>
 <p><strong>일반 이용자</strong></p>
 <ul>
@@ -143,7 +146,8 @@
 <h2 id="_5">출처</h2>
 <ul>
 <li>앤서블 공식 포럼: <a href="https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041" target="_blank" rel="noopener noreferrer">갤럭시 중단 공지</a></li>
-<li>라바: <a href="https://lava.security/blog/ansible-galaxy-compromise" target="_blank" rel="noopener noreferrer">침해 발견 보고</a></li>
+<li>라바: <a href="https://lava.security/blog/ansible-galaxy-compromise" target="_blank" rel="noopener noreferrer">침해 발견 보고</a>, <a href="https://lava.security/blog/ansible-galaxy-zero-day-breach" target="_blank" rel="noopener noreferrer">상세 보고</a></li>
+<li>시큐리티위크(SecurityWeek): <a href="https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/" target="_blank" rel="noopener noreferrer">레드햇 조사 보도</a></li>
 <li>스텝시큐리티: <a href="https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure" target="_blank" rel="noopener noreferrer">1,026개 버전 조사와 확인 방법</a></li>
 <li>실리콘앵글(SiliconANGLE): <a href="https://siliconangle.com/2026/12/28/hackers-breach-ansible-galaxy-automation-workflow-registry" target="_blank" rel="noopener noreferrer">침해 보도</a></li>
 </ul>
@@ -151,8 +155,8 @@
   <footer class="post-footer">
     <div class="post-tags" aria-label="태그"><span class="tag">#보안뉴스</span><span class="tag">#앤서블</span><span class="tag">#Ansible</span><span class="tag">#앤서블갤럭시</span><span class="tag">#레드햇</span><span class="tag">#공급망공격</span><span class="tag">#데브옵스</span><span class="tag">#깃허브</span><span class="tag">#서버보안</span></div>
     <nav class="post-nav" aria-label="다른 글">
-<a class="post-nav-link prev" href="/posts/2026-12-29-admin-appliance-cve-roundup/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">방화벽 관리 서버부터 vCenter까지, 12월에 공격이 확인된 관리 장비 취약점 5건</span></a>
-<a class="post-nav-link next" href="/posts/2026-12-29-citrix-endpoint-management-hack/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">시트릭스 단말관리 클라우드 해킹, 오래된 부품 아파치 Axis 1.x가 입구였다</span></a>
+<a class="post-nav-link prev" href="/posts/2026-12-29-yeopddeok-webserver-malware-data-leak/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">엽떡 웹 서버에 악성 파일, 주민번호와 계좌번호 유출 가능성</span></a>
+<a class="post-nav-link next" href="/posts/2026-12-29-bunkerbuster-linux-ipv6-firewall-bypass/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">막아 둔 포트가 열린다, 리눅스 방화벽 우회 취약점 벙커버스터</span></a>
     </nav>
     <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
   </footer>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-view="list">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EU8jTkCPPRSGf2YhHaOmTQ7UtXxF7EiMVSjIgNGC6q0">
+<title>게임 포털 피망 해킹, 탈퇴한 계정의 CI까지 유출 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="네오위즈가 운영하는 게임 포털 피망에서 이용자의 회원번호와 연계정보(CI), 중복가입확인정보(DI)가 유출됐습니다. 이미 탈퇴한 계정도 포함될 수 있습니다. 네오위즈가 12월 29일 홈페이지에 올린 공지에서 직접 확인한 내용입니다.">
+<meta name="keywords" content="보안뉴스, 피망, 네오위즈, 개인정보유출, CI유출, 연계정보, 클라우드보안, 접근키, 탈퇴회원, 정보보안">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2026-12-29-pmang-neowiz-ci-leak/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="게임 포털 피망 해킹, 탈퇴한 계정의 CI까지 유출">
+<meta property="og:description" content="네오위즈가 운영하는 게임 포털 피망에서 이용자의 회원번호와 연계정보(CI), 중복가입확인정보(DI)가 유출됐습니다. 이미 탈퇴한 계정도 포함될 수 있습니다. 네오위즈가 12월 29일 홈페이지에 올린 공지에서 직접 확인한 내용입니다.">
+<meta property="og:url" content="https://daiskim.github.io/posts/2026-12-29-pmang-neowiz-ci-leak/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2026-12-29T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="보안뉴스">
+<meta property="article:tag" content="피망">
+<meta property="article:tag" content="네오위즈">
+<meta property="article:tag" content="개인정보유출">
+<meta property="article:tag" content="CI유출">
+<meta property="article:tag" content="연계정보">
+<meta property="article:tag" content="클라우드보안">
+<meta property="article:tag" content="접근키">
+<meta property="article:tag" content="탈퇴회원">
+<meta property="article:tag" content="정보보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="게임 포털 피망 해킹, 탈퇴한 계정의 CI까지 유출">
+<meta name="twitter:description" content="네오위즈가 운영하는 게임 포털 피망에서 이용자의 회원번호와 연계정보(CI), 중복가입확인정보(DI)가 유출됐습니다. 이미 탈퇴한 계정도 포함될 수 있습니다. 네오위즈가 12월 29일 홈페이지에 올린 공지에서 직접 확인한 내용입니다.">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var v=localStorage.getItem('daiskim-view');document.documentElement.setAttribute('data-view',v==='card'?'card':'list');}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "게임 포털 피망 해킹, 탈퇴한 계정의 CI까지 유출", "description": "네오위즈가 운영하는 게임 포털 피망에서 이용자의 회원번호와 연계정보(CI), 중복가입확인정보(DI)가 유출됐습니다. 이미 탈퇴한 계정도 포함될 수 있습니다. 네오위즈가 12월 29일 홈페이지에 올린 공지에서 직접 확인한 내용입니다.", "datePublished": "2026-12-29T09:00:00+09:00", "dateModified": "2026-12-30T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-29-pmang-neowiz-ci-leak/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-29-pmang-neowiz-ci-leak/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "피망", "네오위즈", "개인정보유출", "CI유출", "연계정보", "클라우드보안", "접근키", "탈퇴회원", "정보보안"], "wordCount": 1759, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2026-12-29">2026년 12월 29일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 4분 읽기</span>
+      <span class="post-updated">최종 수정 2026년 12월 30일</span>
+    </div>
+    <h1 class="post-title">게임 포털 피망 해킹, 탈퇴한 계정의 CI까지 유출</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">무슨 일이 있었나</a></li><li><a href="#_2">유출된 정보</a></li><li><a href="#ci-di">CI와 DI가 무엇인가</a></li><li><a href="#_3">대상별 할 일</a></li><li><a href="#ips">IPS, 웹방화벽 관점</a></li><li><a href="#_4">한 줄 정리</a></li><li><a href="#_5">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>기준일: 2026년 12월 29일 오후 6시 30분 (한국시간)</p>
+<p>보완(12월 30일): 피망 공지에 있는 광고 ID 재설정과 피해 구제 안내를 추가했습니다.</p>
+<p>네오위즈가 운영하는 게임 포털 피망에서 이용자의 회원번호와 연계정보(CI), 중복가입확인정보(DI)가 유출됐습니다. 이미 탈퇴한 계정도 포함될 수 있습니다. 네오위즈가 12월 29일 홈페이지에 올린 공지에서 직접 확인한 내용입니다.</p>
+<p>유출된 인원은 공지에 나와 있지 않습니다.</p>
+<h2 id="_1">무슨 일이 있었나</h2>
+<ul>
+<li><strong>12월 10일께:</strong> 외부인이 클라우드 접근 키를 이용해 저장소에 들어와 파일 일부를 빼냈습니다.</li>
+<li><strong>11일:</strong> 회사가 클라우드 접근 키를 모두 차단하고, 주요 접속 정보를 교체하거나 폐기했습니다.</li>
+<li><strong>29일:</strong> 홈페이지에 공지했습니다. 보안뉴스는 차단부터 공지까지 18일이 걸렸고, 회사가 안내가 늦은 점을 사과했다고 전했습니다.</li>
+</ul>
+<p>접근 키가 어떻게 새어 나갔는지는 공개되지 않았습니다. 회사는 개인정보보호위원회와 한국인터넷진흥원(KISA)에 신고했습니다.</p>
+<h2 id="_2">유출된 정보</h2>
+<ul>
+<li><strong>유출:</strong> 회원번호, CI, DI (DI는 등록되지 않은 이용자는 제외된다고 공지에 적혀 있습니다)</li>
+<li><strong>유출되지 않았다고 밝힌 것:</strong> 이름, 생년월일, 휴대전화번호, 이메일, 비밀번호, 결제정보, 주민등록번호</li>
+</ul>
+<h2 id="ci-di">CI와 DI가 무엇인가</h2>
+<p>CI는 본인확인을 할 때 만들어지는 긴 암호값입니다. 같은 사람이면 어느 서비스에서나 같은 값이 나오므로, 서로 다른 회사가 같은 고객인지 알아보는 데 쓰입니다. DI는 한 사이트 안에서 중복 가입을 확인하는 값입니다.</p>
+<p>CI만으로 이름이나 전화번호를 바로 알아낼 수는 없습니다. 하지만 다른 곳에서 유출된 자료에 같은 CI가 있으면 두 자료를 한 사람으로 이어 붙일 수 있습니다. 비밀번호처럼 이용자가 쉽게 바꿀 수도 없습니다. 이달 초 알려진 NHN페이코 사고에서도 CI가 유출된 만큼 가볍게 볼 정보는 아닙니다.</p>
+<h2 id="_3">대상별 할 일</h2>
+<p><strong>피망 이용자와 예전 이용자, 회사가 안내한 조치</strong></p>
+<ol>
+<li>피망 공지의 조회 페이지에서 유출 여부를 확인합니다. 탈퇴했더라도 확인해 보세요.</li>
+<li>피망이나 공공기관을 사칭한 문자, 메일, 전화를 조심합니다. 피망은 비밀번호와 인증번호, 결제정보를 요구하지 않고 안내 문자에 인터넷 주소를 넣지 않는다고 밝혔습니다.</li>
+<li>개인정보 포털(privacy.go.kr)에서 내가 하지 않은 본인확인 기록이 있는지 봅니다.</li>
+<li>문의는 피망 고객센터 1600-8870으로 합니다. 평일 오전 9시 30분부터 오후 6시까지입니다.</li>
+<li>안드로이드(Android) 기기를 쓴다면 설정에서 광고 ID를 재설정하거나 삭제합니다.</li>
+<li>피해가 있거나 걱정되면 회사 문의처에 알리고, 분쟁 조정이 필요하면 개인정보 분쟁조정위원회(kopico.go.kr, 1833-6972)에 신청할 수 있습니다. 개인정보 보호법에는 손해배상(제39조)과 법정손해배상(제39조의2) 규정도 있습니다.</li>
+</ol>
+<p><strong>이용자, 추가로 권하는 조치</strong></p>
+<ul>
+<li>쓰지 않는 사이트는 탈퇴하되, 탈퇴가 곧 삭제는 아니라는 점을 기억하세요. 법에 따라 보관하는 정보도 있으니 궁금하면 회사에 삭제 여부를 물어볼 수 있습니다.</li>
+</ul>
+<p><strong>개발자</strong></p>
+<ol>
+<li>클라우드 접근 키를 소스 코드나 설정 파일, 앱 안에 넣지 않습니다.</li>
+<li>오래 쓰는 고정 키 대신 짧게 유효한 임시 자격증명을 씁니다. 서버에는 역할(IAM Role)과 STS를, 배포 도구에는 OIDC 연동을 쓰면 저장해 둘 키가 없어집니다.</li>
+<li>키마다 접근할 수 있는 저장소와 작업을 최소로 줄입니다.</li>
+</ol>
+<p><strong>기업</strong></p>
+<ol>
+<li>탈퇴 회원의 정보가 백업이나 분석용 파일로 저장소에 남아 있지 않은지 찾습니다.</li>
+<li>CI와 DI를 꼭 보관해야 하는지 따져 보고, 보관한다면 따로 암호화합니다.</li>
+<li>저장소에서 평소보다 많은 파일이 내려가면 알림이 오게 합니다.</li>
+</ol>
+<h2 id="ips">IPS, 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>훔친 키로 클라우드 저장소에 직접 접속하면 회사의 웹방화벽과 IPS를 거치지 않습니다. 이 장비들의 기록이 깨끗하다고 안심할 수 없습니다.</li>
+<li>봐야 할 것은 클라우드의 접근 기록입니다. 평소와 다른 나라나 IP, 대량 다운로드가 있는지 확인하고, 회사 IP에서만 키를 쓸 수 있게 제한하세요.</li>
+<li>저장소에서 파일을 읽고 내려받은 기록은 기본 설정에서 남지 않는 경우가 있습니다. AWS라면 CloudTrail의 데이터 이벤트(Data Events)처럼 파일 단위 기록을 따로 켜 두어야 나중에 무엇이 나갔는지 확인할 수 있습니다.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>예전에 피망 게임을 했다면 탈퇴했더라도 유출 여부를 조회하고, 본인확인 기록을 한번 살펴보세요.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>네오위즈: <a href="https://www.pmang.com/notice/view/6328?category=COMMON&amp;page=1" target="_blank" rel="noopener noreferrer">피망 개인정보 유출 안내</a></li>
+<li>보안뉴스: <a href="https://www.boannews.com/news/articleView.html?idxno=148333" target="_blank" rel="noopener noreferrer">클라우드 접근 키 악용</a></li>
+<li>이포커스: <a href="https://www.e-focus.co.kr/news/articleView.html?idxno=3003466" target="_blank" rel="noopener noreferrer">NHN페이코 유출 항목</a></li>
+<li>내외경제TV: <a href="https://www.nbntv.co.kr/news/articleView.html?idxno=4029905" target="_blank" rel="noopener noreferrer">피망 유출 항목과 안내</a></li>
+</ul>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#보안뉴스</span><span class="tag">#피망</span><span class="tag">#네오위즈</span><span class="tag">#개인정보유출</span><span class="tag">#CI유출</span><span class="tag">#연계정보</span><span class="tag">#클라우드보안</span><span class="tag">#접근키</span><span class="tag">#탈퇴회원</span><span class="tag">#정보보안</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2026-12-29-lightllm-ai-key-theft/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">AI 열쇠 창고를 노린다, 라이트LLM 공격 확인과 새 취약점 5건</span></a>
+<a class="post-nav-link next" href="/posts/2026-12-29-riss-data-leak/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">논문 검색 RISS 해킹, 회원 정보와 소셜 로그인 정보 유출</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2026 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

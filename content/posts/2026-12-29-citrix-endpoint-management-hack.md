@@ -17,12 +17,14 @@ tags:
 excerpt: 회사 휴대전화와 노트북을 원격으로 관리하는 시트릭스 엔드포인트 매니지먼트(Citrix Endpoint Management) 클라우드가
   해킹돼 고객사 정보가 복사됐습니다. 시트릭스는 이 서비스를 쓰는 모든 고객에게 저장된 비밀번호와 키를 전부 바꾸라고 권했습니다.
 source:
-  drive_path: 02_발행 대기/2026-12-29_시트릭스-단말관리-클라우드-해킹.md
-  drive_id: 1pP1sOAariY4noJOAYGZ4nofmWWVdMVSf
+  drive_path: 02_발행 대기/2026-12-29_시트릭스-단말관리-클라우드-해킹_보완본.md
+  drive_id: 1Rl7v3XxHnylbRrSfi7GBQJsZ4nolIf6f
   file: 2026-12-29_시트릭스-단말관리-클라우드-해킹.md
 ---
 
-기준일: 2026년 12월 29일 (한국시간)
+기준일: 2026년 12월 29일 오후 11시 30분 (한국시간)
+
+보완(12월 29일): 직접 설치한 XenMobile Server에 대한 공격도 관찰됐다는 시트릭스 보안 공지 내용을 추가했습니다.
 
 회사 휴대전화와 노트북을 원격으로 관리하는 시트릭스 엔드포인트 매니지먼트(Citrix Endpoint Management) 클라우드가 해킹돼 고객사 정보가 복사됐습니다. 시트릭스는 이 서비스를 쓰는 모든 고객에게 저장된 비밀번호와 키를 전부 바꾸라고 권했습니다.
 
@@ -62,7 +64,9 @@ source:
 애플 인증서는 기존과 같은 애플 계정으로 갱신해야 합니다. 다르게 만들면 기기를 처음부터 다시 등록해야 할 수 있습니다.
 
 **직접 설치한 XenMobile Server를 쓰는 기업**
-- 이번 유출과는 관련이 없다고 시트릭스가 밝혔지만 같은 취약점이 있습니다. 10.15 Rolling Patch 15 Hotfix, 10.16 Rolling Patch 10 Hotfix 또는 그 이후 버전을 설치합니다. 이름에 Hotfix가 붙은 것까지 확인하세요.
+- **서둘러야 합니다.** 이번 클라우드 유출과는 관련이 없지만 같은 취약점이 있고, 시트릭스는 조치하지 않은 서버를 노린 공격이 이미 관찰됐다고 공지했습니다. 피해 서버 수는 밝히지 않았습니다.
+- 10.15 Rolling Patch 15 Hotfix, 10.16 Rolling Patch 10 Hotfix 또는 그 이후 버전을 설치합니다. 이름에 Hotfix가 붙은 것까지 확인하세요.
+- 패치는 이미 들어온 공격자를 내보내지 않습니다. 기록을 먼저 보존하고 낯선 프로세스와 외부 연결, 계정 변경을 확인하세요. 이 항목은 일반적인 권고입니다.
 
 **개발자와 시스템 운영자**
 1. 자바로 만든 오래된 연동 시스템에서 Axis 1.x를 찾습니다. axis.jar나 axis-1.4.jar 같은 파일이 단서입니다. 2000년대에 만든 웹서비스(SOAP) 연동에 많이 쓰였습니다.
@@ -74,7 +78,7 @@ source:
 - 회사 전산팀을 사칭해 기기 재등록이나 비밀번호 입력을 요구하는 문자를 조심합니다.
 
 **IPS, 웹방화벽 관점**
-- 시트릭스는 자사 웹방화벽(NetScaler) 시그니처를 갱신하면 피해를 줄이는 데 도움이 된다고 안내한 것으로 보도됐습니다. 다른 장비를 쓴다면 이 CVE의 시그니처가 있는지 제조사에 확인하세요.
+- 시트릭스는 자사 웹방화벽(NetScaler) 시그니처를 갱신하면 피해를 줄이는 데 도움이 된다고 안내했습니다. 다른 장비를 쓴다면 이 CVE의 시그니처가 있는지 제조사에 확인하세요.
 - 연동용 SOAP 주소는 사람이 보는 화면이 아니라 보호 대상에서 빠지기 쉽습니다. XML 본문 검사가 켜져 있는지도 봐야 합니다.
 - 기관 간 연동은 상대 주소가 정해져 있습니다. 시그니처보다 허용 주소 제한이 먼저입니다.
 
@@ -87,6 +91,7 @@ IPS와 웹방화벽 항목의 점검 방법은 우리의 의견이며, 장비에
 ## 출처
 
 - 시트릭스: [보안 사고 공지](https://community.citrix.com/techzone-blogs/110_security-updates/notice-of-security-incident-citrix-endpoint-management-cloud-service-r1675/)
+- 시트릭스: [보안 공지 CTX697472](https://support.citrix.com/external/article/CTX697472)
 - CVE: [CVE-2026-90436](https://www.cve.org/CVERecord?id=CVE-2026-90436)
 - CISA: [악용 확인 취약점 목록](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-90436)
 - 더해커뉴스(The Hacker News): [시트릭스 유출 보도](https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html)
