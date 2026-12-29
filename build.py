@@ -263,7 +263,7 @@ def page_head(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="google-site-verification" content="JuMhFg_W_wc9P15KWU52Omw-e487KvG8aYvtqHvTliQ">
+<meta name="google-site-verification" content="EU8jTkCPPRSGf2YhHaOmTQ7UtXxF7EiMVSjIgNGC6q0">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(description)}">
 {f'<meta name="keywords" content="{esc(kw)}">' if kw else ''}
