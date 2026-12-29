@@ -215,10 +215,99 @@ def preprocess_markdown(md_text: str) -> str:
     return "\n".join(out)
 
 
+# Bare URLs written as plain text (e.g. "- 시놀로지 공지: https://...") are not
+# auto-linked by Python-Markdown, so linkify them after HTML conversion: only
+# text nodes outside <a>, <code>, <pre>, <script> and <style> are touched.
+_BARE_URL_RE = re.compile(r"https?://[A-Za-z0-9\-._~:/?#\[\]@!$&()*+,;=%]+")
+_HTML_TOKEN_RE = re.compile(r"<!--.*?-->|<[^>]*>", re.S)
+_TAG_OPEN_RE = re.compile(r"^<\s*([A-Za-z][A-Za-z0-9:-]*)")
+_TAG_CLOSE_RE = re.compile(r"^<\s*/\s*([A-Za-z][A-Za-z0-9:-]*)\s*>")
+_VOID_TAGS = {
+    "area", "base", "br", "col", "embed", "hr", "img", "input",
+    "link", "meta", "param", "source", "track", "wbr",
+}
+_AUTOLINK_SKIP_TAGS = {"a", "code", "pre", "script", "style", "textarea", "kbd", "samp", "svg"}
+_URL_TRAILING_PUNCT = ".,;:!?。、，；：！？”’…"
+_URL_BRACKET_PAIRS = {")": "(", "]": "[", "}": "{"}
+
+
+def _split_url_trailing(url: str):
+    """Detach sentence punctuation and unbalanced closing brackets from a URL."""
+    trail = ""
+    while url:
+        ch = url[-1]
+        if ch in _URL_TRAILING_PUNCT:
+            url, trail = url[:-1], ch + trail
+            continue
+        opener = _URL_BRACKET_PAIRS.get(ch)
+        if opener and url.count(ch) > url.count(opener):
+            url, trail = url[:-1], ch + trail
+            continue
+        break
+    return url, trail
+
+
+def _linkify_text_node(text_html: str) -> str:
+    if "http://" not in text_html and "https://" not in text_html:
+        return text_html
+    text = htmllib.unescape(text_html)
+    out = []
+    pos = 0
+    for m in _BARE_URL_RE.finditer(text):
+        url, trail = _split_url_trailing(m.group(0))
+        out.append(htmllib.escape(text[pos:m.start()], quote=False))
+        out.append(
+            f'<a href="{htmllib.escape(url, quote=True)}">'
+            f'{htmllib.escape(url, quote=False)}</a>'
+        )
+        out.append(htmllib.escape(trail, quote=False))
+        pos = m.end()
+    out.append(htmllib.escape(text[pos:], quote=False))
+    return "".join(out)
+
+
+def autolink_bare_urls(html_text: str) -> str:
+    """Wrap plain-text http(s) URLs in <a> tags without touching existing markup."""
+    if "http://" not in html_text and "https://" not in html_text:
+        return html_text
+    out = []
+    skip_stack = []
+    pos = 0
+    for m in _HTML_TOKEN_RE.finditer(html_text):
+        token = m.group(0)
+        if m.start() > pos:
+            text = html_text[pos:m.start()]
+            out.append(text if skip_stack else _linkify_text_node(text))
+        out.append(token)
+        pos = m.end()
+        if token.startswith("<!--"):
+            continue
+        close = _TAG_CLOSE_RE.match(token)
+        if close:
+            name = close.group(1).lower()
+            for i in range(len(skip_stack) - 1, -1, -1):
+                if skip_stack[i] == name:
+                    del skip_stack[i:]
+                    break
+            continue
+        if token.rstrip().endswith("/>"):
+            continue
+        opening = _TAG_OPEN_RE.match(token)
+        if opening:
+            name = opening.group(1).lower()
+            if name in _AUTOLINK_SKIP_TAGS and name not in _VOID_TAGS:
+                skip_stack.append(name)
+    if pos < len(html_text):
+        text = html_text[pos:]
+        out.append(text if skip_stack else _linkify_text_node(text))
+    return "".join(out)
+
+
 def render_markdown(md_text: str) -> str:
     MD.reset()
     out = MD.convert(preprocess_markdown(md_text))
-    # external links open in a new tab
+    # bare URLs become links; then external links open in a new tab
+    out = autolink_bare_urls(out)
     def add_target(m):
         tag = m.group(0)
         if "target=" in tag:
