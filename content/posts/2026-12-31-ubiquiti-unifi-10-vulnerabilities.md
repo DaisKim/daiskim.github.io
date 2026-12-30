@@ -19,7 +19,7 @@ tags:
 excerpt: 유비쿼티(Ubiquiti)가 12월 30일 유니파이(UniFi) 장비의 운영체제 UniFi OS에서 취약점 10건을 고쳤습니다. 번호는
   CVE-2026-162355부터 162364까지이고, 3건이 "치명적" 등급입니다.
 source:
-  drive_path: 02_발행 대기/2026-12-31_유비쿼티-유니파이-취약점-10건.md
+  drive_path: 03_발행 완료/2026-12-31_유비쿼티-유니파이-취약점-10건.md
   drive_id: 1T4xOz9XgbSfucpSITkazJQgKAm__M0v0
   file: 2026-12-31_유비쿼티-유니파이-취약점-10건.md
 ---
