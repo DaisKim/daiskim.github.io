@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-view="list">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EU8jTkCPPRSGf2YhHaOmTQ7UtXxF7EiMVSjIgNGC6q0">
+<title>로그인 없이 남의 제미나이 채팅 제목이 보였다, 구글이 고친 결함과 이용자가 할 일 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="구글의 AI 서비스 제미나이(Gemini)에서, 로그인하지 않은 사람도 다른 이용자의 채팅 제목을 실시간으로 받아볼 수 있는 결함이 있었습니다. 보안 연구원 파울 쾨크(Paul Koeck)가 12월 19일 자신의 블로그에 공개했습니다.">
+<meta name="keywords" content="제미나이, Gemini, 구글, AI보안, 개인정보보호, 채팅제목노출, 버그바운티, API보안, 웹소켓, 보안뉴스">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2026-12-30-google-gemini-chat-title-exposure/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="로그인 없이 남의 제미나이 채팅 제목이 보였다, 구글이 고친 결함과 이용자가 할 일">
+<meta property="og:description" content="구글의 AI 서비스 제미나이(Gemini)에서, 로그인하지 않은 사람도 다른 이용자의 채팅 제목을 실시간으로 받아볼 수 있는 결함이 있었습니다. 보안 연구원 파울 쾨크(Paul Koeck)가 12월 19일 자신의 블로그에 공개했습니다.">
+<meta property="og:url" content="https://daiskim.github.io/posts/2026-12-30-google-gemini-chat-title-exposure/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="제미나이">
+<meta property="article:tag" content="Gemini">
+<meta property="article:tag" content="구글">
+<meta property="article:tag" content="AI보안">
+<meta property="article:tag" content="개인정보보호">
+<meta property="article:tag" content="채팅제목노출">
+<meta property="article:tag" content="버그바운티">
+<meta property="article:tag" content="API보안">
+<meta property="article:tag" content="웹소켓">
+<meta property="article:tag" content="보안뉴스">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="로그인 없이 남의 제미나이 채팅 제목이 보였다, 구글이 고친 결함과 이용자가 할 일">
+<meta name="twitter:description" content="구글의 AI 서비스 제미나이(Gemini)에서, 로그인하지 않은 사람도 다른 이용자의 채팅 제목을 실시간으로 받아볼 수 있는 결함이 있었습니다. 보안 연구원 파울 쾨크(Paul Koeck)가 12월 19일 자신의 블로그에 공개했습니다.">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var v=localStorage.getItem('daiskim-view');document.documentElement.setAttribute('data-view',v==='card'?'card':'list');}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "로그인 없이 남의 제미나이 채팅 제목이 보였다, 구글이 고친 결함과 이용자가 할 일", "description": "구글의 AI 서비스 제미나이(Gemini)에서, 로그인하지 않은 사람도 다른 이용자의 채팅 제목을 실시간으로 받아볼 수 있는 결함이 있었습니다. 보안 연구원 파울 쾨크(Paul Koeck)가 12월 19일 자신의 블로그에 공개했습니다.", "datePublished": "2026-12-30T09:00:00+09:00", "dateModified": "2026-12-30T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-30-google-gemini-chat-title-exposure/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-30-google-gemini-chat-title-exposure/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["제미나이", "Gemini", "구글", "AI보안", "개인정보보호", "채팅제목노출", "버그바운티", "API보안", "웹소켓", "보안뉴스"], "wordCount": 1725, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2026-12-30">2026년 12월 30일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 4분 읽기</span>
+      
+    </div>
+    <h1 class="post-title">로그인 없이 남의 제미나이 채팅 제목이 보였다, 구글이 고친 결함과 이용자가 할 일</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">무슨 일인가</a></li><li><a href="#_2">무엇이 보였고 무엇이 보이지 않았나</a></li><li><a href="#_3">제목만 보여도 문제가 되는 이유</a></li><li><a href="#_4">원인</a></li><li><a href="#_5">진행 과정</a></li><li><a href="#_6">아직 모르는 것</a></li><li><a href="#_7">대상별로 할 일</a></li><li><a href="#ips">IPS와 웹방화벽 관점</a></li><li><a href="#_11">한 줄 정리</a></li><li><a href="#_12">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>기준일: 2026년 12월 30일 오후 1시 (한국시간)</p>
+<h2 id="_1">무슨 일인가</h2>
+<p>구글의 AI 서비스 제미나이(Gemini)에서, 로그인하지 않은 사람도 다른 이용자의 채팅 제목을 실시간으로 받아볼 수 있는 결함이 있었습니다. 보안 연구원 파울 쾨크(Paul Koeck)가 12월 19일 자신의 블로그에 공개했습니다.</p>
+<p>구글은 11월 19일 이 결함을 수정 완료로 처리했습니다. 지금 이용자가 따로 설치할 업데이트는 안내되지 않았습니다.</p>
+<p>아래 기술 내용은 연구원의 공개 글을 근거로 합니다. 이 결함에 대한 구글의 별도 설명은 찾지 못했습니다.</p>
+<h2 id="_2">무엇이 보였고 무엇이 보이지 않았나</h2>
+<p>노출된 것</p>
+<ul>
+<li>자동으로 만들어지는 채팅 제목</li>
+<li>대화를 구별하는 식별자</li>
+<li>같은 이용자의 대화를 묶을 수 있는 가명 식별자</li>
+<li>작업 진행 상태와 시각</li>
+</ul>
+<p>노출되지 않은 것</p>
+<ul>
+<li>질문과 답변 전문</li>
+<li>지난 대화 기록 전체</li>
+<li>이용자 이름</li>
+</ul>
+<p>쾨크는 스크립트로 알림 건수만 셌고, 다른 이용자의 제목을 읽거나 대화를 열어 보지 않았다고 밝혔습니다.</p>
+<h2 id="_3">제목만 보여도 문제가 되는 이유</h2>
+<p>채팅 제목은 대화 내용을 요약해 만들어집니다. 질문 전문이 없어도 건강, 법률 분쟁, 이직, 회사 업무 같은 주제가 드러날 수 있습니다.</p>
+<p>가명 식별자도 함께 나갔기 때문에 한 사람의 제목 여러 개를 이어 볼 수 있었습니다. 이름이 없어도 제목이 쌓이면 누구인지 짐작할 단서가 됩니다.</p>
+<h2 id="_4">원인</h2>
+<p>제미나이는 작업이 진행되면 화면을 바로 바꾸려고 내부 알림 시스템을 씁니다. 연구원에 따르면 이용자마다 따로 받아야 할 이 알림이 공개로 설정돼 있었습니다. 그래서 로그인하지 않은 접속도 다른 사람의 알림을 구독할 수 있었습니다.</p>
+<h2 id="_5">진행 과정</h2>
+<ul>
+<li>9월 7일: 연구원이 구글에 신고</li>
+<li>9월 10일: 구글이 신고를 접수하고 버그로 등록</li>
+<li>11월 19일: 구글이 수정 완료로 처리</li>
+<li>11월 28일: 연구원이 다시 시험해 다른 사람의 채팅 알림이 오지 않는 것을 확인</li>
+<li>12월 3일: 포상금 31,337달러 확정</li>
+<li>12월 19일: 연구원이 내용을 공개</li>
+</ul>
+<h2 id="_6">아직 모르는 것</h2>
+<ul>
+<li>신고 전에 다른 사람이 이 결함을 악용했는지는 확인되지 않았습니다. "피해가 없었다"는 뜻은 아닙니다.</li>
+<li>영향을 받은 이용자 수와 노출 기간은 공개되지 않았습니다.</li>
+<li>수정 뒤 확인은 연구원의 재시험 한 번이 근거입니다. 구글이 무엇을 바꿨는지는 연구원도 모른다고 했습니다.</li>
+</ul>
+<h2 id="_7">대상별로 할 일</h2>
+<p>아래는 일반적인 의견입니다. 구글이 이 결함 때문에 이용자에게 요청한 조치는 찾지 못했습니다.</p>
+<h3 id="_8">일반 이용자</h3>
+<ul>
+<li>주민등록번호, 병명, 계좌, 비밀번호처럼 알려지면 곤란한 내용은 AI 대화에 넣지 않습니다.</li>
+<li>민감한 대화가 남아 있다면 지웁니다. 다만 이미 나간 정보까지 되돌릴 수는 없습니다.</li>
+<li>"제미나이 유출 확인"이라며 로그인을 요구하는 메일과 문자의 링크는 누르지 않습니다.</li>
+</ul>
+<h3 id="_9">개발자</h3>
+<ul>
+<li>실시간 알림과 웹소켓도 일반 API처럼 구독할 때마다 권한을 확인합니다. 화면에 안 보인다고 비공개인 것은 아닙니다.</li>
+<li>로그인하지 않은 상태와 다른 계정으로 구독을 시도하는 시험을 자동 점검에 넣습니다.</li>
+<li>조건을 빼고 요청했을 때 전체 결과가 나오지 않는지 확인합니다.</li>
+<li>알림에는 제목 같은 내용을 싣지 말고, 바뀌었다는 신호만 보낸 뒤 권한을 확인하고 내용을 가져오게 하는 방법도 있습니다.</li>
+</ul>
+<h3 id="_10">기업 담당자</h3>
+<ul>
+<li>직원이 AI에 넣어도 되는 자료와 안 되는 자료를 정해 알립니다. 고객명과 사업명은 제목으로도 드러날 수 있습니다.</li>
+<li>도입한 AI 서비스의 대화 보관 기간과 관리자 설정을 확인합니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다. 이런 결함은 공격 문자열이 없는 정상 형태의 요청으로 일어납니다. 그래서 IPS나 웹방화벽의 시그니처로는 찾기 어렵습니다.</p>
+<p>우리 회사 서비스라면 로그인하지 않은 접속이 오래 연결을 유지하며 많은 알림을 받는지, 한 접속이 여러 이용자의 식별자를 받는지 보는 편이 낫습니다. 웹소켓 연결 뒤의 내용을 장비가 검사하는지도 확인해야 합니다. 근본 해결은 서버의 권한 확인입니다.</p>
+<h2 id="_11">한 줄 정리</h2>
+<p>결함은 수정 처리됐지만, 채팅 제목도 개인정보가 될 수 있으니 민감한 내용은 AI 대화에 넣지 않는 편이 안전합니다.</p>
+<h2 id="_12">출처</h2>
+<ul>
+<li>연구원 파울 쾨크의 공개 글: <a href="https://paul.koeck.dev/writeups/gemini-chat-titles" target="_blank" rel="noopener noreferrer">https://paul.koeck.dev/writeups/gemini-chat-titles</a></li>
+<li>AI타임스(2026-12-21): <a href="https://www.aitimes.com/news/articleView.html?idxno=218718" target="_blank" rel="noopener noreferrer">https://www.aitimes.com/news/articleView.html?idxno=218718</a></li>
+<li>안드로이드 어소리티(2026-12-21): <a href="https://www.androidauthority.com/gemini-privacy-flaw-3748893/" target="_blank" rel="noopener noreferrer">https://www.androidauthority.com/gemini-privacy-flaw-3748893/</a></li>
+</ul>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#제미나이</span><span class="tag">#Gemini</span><span class="tag">#구글</span><span class="tag">#AI보안</span><span class="tag">#개인정보보호</span><span class="tag">#채팅제목노출</span><span class="tag">#버그바운티</span><span class="tag">#API보안</span><span class="tag">#웹소켓</span><span class="tag">#보안뉴스</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2026-12-30-glpi-html-sanitizer-carel-exploited/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">미국 CISA가 실제 공격을 확인한 취약점 4건, GLPI는 CVE에 적힌 버전으로 올려도 부족하다</span></a>
+<a class="post-nav-link next" href="/posts/2026-12-30-ibm-verify-access-vulnerability/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">IBM 통합 인증 제품 Verify Access, 로그인 없이 명령 실행되는 취약점</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2026 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

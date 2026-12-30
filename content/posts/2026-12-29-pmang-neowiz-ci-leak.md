@@ -1,5 +1,5 @@
 ---
-title: 게임 포털 피망 해킹, 탈퇴한 계정의 CI까지 유출
+title: 게임 포털 피망 해킹, 5만 6,926명 CI 유출, 탈퇴 계정도 포함 가능
 date: '2026-12-29'
 updated: '2026-12-30'
 category: 보안
@@ -19,17 +19,17 @@ excerpt: 네오위즈가 운영하는 게임 포털 피망에서 이용자의 �
   포함될 수 있습니다. 네오위즈가 12월 29일 홈페이지에 올린 공지에서 직접 확인한 내용입니다.
 source:
   drive_path: 02_발행 대기/2026-12-29_피망-네오위즈-CI-유출.md
-  drive_id: 1ZgL8at6JzfeETwspkCMFfeTdAoyw7llZ
+  drive_id: 1RORVqC854BuTktv6EsABVKwcFZBhhwjX
   file: 2026-12-29_피망-네오위즈-CI-유출.md
 ---
 
 기준일: 2026년 12월 29일 오후 6시 30분 (한국시간)
 
-보완(12월 30일): 피망 공지에 있는 광고 ID 재설정과 피해 구제 안내를 추가했습니다.
+보완(12월 30일): 피망 공지에 있는 광고 ID 재설정과 피해 구제 안내를 추가했습니다. 30일 오전에 보도된 유출 인원 56,926명을 반영했습니다.
 
 네오위즈가 운영하는 게임 포털 피망에서 이용자의 회원번호와 연계정보(CI), 중복가입확인정보(DI)가 유출됐습니다. 이미 탈퇴한 계정도 포함될 수 있습니다. 네오위즈가 12월 29일 홈페이지에 올린 공지에서 직접 확인한 내용입니다.
 
-유출된 인원은 공지에 나와 있지 않습니다.
+유출된 인원은 56,926명입니다. 처음 공지를 확인했을 때는 인원이 없었고, 12월 30일 디지털데일리와 서울경제TV 등이 네오위즈의 집계로 보도했습니다. 탈퇴한 계정이 이 가운데 몇 명인지는 보도에 나오지 않습니다.
 
 ## 무슨 일이 있었나
 
@@ -89,5 +89,7 @@ CI만으로 이름이나 전화번호를 바로 알아낼 수는 없습니다. �
 
 - 네오위즈: [피망 개인정보 유출 안내](https://www.pmang.com/notice/view/6328?category=COMMON&page=1)
 - 보안뉴스: [클라우드 접근 키 악용](https://www.boannews.com/news/articleView.html?idxno=148333)
+- 디지털데일리: [유출 인원 56,926명](https://www.ddaily.co.kr/page/view/2026123010553641236)
+- 서울경제TV: [유출 인원과 공지 지연 설명](https://www.sentv.co.kr/article/view/sentv202612300056)
 - 이포커스: [NHN페이코 유출 항목](https://www.e-focus.co.kr/news/articleView.html?idxno=3003466)
 - 내외경제TV: [피망 유출 항목과 안내](https://www.nbntv.co.kr/news/articleView.html?idxno=4029905)

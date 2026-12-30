@@ -9,6 +9,88 @@
   <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0900</lastBuildDate>
   <generator>daiskim.github.io build.py</generator>
   <item>
+    <title>우리은행 해킹, 12시간 전 공격 시도를 탐지하고도 1만 4천여 명 유출</title>
+    <link>https://daiskim.github.io/posts/2026-12-30-woori-bank-hack-timeline/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-30-woori-bank-hack-timeline/</guid>
+    <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+    <category>보안</category><category>우리은행</category><category>개인정보유출</category><category>은행해킹</category><category>보안관제</category><category>침해사고대응</category><category>웹방화벽</category><category>IPS</category><category>보이스피싱</category><category>2차인증</category><category>보안뉴스</category>
+    <description>12월 17일 알려진 우리은행 개인정보 유출의 시간표가 나왔습니다. 서울신문이 김형연 의원실을 통해 받은 &quot;우리은행 개인정보 유출사고 경과&quot; 문서를 12월 29일과 30일에 보도했습니다.</description>
+    <content:encoded><![CDATA[<p>기준일: 2026년 12월 30일 오후 1시 (한국시간)</p>
+<h2 id="_1">무슨 일인가</h2>
+<p>12월 17일 알려진 우리은행 개인정보 유출의 시간표가 나왔습니다. 서울신문이 김형연 의원실을 통해 받은 "우리은행 개인정보 유출사고 경과" 문서를 12월 29일과 30일에 보도했습니다.</p>
+<p>정보가 빠져나가는 데는 17분이 걸렸고, 은행이 유출을 알기까지는 약 35시간이 걸렸습니다. 공격 시도는 유출 약 12시간 전에 이미 탐지됐습니다.</p>
+<h2 id="_2">시간표</h2>
+<ul>
+<li>12월 14일 오후 1시경: 우리금융의 IT 계열사 우리FIS가 보안관제 중 제휴서비스 신청 페이지에 대한 다량의 공격 시도를 탐지</li>
+<li>15일 0시 53분: 해킹 시작. 17분 만에 유출</li>
+<li>15일 오전 2시 56분: 금융보안원이 은행에 이상 징후 확인을 요청</li>
+<li>15일 오전 9시 12분: 해외 IP 차단</li>
+<li>16일 오전 11시 33분: 개인정보 유출을 인지</li>
+<li>16일 오후 6시 28분: 제휴서비스 신청 시스템 "이음" 중단</li>
+<li>16일 오후 10시 33분: 금융감독원에 처음 보고</li>
+<li>17일 오후 1시 25분: 홈페이지에 유출 사실 게시, 당사자에게 문자 발송</li>
+</ul>
+<p>해킹이 시작된 뒤 시스템을 멈추기까지 약 41시간 30분, 금융감독원에 보고하기까지 약 45시간 40분이 걸린 셈입니다. 언론 제목에 나오는 "40시간"은 금융보안원이 확인을 요청한 때부터 시스템을 멈출 때까지의 39시간 32분을 가리킵니다.</p>
+<h2 id="_3">무엇이 유출됐나</h2>
+<ul>
+<li>규모: 14,175명. 은행 직원 13,437명, 제휴서비스를 신청한 기업 쪽 담당자 738명</li>
+<li>항목: 이름, 사용자 아이디, 전화번호, 이메일</li>
+<li>은행은 주민등록번호와 금융정보, 일반 고객 정보는 유출되지 않았다고 밝혔습니다. 뱅킹 시스템이 아니라 외부 제휴 신청 시스템에서 난 사고라는 설명입니다.</li>
+</ul>
+<p>제휴 신청 시스템에서 직원 정보가 대량으로 나온 이유도 보도됐습니다. 뉴스1에 따르면 신청서의 "추천 직원"을 확인하려고 전 직원 정보를 이 시스템에 올려 두었습니다.</p>
+<h2 id="_4">은행의 설명과 아직 모르는 것</h2>
+<p>우리은행은 AI를 활용한 공격이라 패턴이 짧은 시간에 바뀌었고, 유출 범위를 정밀 분석하는 데 시간이 걸렸다고 해명했습니다. 정진완 은행장도 AI를 악용한 공격이 2차 인증을 우회했다고 말했습니다. "AI 공격"은 은행의 판단이며, 외부 조사 결과로 확인된 내용은 아닙니다.</p>
+<ul>
+<li>2차 인증을 어떻게 우회했는지, 어떤 취약점이 쓰였는지 공개되지 않았습니다.</li>
+<li>14일에 탐지한 공격 시도와 15일 침입이 같은 공격자의 것인지 보도에 나오지 않습니다.</li>
+<li>14일 탐지 뒤 어떤 조치를 했는지도 알려지지 않았습니다.</li>
+<li>우리은행이 올린 유출 공지 원문은 직접 확인하지 못했습니다.</li>
+</ul>
+<h2 id="_5">대상별로 할 일</h2>
+<h3 id="_6">우리은행 고객</h3>
+<ol>
+<li>이번에 유출된 것은 직원과 제휴 신청인의 정보입니다. 은행 설명대로라면 일반 고객이 따로 할 일은 없습니다.</li>
+<li>다만 실제 직원의 이름과 전화번호를 대며 접근하는 사칭 전화가 나올 수 있습니다. 직원 이름이 맞더라도 전화를 끊고 고객센터 1588-5000으로 직접 확인하세요.</li>
+<li>비즈워치는 우리은행이 12월 18일부터 아이디 로그인을 중단했다고 보도했습니다. "로그인이 막혔으니 여기서 풀라"는 문자의 링크는 누르지 말고 은행 앱을 직접 여세요. 재개 여부는 은행 공지에서 확인하세요.</li>
+</ol>
+<h3 id="_7">제휴를 신청했던 기업 담당자</h3>
+<ol>
+<li>은행이 보낸 안내를 찾아보고, 같은 아이디를 쓰는 다른 업무 사이트의 비밀번호를 바꾸고 2차 인증을 켜세요.</li>
+<li>제휴 심사나 계약서를 내세운 메일의 첨부 파일을 조심하세요.</li>
+</ol>
+<h3 id="_8">기업 보안 담당자</h3>
+<ul>
+<li>공격 시도가 평소보다 많은 외부 페이지는 분석이 끝날 때까지 잠시 닫을 수 있도록, 누가 결정하는지 미리 정해 두세요. 밤과 주말에도 연락되는 사람이어야 합니다.</li>
+<li>외부에서 이상 징후를 알려 왔을 때 몇 시간 안에 무엇을 확인할지 절차로 적어 두세요.</li>
+<li>제휴, 채용, 이벤트 신청처럼 중요도가 낮다고 여기는 사이트의 목록을 만들고, 그 안에 어떤 개인정보가 있는지 확인하세요.</li>
+</ul>
+<h3 id="_9">개발자</h3>
+<ul>
+<li>이름 하나를 확인하려고 전 직원 명단을 외부 시스템에 복사하지 마세요. 사번을 받아 내부에서 맞는지만 답하게 하면 됩니다.</li>
+<li>2차 인증은 로그인 화면뿐 아니라 조회 기능마다 서버에서 다시 확인해야 합니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견이며, 우리은행이 어떤 장비를 어떻게 운영했는지는 알려지지 않았습니다.</p>
+<ul>
+<li>공격 시도가 많이 탐지됐다는 것은 막힌 공격이 많았다는 뜻일 수도 있습니다. 확인할 것은 막힌 요청이 아니라 같은 출발지에서 통과한 요청입니다. 탐지 직후 그 IP들의 정상 응답 기록을 먼저 보세요.</li>
+<li>해외 IP 차단은 필요한 조치지만 유출이 끝난 뒤에는 효과가 없습니다. 국내 사용자만 쓰는 신청 페이지라면 평소에 막아 두는 편이 낫습니다.</li>
+<li>패턴이 계속 바뀌는 공격은 시그니처만으로 따라가기 어렵습니다. 응답 크기와 조회 건수가 갑자기 늘면 끊는 규칙을 함께 두세요. 17분이면 사람이 판단하기 전에 끝납니다.</li>
+<li>공격이 몰리는 동안에는 탐지 모드인 규칙을 차단 모드로 바꾸는 기준을 미리 정해 두세요.</li>
+</ul>
+<h2 id="_10">한 줄 정리</h2>
+<p>탐지는 했지만 멈추지 못한 사고입니다. 기업은 경보가 울렸을 때 누가 서비스를 닫을지부터 정하고, 고객은 은행 직원을 사칭한 전화를 조심하세요.</p>
+<h2 id="_11">출처</h2>
+<ul>
+<li>서울신문(12월 30일): <a href="https://www.seoul.co.kr/news/economy/finance/2026/12/30/20261230031004" target="_blank" rel="noopener noreferrer">https://www.seoul.co.kr/news/economy/finance/2026/12/30/20261230031004</a></li>
+<li>서울신문(12월 29일): <a href="https://www.seoul.co.kr/news/economy/finance/2026/12/29/20261229500221" target="_blank" rel="noopener noreferrer">https://www.seoul.co.kr/news/economy/finance/2026/12/29/20261229500221</a></li>
+<li>뉴스1(12월 30일, 중단까지 걸린 시간): <a href="https://www.news1.kr/finance/general-finance/6402752" target="_blank" rel="noopener noreferrer">https://www.news1.kr/finance/general-finance/6402752</a></li>
+<li>뉴스1(추천 직원 입력란): <a href="https://www.news1.kr/finance/general-finance/6390400" target="_blank" rel="noopener noreferrer">https://www.news1.kr/finance/general-finance/6390400</a></li>
+<li>SBS Biz(은행장 발언): <a href="https://biz.sbs.co.kr/amp/article/20000353602" target="_blank" rel="noopener noreferrer">https://biz.sbs.co.kr/amp/article/20000353602</a></li>
+<li>비즈워치(유출 항목, 아이디 로그인 중단): <a href="https://news.bizwatch.co.kr/article/finance/2026/12/17/0030" target="_blank" rel="noopener noreferrer">https://news.bizwatch.co.kr/article/finance/2026/12/17/0030</a></li>
+<li>우리은행 추가 피해 예방 안내: <a href="https://spot.wooribank.com/pot/Dream?withyou=CQCCS0093" target="_blank" rel="noopener noreferrer">https://spot.wooribank.com/pot/Dream?withyou=CQCCS0093</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
     <title>시놀로지 NAS 쓴다면 지금 버전 확인하세요, 로그인 없이 파일이 털리는 취약점</title>
     <link>https://daiskim.github.io/posts/2026-12-30-synology-nas-dsm-vulnerability/</link>
     <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-30-synology-nas-dsm-vulnerability/</guid>
@@ -469,6 +551,85 @@
 </ul>]]></content:encoded>
   </item>
   <item>
+    <title>로그인 없이 남의 제미나이 채팅 제목이 보였다, 구글이 고친 결함과 이용자가 할 일</title>
+    <link>https://daiskim.github.io/posts/2026-12-30-google-gemini-chat-title-exposure/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-30-google-gemini-chat-title-exposure/</guid>
+    <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+    <category>보안</category><category>제미나이</category><category>Gemini</category><category>구글</category><category>AI보안</category><category>개인정보보호</category><category>채팅제목노출</category><category>버그바운티</category><category>API보안</category><category>웹소켓</category><category>보안뉴스</category>
+    <description>구글의 AI 서비스 제미나이(Gemini)에서, 로그인하지 않은 사람도 다른 이용자의 채팅 제목을 실시간으로 받아볼 수 있는 결함이 있었습니다. 보안 연구원 파울 쾨크(Paul Koeck)가 12월 19일 자신의 블로그에 공개했습니다.</description>
+    <content:encoded><![CDATA[<p>기준일: 2026년 12월 30일 오후 1시 (한국시간)</p>
+<h2 id="_1">무슨 일인가</h2>
+<p>구글의 AI 서비스 제미나이(Gemini)에서, 로그인하지 않은 사람도 다른 이용자의 채팅 제목을 실시간으로 받아볼 수 있는 결함이 있었습니다. 보안 연구원 파울 쾨크(Paul Koeck)가 12월 19일 자신의 블로그에 공개했습니다.</p>
+<p>구글은 11월 19일 이 결함을 수정 완료로 처리했습니다. 지금 이용자가 따로 설치할 업데이트는 안내되지 않았습니다.</p>
+<p>아래 기술 내용은 연구원의 공개 글을 근거로 합니다. 이 결함에 대한 구글의 별도 설명은 찾지 못했습니다.</p>
+<h2 id="_2">무엇이 보였고 무엇이 보이지 않았나</h2>
+<p>노출된 것</p>
+<ul>
+<li>자동으로 만들어지는 채팅 제목</li>
+<li>대화를 구별하는 식별자</li>
+<li>같은 이용자의 대화를 묶을 수 있는 가명 식별자</li>
+<li>작업 진행 상태와 시각</li>
+</ul>
+<p>노출되지 않은 것</p>
+<ul>
+<li>질문과 답변 전문</li>
+<li>지난 대화 기록 전체</li>
+<li>이용자 이름</li>
+</ul>
+<p>쾨크는 스크립트로 알림 건수만 셌고, 다른 이용자의 제목을 읽거나 대화를 열어 보지 않았다고 밝혔습니다.</p>
+<h2 id="_3">제목만 보여도 문제가 되는 이유</h2>
+<p>채팅 제목은 대화 내용을 요약해 만들어집니다. 질문 전문이 없어도 건강, 법률 분쟁, 이직, 회사 업무 같은 주제가 드러날 수 있습니다.</p>
+<p>가명 식별자도 함께 나갔기 때문에 한 사람의 제목 여러 개를 이어 볼 수 있었습니다. 이름이 없어도 제목이 쌓이면 누구인지 짐작할 단서가 됩니다.</p>
+<h2 id="_4">원인</h2>
+<p>제미나이는 작업이 진행되면 화면을 바로 바꾸려고 내부 알림 시스템을 씁니다. 연구원에 따르면 이용자마다 따로 받아야 할 이 알림이 공개로 설정돼 있었습니다. 그래서 로그인하지 않은 접속도 다른 사람의 알림을 구독할 수 있었습니다.</p>
+<h2 id="_5">진행 과정</h2>
+<ul>
+<li>9월 7일: 연구원이 구글에 신고</li>
+<li>9월 10일: 구글이 신고를 접수하고 버그로 등록</li>
+<li>11월 19일: 구글이 수정 완료로 처리</li>
+<li>11월 28일: 연구원이 다시 시험해 다른 사람의 채팅 알림이 오지 않는 것을 확인</li>
+<li>12월 3일: 포상금 31,337달러 확정</li>
+<li>12월 19일: 연구원이 내용을 공개</li>
+</ul>
+<h2 id="_6">아직 모르는 것</h2>
+<ul>
+<li>신고 전에 다른 사람이 이 결함을 악용했는지는 확인되지 않았습니다. "피해가 없었다"는 뜻은 아닙니다.</li>
+<li>영향을 받은 이용자 수와 노출 기간은 공개되지 않았습니다.</li>
+<li>수정 뒤 확인은 연구원의 재시험 한 번이 근거입니다. 구글이 무엇을 바꿨는지는 연구원도 모른다고 했습니다.</li>
+</ul>
+<h2 id="_7">대상별로 할 일</h2>
+<p>아래는 일반적인 의견입니다. 구글이 이 결함 때문에 이용자에게 요청한 조치는 찾지 못했습니다.</p>
+<h3 id="_8">일반 이용자</h3>
+<ul>
+<li>주민등록번호, 병명, 계좌, 비밀번호처럼 알려지면 곤란한 내용은 AI 대화에 넣지 않습니다.</li>
+<li>민감한 대화가 남아 있다면 지웁니다. 다만 이미 나간 정보까지 되돌릴 수는 없습니다.</li>
+<li>"제미나이 유출 확인"이라며 로그인을 요구하는 메일과 문자의 링크는 누르지 않습니다.</li>
+</ul>
+<h3 id="_9">개발자</h3>
+<ul>
+<li>실시간 알림과 웹소켓도 일반 API처럼 구독할 때마다 권한을 확인합니다. 화면에 안 보인다고 비공개인 것은 아닙니다.</li>
+<li>로그인하지 않은 상태와 다른 계정으로 구독을 시도하는 시험을 자동 점검에 넣습니다.</li>
+<li>조건을 빼고 요청했을 때 전체 결과가 나오지 않는지 확인합니다.</li>
+<li>알림에는 제목 같은 내용을 싣지 말고, 바뀌었다는 신호만 보낸 뒤 권한을 확인하고 내용을 가져오게 하는 방법도 있습니다.</li>
+</ul>
+<h3 id="_10">기업 담당자</h3>
+<ul>
+<li>직원이 AI에 넣어도 되는 자료와 안 되는 자료를 정해 알립니다. 고객명과 사업명은 제목으로도 드러날 수 있습니다.</li>
+<li>도입한 AI 서비스의 대화 보관 기간과 관리자 설정을 확인합니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다. 이런 결함은 공격 문자열이 없는 정상 형태의 요청으로 일어납니다. 그래서 IPS나 웹방화벽의 시그니처로는 찾기 어렵습니다.</p>
+<p>우리 회사 서비스라면 로그인하지 않은 접속이 오래 연결을 유지하며 많은 알림을 받는지, 한 접속이 여러 이용자의 식별자를 받는지 보는 편이 낫습니다. 웹소켓 연결 뒤의 내용을 장비가 검사하는지도 확인해야 합니다. 근본 해결은 서버의 권한 확인입니다.</p>
+<h2 id="_11">한 줄 정리</h2>
+<p>결함은 수정 처리됐지만, 채팅 제목도 개인정보가 될 수 있으니 민감한 내용은 AI 대화에 넣지 않는 편이 안전합니다.</p>
+<h2 id="_12">출처</h2>
+<ul>
+<li>연구원 파울 쾨크의 공개 글: <a href="https://paul.koeck.dev/writeups/gemini-chat-titles" target="_blank" rel="noopener noreferrer">https://paul.koeck.dev/writeups/gemini-chat-titles</a></li>
+<li>AI타임스(2026-12-21): <a href="https://www.aitimes.com/news/articleView.html?idxno=218718" target="_blank" rel="noopener noreferrer">https://www.aitimes.com/news/articleView.html?idxno=218718</a></li>
+<li>안드로이드 어소리티(2026-12-21): <a href="https://www.androidauthority.com/gemini-privacy-flaw-3748893/" target="_blank" rel="noopener noreferrer">https://www.androidauthority.com/gemini-privacy-flaw-3748893/</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
     <title>미국 CISA가 실제 공격을 확인한 취약점 4건, GLPI는 CVE에 적힌 버전으로 올려도 부족하다</title>
     <link>https://daiskim.github.io/posts/2026-12-30-glpi-html-sanitizer-carel-exploited/</link>
     <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-30-glpi-html-sanitizer-carel-exploited/</guid>
@@ -616,9 +777,9 @@
     <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
     <category>보안</category><category>구글</category><category>제미나이</category><category>제미나이4</category><category>AI보안</category><category>모델유출</category><category>클라우드보안</category><category>인증정보</category><category>사칭주의</category><category>정보보안</category><category>보안뉴스</category>
     <description>구글(Google)이 12월 29일, AI 모델 제미나이(Gemini) 4의 코드가 도난당했다고 밝혔습니다. 공격자는 12월 24일과 25일 사이 제미나이 모델이 있는 별도의 클라우드 시험 환경에 들어가 두 모델, 하이드로젠(Hydrogen)과 카본(Carbon)의…</description>
-    <content:encoded><![CDATA[<p>기준일: 2026년 12월 30일 오전 3시 30분 (한국시간)</p>
+    <content:encoded><![CDATA[<p>기준일: 2026년 12월 30일 오후 1시 (한국시간)</p>
 <h2 id="_1">무슨 일인가</h2>
-<p>구글(Google)이 12월 29일, AI 모델 제미나이(Gemini) 4의 코드가 도난당했다고 밝혔습니다. 공격자는 12월 24일과 25일 사이 제미나이 모델이 있는 별도의 클라우드 시험 환경에 들어가 두 모델, 하이드로젠(Hydrogen)과 카본(Carbon)의 코드를 복사했습니다. 모회사 알파벳(Alphabet)은 미국 증권거래위원회에도 이 사고를 신고했습니다.</p>
+<p>구글(Google)이 12월 29일, AI 모델 제미나이(Gemini) 4의 코드가 도난당했다고 밝혔습니다. 공격자는 12월 24일과 25일 사이 제미나이 모델이 있는 별도의 클라우드 시험 환경에 들어가 두 모델, 하이드로젠(Hydrogen)과 카본(Carbon)의 코드를 복사했습니다. 모회사 알파벳(Alphabet)은 미국 증권거래위원회에도 "중대한 사이버보안 사고" 항목으로 이 사고를 신고했습니다. 피해 금액은 적지 않았습니다.</p>
 <h2 id="_2">구글이 밝힌 내용</h2>
 <ul>
 <li>원인은 "직원 인증정보와 관련된 취약점"입니다. 더 자세한 설명은 없습니다.</li>
@@ -630,19 +791,26 @@
 <p>"흔적이 없다"는 것은 현재까지의 조사 결과입니다. 조사가 끝난 것은 아니므로 바뀔 수 있습니다.</p>
 <h2 id="_3">아직 밝히지 않은 것</h2>
 <p>가장 중요한 물음은 모델의 가중치(weights)까지 가져갔느냐입니다. 코드는 모델을 만들고 움직이는 방법이고, 가중치는 학습으로 얻은 값, 곧 모델의 실력 자체입니다. 가중치가 있으면 외부에서 비슷한 모델을 직접 돌릴 가능성이 생깁니다. 구글은 가중치가 포함됐는지, 코드를 얼마나 가져갔는지 밝히지 않았습니다.</p>
+<p>전문가의 평가도 이 지점에서 갈립니다. 보안 기업 센티넬원의 후안 안드레스 게레로사데는 유출된 것이 추론용 소프트웨어라면 크게 걱정할 일이 아니지만, 가중치라면 차원이 다른 문제라고 말했습니다. 파이낸셜타임스는 조사 내용을 아는 관계자를 인용해, 코드만으로 모델을 다시 만들기는 어렵다고 전했습니다. 익명 관계자의 말이므로 확정된 사실은 아닙니다.</p>
 <p>공격자가 누구인지, 다중 인증이 적용돼 있었는지도 공개되지 않았습니다.</p>
-<h2 id="_4">대상별로 할 일</h2>
-<h3 id="_5">일반 이용자</h3>
+<h2 id="_4">수사와 언론 보도</h2>
+<ul>
+<li>파이낸셜타임스는 구글이 미국 연방수사국(FBI)에 신고했고 FBI가 수사 중이라고 보도했습니다. FBI는 수사 여부를 확인도 부인도 하지 않았습니다.</li>
+<li>프랑스 AI 기업 미스트랄도 12월 27일 시험 환경에서 보안 사고가 있었다고 공개했습니다. 두 사고가 관련 있는지는 확인되지 않았습니다.</li>
+<li>카본을 비공개 모델로 소개한 보도가 있습니다. 그러나 구글은 11월 10일 유료 개발자와 기업, AI 울트라 구독자에게 카본을 제공한다고 발표했습니다. 이번 사고를 "출시 전 모델 유출"로 이해하면 맞지 않습니다.</li>
+</ul>
+<h2 id="_5">대상별로 할 일</h2>
+<h3 id="_6">일반 이용자</h3>
 <ul>
 <li>구글은 이용자에게 요청한 조치가 없습니다. 이 사고 때문에 비밀번호를 바꿔야 한다는 근거도 지금은 없습니다.</li>
 <li>오히려 조심할 것은 사칭입니다. "제미나이 해킹으로 계정을 확인해야 한다"는 메일이나 문자의 링크는 누르지 말고, 계정 상태는 구글 계정 화면에서 직접 확인하세요.</li>
 <li>"유출된 제미나이 4"라며 내려받으라는 파일은 악성코드일 가능성이 높습니다.</li>
 </ul>
-<h3 id="_6">개발자</h3>
+<h3 id="_7">개발자</h3>
 <ul>
 <li>제미나이 API 키가 노출됐다는 발표는 없습니다. 다만 키를 코드에 넣어 두었거나 오래 바꾸지 않았다면 이번 기회에 정리하세요.</li>
 </ul>
-<h3 id="_7">기업 담당자</h3>
+<h3 id="_8">기업 담당자</h3>
 <p>아래는 이 사고에서 얻을 수 있는 일반적인 점검 항목입니다.</p>
 <ul>
 <li>시험 환경을 운영 환경과 같은 수준으로 관리하고 있는지 보세요. 시험용이라며 실제 자료를 두고 인증과 감시는 느슨하게 하는 경우가 많습니다.</li>
@@ -651,14 +819,83 @@
 </ul>
 <h2 id="ips">IPS와 웹방화벽 관점</h2>
 <p>아래는 일반적인 의견입니다. 훔친 인증정보로 클라우드에 들어오면 정상 로그인처럼 보이므로 IPS나 웹방화벽의 시그니처로는 찾기 어렵습니다. 이런 침입은 나가는 쪽에서 더 잘 보입니다. 시험 환경에서 외부로 나가는 통신은 필요한 곳만 허용하고, 평소보다 큰 전송이 생기면 알림이 오게 하세요. 클라우드 저장소의 내려받기 기록도 함께 모아야 합니다.</p>
-<h2 id="_8">한 줄 정리</h2>
+<h2 id="_9">한 줄 정리</h2>
 <p>지금까지 이용자 정보가 유출됐다는 근거는 없으니, 이 소식을 이용한 사칭 메일과 가짜 파일을 조심하세요.</p>
-<h2 id="_9">출처</h2>
+<h2 id="_10">출처</h2>
 <ul>
 <li>구글 공식 발표: <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener noreferrer">https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/</a></li>
+<li>구글의 카본 제공 발표(2026-11-10): <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/" target="_blank" rel="noopener noreferrer">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/</a></li>
+<li>알파벳 공시 목록(미국 증권거래위원회): <a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091-index.htm" target="_blank" rel="noopener noreferrer">https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091-index.htm</a></li>
+<li>공시 해설(Nacionale): <a href="https://www.nacionale.com/en/articles/why-did-alphabet-file-8k-gemini-hack-sec-material-cybersecurity-incident-item-1-05" target="_blank" rel="noopener noreferrer">https://www.nacionale.com/en/articles/why-did-alphabet-file-8k-gemini-hack-sec-material-cybersecurity-incident-item-1-05</a></li>
+<li>FBI 수사 보도와 미스트랄 사고(Nacionale): <a href="https://www.nacionale.com/en/articles/is-fbi-investigating-google-gemini-hack-what-happens-next-mistral-breach" target="_blank" rel="noopener noreferrer">https://www.nacionale.com/en/articles/is-fbi-investigating-google-gemini-hack-what-happens-next-mistral-breach</a></li>
+<li>파이낸셜타임스 보도를 인용한 디크립트(Decrypt): <a href="https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model" target="_blank" rel="noopener noreferrer">https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model</a></li>
+<li>전문가 의견(ABC): <a href="https://www.abc.net.au/news/2026-12-30/google-gemini-hack-stolen-code/107544416" target="_blank" rel="noopener noreferrer">https://www.abc.net.au/news/2026-12-30/google-gemini-hack-stolen-code/107544416</a></li>
 <li>더해커뉴스(The Hacker News): <a href="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html" target="_blank" rel="noopener noreferrer">https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html</a></li>
 <li>아이티데일리(ITdaily): <a href="https://itdaily.com/blogs/security/google-stolen-gemini-code-model-weights" target="_blank" rel="noopener noreferrer">https://itdaily.com/blogs/security/google-stolen-gemini-code-model-weights</a></li>
 <li>스톡애널리시스(Stock Analysis): <a href="https://stockanalysis.com/news/google-gemini-model-code-stolen-breach/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/news/google-gemini-model-code-stolen-breach/</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
+    <title>깃허브 이슈 글 하나로 명령 실행, 구글 Gemini CLI 취약점(CVE-2026-85259) 점검법</title>
+    <link>https://daiskim.github.io/posts/2026-12-30-gemini-cli-github-actions-vulnerability/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-30-gemini-cli-github-actions-vulnerability/</guid>
+    <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+    <category>보안</category><category>GeminiCLI</category><category>제미나이</category><category>CVE202685259</category><category>깃허브액션</category><category>GitHubActions</category><category>프롬프트인젝션</category><category>공급망보안</category><category>CICD보안</category><category>개발자보안</category><category>취약점</category>
+    <description>구글이 12월 1일, 개발 도구 Gemini CLI와 깃허브용 자동화 도구 run-gemini-cli의 취약점 CVE-2026-85259를 공개했습니다. 심각도는 CVSS 4.0 기준 10.0점으로 가장 높은 점수입니다.</description>
+    <content:encoded><![CDATA[<p>기준일: 2026년 12월 30일 오후 1시 (한국시간)</p>
+<h2 id="_1">무슨 일인가</h2>
+<p>구글이 12월 1일, 개발 도구 Gemini CLI와 깃허브용 자동화 도구 run-gemini-cli의 취약점 CVE-2026-85259를 공개했습니다. 심각도는 CVSS 4.0 기준 10.0점으로 가장 높은 점수입니다.</p>
+<p>문제가 된 것은 깃허브에 올라온 이슈를 AI가 자동으로 분류하는 작업 흐름(워크플로)입니다. 공격자가 조작한 이슈를 올리면 로그인 권한 없이도 자동화 서버에서 명령을 실행하거나 민감한 파일을 읽을 수 있습니다.</p>
+<p>일반인이 쓰는 제미나이 앱이나 웹사이트의 취약점은 아닙니다. 깃허브에서 이 도구로 자동화를 돌리는 개발팀이 대상입니다.</p>
+<h2 id="_2">확인된 내용</h2>
+<ul>
+<li>영향 대상: 2026년 5월 12일 이전의 Gemini CLI와 run-gemini-cli 깃허브 액션</li>
+<li>수정: 구글의 CVE 기록은 5월 12일을 기준으로 이전 버전을 취약하다고 적었습니다. 관련 수정은 깃허브에 공개돼 있습니다.</li>
+<li>신고자: 댄 리시치킨(Dan Lisichkin)</li>
+<li>악용: 미국 CISA의 12월 2일 평가에는 악용이 없는 것으로 적혀 있습니다. 그 뒤에도 없었다는 뜻은 아닙니다.</li>
+</ul>
+<p>심각도 10점은 뚫렸을 때의 위험을 나타내는 점수입니다. 실제 공격이 벌어지고 있다는 뜻은 아닙니다.</p>
+<h2 id="_3">놓치기 쉬운 두 가지</h2>
+<p>첫째, 복사해 온 작업 흐름 파일은 자동으로 고쳐지지 않습니다. 구글의 예제를 우리 저장소에 복사해 썼다면 도구를 갱신해도 옛 설정이 그대로 남습니다. 파일을 직접 열어 봐야 합니다.</p>
+<p>둘째, 4월에 공개된 CVE-2026-12537과는 다른 취약점입니다. 4월 취약점은 Gemini CLI 0.39.1과 run-gemini-cli 0.1.22에서 고쳐졌습니다. 그때 갱신했다고 이번 문제까지 해결된 것은 아닙니다.</p>
+<h2 id="_4">구글이 권고한 조치</h2>
+<ul>
+<li>run-gemini-cli와 Gemini CLI를 최신 버전으로 갱신합니다. 공개 이슈를 처리하는 옛 자동 분류 작업은 끄거나 지웁니다.</li>
+<li>외부 입력을 다루는 작업의 actions/checkout 단계에 persist-credentials: false를 설정합니다.</li>
+<li>AI가 쓸 수 있는 도구를 제한합니다. 믿을 수 없는 이슈나 풀 리퀘스트를 다룰 때 셸 실행(run_shell_command)과 --yolo 옵션을 제한 없이 켜지 않습니다.</li>
+<li>취약한 작업이 돌던 곳에 있던 비밀값(GEMINI_API_KEY, APP_PRIVATE_KEY 등)을 교체합니다.</li>
+</ul>
+<h2 id="_5">대상별로 할 일</h2>
+<p>아래는 구글의 권고에 더한 일반적인 의견입니다.</p>
+<h3 id="_6">일반 이용자</h3>
+<ul>
+<li>제미나이 앱과 웹만 쓴다면 이 취약점 때문에 할 일은 없습니다.</li>
+</ul>
+<h3 id="_7">개발자</h3>
+<ul>
+<li>저장소의 .github/workflows 폴더에서 run-gemini-cli와 gemini-cli를 검색합니다. 개인 저장소와 오래된 저장소도 포함합니다.</li>
+<li>액션은 태그 대신 확인한 커밋 값으로 고정합니다. 고정한 값이 5월 12일 이전 것이면 갱신합니다.</li>
+<li>GITHUB_TOKEN 권한은 읽기 전용에서 시작해 필요한 것만 더합니다.</li>
+<li>외부인이 올린 이슈는 담당자가 라벨을 붙인 뒤에만 AI가 처리하게 합니다.</li>
+</ul>
+<h3 id="_8">기업 담당자</h3>
+<ul>
+<li>조직 전체 저장소에서 AI 자동화를 쓰는 작업의 목록을 만듭니다.</li>
+<li>침해가 의심되면 해당 작업을 멈추고, 실행 기록을 보존한 뒤 비밀값을 교체합니다. 직접 운영하는 자동화 서버라면 격리한 뒤 새로 만듭니다.</li>
+<li>지난 실행 기록에서 낯선 외부 접속과 예상하지 못한 셸 명령을 찾습니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다. 공격 글은 깃허브에 올라가고, 깃허브가 제공하는 서버에서 실행됩니다. 이 경우 우리 회사의 IPS와 웹방화벽을 지나지 않으므로 장비로 막을 수 없습니다.</p>
+<p>직접 운영하는 자동화 서버(self-hosted runner)는 다릅니다. 이 서버가 뚫리면 내부망으로 들어오는 길이 됩니다. 내부망과 분리하고, 밖으로 나가는 통신은 필요한 주소만 허용하고, 처음 보는 목적지로 나가는 접속에 알림을 거는 것이 좋습니다.</p>
+<h2 id="_9">한 줄 정리</h2>
+<p>도구를 갱신하는 것으로 끝내지 말고, 저장소에 복사해 둔 작업 흐름 파일을 직접 열어 확인하고 비밀값을 교체하세요.</p>
+<h2 id="_10">출처</h2>
+<ul>
+<li>CVE 기록(구글 등록, CISA 평가 포함): <a href="https://www.cve.org/CVERecord?id=CVE-2026-85259" target="_blank" rel="noopener noreferrer">https://www.cve.org/CVERecord?id=CVE-2026-85259</a></li>
+<li>수정 내역(run-gemini-cli): <a href="https://github.com/google-github-actions/run-gemini-cli/pull/518" target="_blank" rel="noopener noreferrer">https://github.com/google-github-actions/run-gemini-cli/pull/518</a></li>
+<li>수정 내역(Gemini CLI): <a href="https://github.com/google-gemini/gemini-cli/pull/26897" target="_blank" rel="noopener noreferrer">https://github.com/google-gemini/gemini-cli/pull/26897</a></li>
+<li>4월 취약점 권고문(CVE-2026-12537): <a href="https://github.com/advisories/GHSA-wpqr-6v78-jr5g" target="_blank" rel="noopener noreferrer">https://github.com/advisories/GHSA-wpqr-6v78-jr5g</a></li>
+<li>SOCRadar 분석(2026-12-02, 12-16 갱신): <a href="https://socradar.io/blog/gemini-cli-cve-2026-85259-github-triage-workflows/" target="_blank" rel="noopener noreferrer">https://socradar.io/blog/gemini-cli-cve-2026-85259-github-triage-workflows/</a></li>
 </ul>]]></content:encoded>
   </item>
   <item>
@@ -740,6 +977,91 @@
 <li>데일리시큐(2026-05-14): <a href="https://www.dailysecu.com/news/articleView.html?idxno=206736" target="_blank" rel="noopener noreferrer">https://www.dailysecu.com/news/articleView.html?idxno=206736</a></li>
 <li>구글 제미나이 API 키 문서: <a href="https://ai.google.dev/gemini-api/docs/api-key" target="_blank" rel="noopener noreferrer">https://ai.google.dev/gemini-api/docs/api-key</a></li>
 <li>구글 제미나이 API 결제 문서: <a href="https://ai.google.dev/gemini-api/docs/billing" target="_blank" rel="noopener noreferrer">https://ai.google.dev/gemini-api/docs/billing</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
+    <title>플릿튠 해킹으로 푸드케어 이유식 고객 주소와 공동현관 정보 유출</title>
+    <link>https://daiskim.github.io/posts/2026-12-30-flitune-foodcare-delivery-leak/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-30-flitune-foodcare-delivery-leak/</guid>
+    <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+    <category>보안</category><category>플릿튠</category><category>푸드케어</category><category>클레이유식</category><category>개인정보유출</category><category>공동현관비밀번호</category><category>배송메모</category><category>스미싱</category><category>위탁업체보안</category><category>로그관리</category><category>보안뉴스</category>
+    <description>기업용 운송관리시스템 플릿튠(Fleetune)이 12월 24일 외부인에게 뚫렸습니다. 플릿튠으로 이유식을 배송하던 푸드케어(브랜드명 클레)는 12월 26일, 고객의 배송지 주소와 공동현관 출입 정보가 일부 유출됐다고 공지했습니다.</description>
+    <content:encoded><![CDATA[<p>기준일: 2026년 12월 30일 오후 1시 (한국시간)</p>
+<h2 id="_1">무슨 일인가</h2>
+<p>기업용 운송관리시스템 플릿튠(Fleetune)이 12월 24일 외부인에게 뚫렸습니다. 플릿튠으로 이유식을 배송하던 푸드케어(브랜드명 클레)는 12월 26일, 고객의 배송지 주소와 공동현관 출입 정보가 일부 유출됐다고 공지했습니다.</p>
+<p>카드번호나 계정 비밀번호가 아니라 집에 들어오는 방법이 새어 나간 사고입니다. 비밀번호는 앱에서 바꾸면 되지만, 공동현관 번호는 관리사무소를 거쳐야 바꿀 수 있습니다.</p>
+<h2 id="_2">확인된 것</h2>
+<p>푸드케어 공지 기준입니다.</p>
+<ul>
+<li>유출 시각: 12월 24일 오후 2시 52분부터 3시 30분까지. 푸드케어는 같은 날 오후 6시 32분에 플릿튠의 연락을 받았습니다.</li>
+<li>유출된 자료: 배송 앱의 오류 기록. 2025년 2월 4일부터 2026년 8월 25일 사이에 배송 중 앱 오류가 난 건입니다.</li>
+<li>공통 항목: 배송지 주소</li>
+<li>일부 고객: 이름, 주문 상품명, 배송 메모, 공동현관 비밀번호와 번호 없이 들어가는 방법, 키오스크와 차단기 번호. 회사는 출입 관련 항목을 "추정" 정보로 적었습니다.</li>
+<li>포함되지 않은 것으로 확인된 항목: 연락처, 이메일, 클레 계정 비밀번호, 결제 정보. 회사가 "현재까지"라고 밝힌 내용입니다.</li>
+</ul>
+<p>플릿튠은 침입에 쓰인 IP와 해외 접속을 막고 취약점을 보완했으며, 한국인터넷진흥원(KISA)과 개인정보보호위원회에 신고했습니다. 운영 중인 오류 기록에서는 배송지 정보를 지웠고, 조사에 필요한 원본 기록은 백업에 따로 보관하고 있습니다.</p>
+<h2 id="_3">플릿튠 쪽에서 나온 또 다른 유출</h2>
+<p>플릿튠이 밝힌 유출 범위는 푸드케어 공지보다 넓습니다. 내외경제TV가 12월 27일 보도한 항목은 다음과 같습니다.</p>
+<ul>
+<li>플릿튠 회원: 아이디, 이름, 전화번호, 이메일, 회사명, 서비스 이용 내역. 결제 회원은 결제와 충전 내역도 포함</li>
+<li>문의한 고객: 회사명, 이름, 전화번호, 이메일, 문의 내용</li>
+<li>일부 배송 기사: 휴대전화번호, 배송 당시 위치</li>
+<li>일부 배송 수령인: 주소, 주소에 함께 적힌 공동현관 번호, 배송 메모, 주문 상품. 이 가운데 일부는 이름, 전화번호, 개인통관고유부호, 운송장번호까지 포함</li>
+<li>탈퇴 회원: 아이디, 탈퇴 사유</li>
+</ul>
+<p>회사는 비밀번호, 주민등록번호, 카드번호는 유출되지 않았거나 수집하지 않는다고 설명했습니다. 조회 기능을 비정상적으로 불러내는 방식이었다고 하며, 침입 시간은 오후 3시 34분까지로 푸드케어 공지와 4분 차이가 납니다.</p>
+<p>푸드케어는 연락처가 포함되지 않았다고 했는데, 플릿튠의 배송 수령인 항목에는 전화번호와 통관부호가 있습니다. 다른 회사의 배송 기록도 섞여 있을 가능성이 있지만, 이는 두 발표를 비교한 추정이며 확인된 사실은 아닙니다.</p>
+<h2 id="_4">아직 모르는 것</h2>
+<ul>
+<li>푸드케어와 플릿튠 모두 피해 인원을 공개하지 않았습니다.</li>
+<li>전화번호와 통관부호가 유출된 배송 수령인이 어느 회사의 고객인지 확인되지 않았습니다.</li>
+<li>플릿튠이 올린 공지 원문은 직접 확인하지 못해 언론 보도를 근거로 적었습니다.</li>
+<li>오류 기록에 주소와 출입 정보가 왜 남았는지, 왜 1년 넘게 보관했는지 설명이 없습니다.</li>
+</ul>
+<h2 id="_5">대상별로 할 일</h2>
+<h3 id="_6">클레 이유식을 주문한 분</h3>
+<ol>
+<li>문자와 이메일에서 푸드케어의 개별 안내를 찾아보세요. 회사는 12월 27일까지 보내겠다고 했습니다. 외부 쇼핑몰에서 산 고객은 연락처를 알 수 없어 홈페이지 공지로 대신한다고 하니, 연락이 없어도 안심하지 마세요.</li>
+<li>배송 메모에 공동현관 번호를 적었다면 관리사무소에 변경을 문의하세요. 회사도 권고한 조치입니다. 같은 번호를 집 현관문 등 다른 곳에 쓴다면 함께 바꾸세요.</li>
+<li>클레에 저장된 배송 메모에서 출입 정보를 지우거나 고치세요.</li>
+<li>배송이나 재배송을 이유로 인증번호나 결제를 요구하는 연락에 응하지 마세요.</li>
+<li>문의는 푸드케어 1577-7003(평일 오전 10시부터 오후 5시), 개인정보 침해 신고는 118입니다.</li>
+</ol>
+<h3 id="_7">배송을 자주 받는 모든 분</h3>
+<ul>
+<li>개인통관고유부호가 유출됐다는 안내를 받았다면 관세청 개인통관고유부호 사이트에서 새 번호로 바꾸세요.</li>
+<li>쇼핑몰마다 저장된 배송 메모를 한 번 열어 보세요. 예전 집의 번호까지 남아 있는 경우가 있습니다.</li>
+<li>세대 현관문 번호는 배송 메모에 절대 적지 마세요. 공동현관은 가능하면 세대 호출이나 경비실 호출로 안내하세요.</li>
+</ul>
+<h3 id="_8">개발자</h3>
+<ul>
+<li>오류 기록에 요청 내용을 통째로 남기지 마세요. 주소, 이름, 메모는 가리고 주문번호 정도만 남겨도 원인을 찾을 수 있습니다.</li>
+<li>자유롭게 적는 메모 칸에는 무엇이든 들어올 수 있습니다. 처음부터 민감한 정보로 다루세요.</li>
+<li>오류 기록에도 보관 기간을 정하고 자동으로 지우세요.</li>
+</ul>
+<h3 id="_9">기업 담당자</h3>
+<ul>
+<li>배송, 콜센터, 문자 발송 업체에 넘기는 항목을 목록으로 만들고, 운영 데이터뿐 아니라 로그와 백업에 무엇이 남는지도 물어보세요.</li>
+<li>플릿튠을 쓰는 회사라면 우리 고객의 기록이 포함됐는지 서면으로 확인받으세요.</li>
+<li>위탁업체가 사고를 알았을 때 몇 시간 안에 알려야 하는지 계약서에 적으세요.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견이며, 이번 침입의 상세 경로는 공개되지 않았습니다.</p>
+<ul>
+<li>조회 기능을 악용한 유출은 요청 하나하나가 정상처럼 보여 공격 시그니처에 걸리지 않을 수 있습니다. 계정과 IP별 조회 건수, 내려받은 양에 기준을 두고 경보를 거세요.</li>
+<li>로그 조회와 내려받기 기능은 인터넷에 열지 말고 회사 IP나 VPN에서만 쓰게 하세요.</li>
+<li>해외 접속 차단은 도움이 되지만 국내 IP를 거치면 피할 수 있습니다. 서버가 요청마다 권한을 확인하는 것이 먼저입니다.</li>
+<li>40분 안팎이면 유출이 끝납니다. 하루 한 번 보는 보고서보다 실시간 경보가 필요합니다.</li>
+</ul>
+<h2 id="_10">한 줄 정리</h2>
+<p>배송 메모에 적은 공동현관 번호도 개인정보입니다. 클레 고객은 번호 변경을 문의하고, 다른 쇼핑몰의 배송 메모도 정리하세요.</p>
+<h2 id="_11">출처</h2>
+<ul>
+<li>푸드케어 클레 공지(12월 26일): <a href="https://www.foodcare-cle.com/customer/notice/read/00000149" target="_blank" rel="noopener noreferrer">https://www.foodcare-cle.com/customer/notice/read/00000149</a></li>
+<li>데일리시큐(12월 27일): <a href="https://www.dailysecu.com/news/articleView.html?idxno=210526" target="_blank" rel="noopener noreferrer">https://www.dailysecu.com/news/articleView.html?idxno=210526</a></li>
+<li>베이비뉴스: <a href="https://www.ibabynews.com/news/articleView.html?idxno=159198" target="_blank" rel="noopener noreferrer">https://www.ibabynews.com/news/articleView.html?idxno=159198</a></li>
+<li>내외경제TV(12월 27일, 플릿튠 유출 항목): <a href="https://www.nbntv.co.kr/news/articleView.html?idxno=4029750" target="_blank" rel="noopener noreferrer">https://www.nbntv.co.kr/news/articleView.html?idxno=4029750</a></li>
+<li>CNB뉴스(12월 24일): <a href="https://www.cnbnews.com/news/articleView.html?idxno=1030339" target="_blank" rel="noopener noreferrer">https://www.cnbnews.com/news/articleView.html?idxno=1030339</a></li>
 </ul>]]></content:encoded>
   </item>
   <item>
@@ -876,16 +1198,16 @@
 </ul>]]></content:encoded>
   </item>
   <item>
-    <title>게임 포털 피망 해킹, 탈퇴한 계정의 CI까지 유출</title>
+    <title>게임 포털 피망 해킹, 5만 6,926명 CI 유출, 탈퇴 계정도 포함 가능</title>
     <link>https://daiskim.github.io/posts/2026-12-29-pmang-neowiz-ci-leak/</link>
     <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-29-pmang-neowiz-ci-leak/</guid>
     <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
     <category>보안</category><category>보안뉴스</category><category>피망</category><category>네오위즈</category><category>개인정보유출</category><category>CI유출</category><category>연계정보</category><category>클라우드보안</category><category>접근키</category><category>탈퇴회원</category><category>정보보안</category>
     <description>네오위즈가 운영하는 게임 포털 피망에서 이용자의 회원번호와 연계정보(CI), 중복가입확인정보(DI)가 유출됐습니다. 이미 탈퇴한 계정도 포함될 수 있습니다. 네오위즈가 12월 29일 홈페이지에 올린 공지에서 직접 확인한 내용입니다.</description>
     <content:encoded><![CDATA[<p>기준일: 2026년 12월 29일 오후 6시 30분 (한국시간)</p>
-<p>보완(12월 30일): 피망 공지에 있는 광고 ID 재설정과 피해 구제 안내를 추가했습니다.</p>
+<p>보완(12월 30일): 피망 공지에 있는 광고 ID 재설정과 피해 구제 안내를 추가했습니다. 30일 오전에 보도된 유출 인원 56,926명을 반영했습니다.</p>
 <p>네오위즈가 운영하는 게임 포털 피망에서 이용자의 회원번호와 연계정보(CI), 중복가입확인정보(DI)가 유출됐습니다. 이미 탈퇴한 계정도 포함될 수 있습니다. 네오위즈가 12월 29일 홈페이지에 올린 공지에서 직접 확인한 내용입니다.</p>
-<p>유출된 인원은 공지에 나와 있지 않습니다.</p>
+<p>유출된 인원은 56,926명입니다. 처음 공지를 확인했을 때는 인원이 없었고, 12월 30일 디지털데일리와 서울경제TV 등이 네오위즈의 집계로 보도했습니다. 탈퇴한 계정이 이 가운데 몇 명인지는 보도에 나오지 않습니다.</p>
 <h2 id="_1">무슨 일이 있었나</h2>
 <ul>
 <li><strong>12월 10일께:</strong> 외부인이 클라우드 접근 키를 이용해 저장소에 들어와 파일 일부를 빼냈습니다.</li>
@@ -940,6 +1262,8 @@
 <ul>
 <li>네오위즈: <a href="https://www.pmang.com/notice/view/6328?category=COMMON&amp;page=1" target="_blank" rel="noopener noreferrer">피망 개인정보 유출 안내</a></li>
 <li>보안뉴스: <a href="https://www.boannews.com/news/articleView.html?idxno=148333" target="_blank" rel="noopener noreferrer">클라우드 접근 키 악용</a></li>
+<li>디지털데일리: <a href="https://www.ddaily.co.kr/page/view/2026123010553641236" target="_blank" rel="noopener noreferrer">유출 인원 56,926명</a></li>
+<li>서울경제TV: <a href="https://www.sentv.co.kr/article/view/sentv202612300056" target="_blank" rel="noopener noreferrer">유출 인원과 공지 지연 설명</a></li>
 <li>이포커스: <a href="https://www.e-focus.co.kr/news/articleView.html?idxno=3003466" target="_blank" rel="noopener noreferrer">NHN페이코 유출 항목</a></li>
 <li>내외경제TV: <a href="https://www.nbntv.co.kr/news/articleView.html?idxno=4029905" target="_blank" rel="noopener noreferrer">피망 유출 항목과 안내</a></li>
 </ul>]]></content:encoded>

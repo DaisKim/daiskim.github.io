@@ -18,16 +18,16 @@ tags:
 excerpt: 구글(Google)이 12월 29일, AI 모델 제미나이(Gemini) 4의 코드가 도난당했다고 밝혔습니다. 공격자는 12월 24일과
   25일 사이 제미나이 모델이 있는 별도의 클라우드 시험 환경에 들어가 두 모델, 하이드로젠(Hydrogen)과 카본(Carbon)의…
 source:
-  drive_path: 02_발행 대기/2026-12-30_구글-제미나이4-모델-코드-유출.md
-  drive_id: 1WrY3MkBRpG-HJAMY8lT0EJa3MLsRJSzp
+  drive_path: 02_발행 대기/2026-12-30_구글-제미나이4-모델-코드-유출_보완본.md
+  drive_id: 1cZl31ek-KOt23vW6rBszZ25hoQXo2qU5
   file: 2026-12-30_구글-제미나이4-모델-코드-유출.md
 ---
 
-기준일: 2026년 12월 30일 오전 3시 30분 (한국시간)
+기준일: 2026년 12월 30일 오후 1시 (한국시간)
 
 ## 무슨 일인가
 
-구글(Google)이 12월 29일, AI 모델 제미나이(Gemini) 4의 코드가 도난당했다고 밝혔습니다. 공격자는 12월 24일과 25일 사이 제미나이 모델이 있는 별도의 클라우드 시험 환경에 들어가 두 모델, 하이드로젠(Hydrogen)과 카본(Carbon)의 코드를 복사했습니다. 모회사 알파벳(Alphabet)은 미국 증권거래위원회에도 이 사고를 신고했습니다.
+구글(Google)이 12월 29일, AI 모델 제미나이(Gemini) 4의 코드가 도난당했다고 밝혔습니다. 공격자는 12월 24일과 25일 사이 제미나이 모델이 있는 별도의 클라우드 시험 환경에 들어가 두 모델, 하이드로젠(Hydrogen)과 카본(Carbon)의 코드를 복사했습니다. 모회사 알파벳(Alphabet)은 미국 증권거래위원회에도 "중대한 사이버보안 사고" 항목으로 이 사고를 신고했습니다. 피해 금액은 적지 않았습니다.
 
 ## 구글이 밝힌 내용
 
@@ -43,7 +43,15 @@ source:
 
 가장 중요한 물음은 모델의 가중치(weights)까지 가져갔느냐입니다. 코드는 모델을 만들고 움직이는 방법이고, 가중치는 학습으로 얻은 값, 곧 모델의 실력 자체입니다. 가중치가 있으면 외부에서 비슷한 모델을 직접 돌릴 가능성이 생깁니다. 구글은 가중치가 포함됐는지, 코드를 얼마나 가져갔는지 밝히지 않았습니다.
 
+전문가의 평가도 이 지점에서 갈립니다. 보안 기업 센티넬원의 후안 안드레스 게레로사데는 유출된 것이 추론용 소프트웨어라면 크게 걱정할 일이 아니지만, 가중치라면 차원이 다른 문제라고 말했습니다. 파이낸셜타임스는 조사 내용을 아는 관계자를 인용해, 코드만으로 모델을 다시 만들기는 어렵다고 전했습니다. 익명 관계자의 말이므로 확정된 사실은 아닙니다.
+
 공격자가 누구인지, 다중 인증이 적용돼 있었는지도 공개되지 않았습니다.
+
+## 수사와 언론 보도
+
+- 파이낸셜타임스는 구글이 미국 연방수사국(FBI)에 신고했고 FBI가 수사 중이라고 보도했습니다. FBI는 수사 여부를 확인도 부인도 하지 않았습니다.
+- 프랑스 AI 기업 미스트랄도 12월 27일 시험 환경에서 보안 사고가 있었다고 공개했습니다. 두 사고가 관련 있는지는 확인되지 않았습니다.
+- 카본을 비공개 모델로 소개한 보도가 있습니다. 그러나 구글은 11월 10일 유료 개발자와 기업, AI 울트라 구독자에게 카본을 제공한다고 발표했습니다. 이번 사고를 "출시 전 모델 유출"로 이해하면 맞지 않습니다.
 
 ## 대상별로 할 일
 
@@ -76,6 +84,12 @@ source:
 ## 출처
 
 - 구글 공식 발표: https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/
+- 구글의 카본 제공 발표(2026-11-10): https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/
+- 알파벳 공시 목록(미국 증권거래위원회): https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091-index.htm
+- 공시 해설(Nacionale): https://www.nacionale.com/en/articles/why-did-alphabet-file-8k-gemini-hack-sec-material-cybersecurity-incident-item-1-05
+- FBI 수사 보도와 미스트랄 사고(Nacionale): https://www.nacionale.com/en/articles/is-fbi-investigating-google-gemini-hack-what-happens-next-mistral-breach
+- 파이낸셜타임스 보도를 인용한 디크립트(Decrypt): https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model
+- 전문가 의견(ABC): https://www.abc.net.au/news/2026-12-30/google-gemini-hack-stolen-code/107544416
 - 더해커뉴스(The Hacker News): https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html
 - 아이티데일리(ITdaily): https://itdaily.com/blogs/security/google-stolen-gemini-code-model-weights
 - 스톡애널리시스(Stock Analysis): https://stockanalysis.com/news/google-gemini-model-code-stolen-breach/
