@@ -18,7 +18,7 @@ tags:
 excerpt: 티피링크(TP-Link)가 12월 29일 업무용 네트워크 관리 제품 오마다 컨트롤러(Omada Controller)의 취약점 6건을
   공개하고 수정 버전을 내놓았습니다. 가장 위험한 CVE-2026-126502는 로그인 없이 컨트롤러에서 원하는 코드를 실행할 수 있는…
 source:
-  drive_path: 02_발행 대기/2026-12-30_TP-Link-오마다-컨트롤러-취약점-6건.md
+  drive_path: 03_발행 완료/2026-12-30_TP-Link-오마다-컨트롤러-취약점-6건.md
   drive_id: 1x1_GjD6zAA7CNEGLGUGXNrlFx36ZaELs
   file: 2026-12-30_TP-Link-오마다-컨트롤러-취약점-6건.md
 ---
