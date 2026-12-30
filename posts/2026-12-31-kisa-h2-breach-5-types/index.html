@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-view="list">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EU8jTkCPPRSGf2YhHaOmTQ7UtXxF7EiMVSjIgNGC6q0">
+<title>KISA가 직접 조사한 하반기 해킹 5가지 유형, 웹방화벽이 있어도 뚫린 이유 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="한국인터넷진흥원(KISA)이 12월 30일 &#x27;2026년 하반기 침해사고 원인분석 및 대응조치 서비스 동향보고서&#x27;를 냈습니다. 실제 사고를 조사한 결과를 랜섬웨어 두 가지와 정보 유출 세 가지로 정리한 자료입니다. 새로운 공격 기법보다 열려 있는 서버, 남겨 둔 백업…">
+<meta name="keywords" content="KISA, 침해사고, 랜섬웨어, SQL인젝션, API보안, 웹방화벽, ModSecurity, NAS보안, 개인정보유출, 정보보안">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2026-12-31-kisa-h2-breach-5-types/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KISA가 직접 조사한 하반기 해킹 5가지 유형, 웹방화벽이 있어도 뚫린 이유">
+<meta property="og:description" content="한국인터넷진흥원(KISA)이 12월 30일 &#x27;2026년 하반기 침해사고 원인분석 및 대응조치 서비스 동향보고서&#x27;를 냈습니다. 실제 사고를 조사한 결과를 랜섬웨어 두 가지와 정보 유출 세 가지로 정리한 자료입니다. 새로운 공격 기법보다 열려 있는 서버, 남겨 둔 백업…">
+<meta property="og:url" content="https://daiskim.github.io/posts/2026-12-31-kisa-h2-breach-5-types/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2026-12-31T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-31T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="KISA">
+<meta property="article:tag" content="침해사고">
+<meta property="article:tag" content="랜섬웨어">
+<meta property="article:tag" content="SQL인젝션">
+<meta property="article:tag" content="API보안">
+<meta property="article:tag" content="웹방화벽">
+<meta property="article:tag" content="ModSecurity">
+<meta property="article:tag" content="NAS보안">
+<meta property="article:tag" content="개인정보유출">
+<meta property="article:tag" content="정보보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KISA가 직접 조사한 하반기 해킹 5가지 유형, 웹방화벽이 있어도 뚫린 이유">
+<meta name="twitter:description" content="한국인터넷진흥원(KISA)이 12월 30일 &#x27;2026년 하반기 침해사고 원인분석 및 대응조치 서비스 동향보고서&#x27;를 냈습니다. 실제 사고를 조사한 결과를 랜섬웨어 두 가지와 정보 유출 세 가지로 정리한 자료입니다. 새로운 공격 기법보다 열려 있는 서버, 남겨 둔 백업…">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var v=localStorage.getItem('daiskim-view');document.documentElement.setAttribute('data-view',v==='card'?'card':'list');}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "KISA가 직접 조사한 하반기 해킹 5가지 유형, 웹방화벽이 있어도 뚫린 이유", "description": "한국인터넷진흥원(KISA)이 12월 30일 '2026년 하반기 침해사고 원인분석 및 대응조치 서비스 동향보고서'를 냈습니다. 실제 사고를 조사한 결과를 랜섬웨어 두 가지와 정보 유출 세 가지로 정리한 자료입니다. 새로운 공격 기법보다 열려 있는 서버, 남겨 둔 백업…", "datePublished": "2026-12-31T09:00:00+09:00", "dateModified": "2026-12-31T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-31-kisa-h2-breach-5-types/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-31-kisa-h2-breach-5-types/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["KISA", "침해사고", "랜섬웨어", "SQL인젝션", "API보안", "웹방화벽", "ModSecurity", "NAS보안", "개인정보유출", "정보보안"], "wordCount": 2143, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2026-12-31">2026년 12월 31일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 5분 읽기</span>
+      
+    </div>
+    <h1 class="post-title">KISA가 직접 조사한 하반기 해킹 5가지 유형, 웹방화벽이 있어도 뚫린 이유</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">다섯 가지 유형 한눈에 보기</a></li><li><a href="#1-db">1. DB 서버에서 시작된 랜섬웨어</a></li><li><a href="#2-nas">2. 시놀로지 NAS 랜섬웨어</a></li><li><a href="#3">3. 잊고 있던 백업 파일</a></li><li><a href="#4-sql">4. 여전히 통하는 SQL 인젝션</a></li><li><a href="#5-api">5. 로그인만 확인하고 권한은 확인하지 않은 API</a></li><li><a href="#_2">대상별로 할 일</a></li><li><a href="#ips">IPS와 웹방화벽 관점</a></li><li><a href="#_3">한 줄 정리</a></li><li><a href="#_4">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>한국인터넷진흥원(KISA)이 12월 30일 '2026년 하반기 침해사고 원인분석 및 대응조치 서비스 동향보고서'를 냈습니다. 실제 사고를 조사한 결과를 랜섬웨어 두 가지와 정보 유출 세 가지로 정리한 자료입니다. 새로운 공격 기법보다 열려 있는 서버, 남겨 둔 백업, 빠진 권한 확인이 반복해서 나옵니다.</p>
+<p>기준일: 2026년 12월 31일 새벽 5시 20분 (한국시간)</p>
+<p>보고서의 제목, 공개일, 목차는 KISA 보호나라에서 확인했습니다. 본문 파일은 열지 못해, 아래 수치와 사례는 보고서를 자세히 전한 데일리시큐 보도를 따랐습니다.</p>
+<h2 id="_1">다섯 가지 유형 한눈에 보기</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>유형</th>
+<th>뚫린 지점</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. MS-SQL 서버 침해</td>
+<td>SQL 인젝션과 DB의 운영체제 명령 실행 기능</td>
+<td>랜섬웨어</td>
+</tr>
+<tr>
+<td>2. 시놀로지(Synology) NAS 침해</td>
+<td>확인되지 않음</td>
+<td>랜섬웨어</td>
+</tr>
+<tr>
+<td>3. 웹 폴더에 남은 DB 백업</td>
+<td>누구나 받을 수 있는 백업 파일</td>
+<td>정보 유출</td>
+</tr>
+<tr>
+<td>4. SQL 인젝션</td>
+<td>게시글 보기, 검색, 파일 내려받기 기능</td>
+<td>정보 유출, 스미싱 발송</td>
+</tr>
+<tr>
+<td>5. API 권한 확인 누락</td>
+<td>남의 정보도 내주는 조회 API</td>
+<td>정보 유출</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-db">1. DB 서버에서 시작된 랜섬웨어</h2>
+<p>한 회사의 업무 시스템에 약 6분 동안 SQL 인젝션 요청 492건이 들어왔습니다. 공격자는 DB를 통해 운영체제까지 장악했고, 첫 공격에서 약 24시간 30분 뒤 파일 4,083개를 약 31초 만에 암호화했습니다. 웹 서비스와 DB가 같은 서버에 있었습니다.</p>
+<p>막을 기회는 암호화 순간의 31초가 아니라 그 앞의 하루였습니다.</p>
+<h2 id="2-nas">2. 시놀로지 NAS 랜섬웨어</h2>
+<p>10월 말부터 국내에서도 피해가 확인됐습니다. KISA가 조사한 두 곳은 감염 뒤 NAS 운영체제가 다시 설치돼 있어 침입 경로를 밝히기 어려웠습니다. 급하게 초기화하면 원인도 함께 지워집니다.</p>
+<h2 id="3">3. 잊고 있던 백업 파일</h2>
+<p>웹 서버의 공개 폴더에 DB 백업 파일을 남겨 둔 비슷한 사고가 일곱 건 있었습니다. 2009년에 만든 파일도 있었습니다. 이름, 연락처, 주소가 들어 있었고 일부에는 주민등록번호와 계좌번호, 암호화하지 않은 비밀번호까지 있었습니다. 일곱 건 모두 같은 다크웹 계정이 게시했지만, 그 계정이 직접 훔쳤는지는 확인되지 않았습니다.</p>
+<h2 id="4-sql">4. 여전히 통하는 SQL 인젝션</h2>
+<p>여덟 건을 비교했더니 게시글 보기, 검색, 파일 내려받기처럼 평범한 기능이 뚫렸습니다. 한 회사에서는 두 차례에 걸쳐 모두 76,412건이 나갔습니다. 중복을 빼지 않은 기록 수입니다. 이 회사에는 공개 웹방화벽 모드시큐리티(ModSecurity)가 있었지만 탐지만 하고 차단하지 않는 설정이었습니다.</p>
+<p>다른 사고에서는 공격자가 관리자 계정을 얻어 문자 발송 기능으로 피싱 주소가 든 문자를 보냈습니다. 기록에 남은 문자는 10,381건입니다. 실제로 받은 사람 수나 금전 피해와는 다른 숫자입니다.</p>
+<h2 id="5-api">5. 로그인만 확인하고 권한은 확인하지 않은 API</h2>
+<p>외부 IP 두 개가 이틀 동안 회원 프로필 API를 567,927번 불렀고, 회원번호 202,014개에 대한 응답이 나갔습니다. 이름과 닉네임, 전화번호가 드러났습니다. 이 서비스의 웹방화벽은 요청 140,411건을 막았지만 조회는 계속됐습니다. 호출 횟수를 제한해도 "남의 정보를 내주는" 결함 자체는 남기 때문입니다.</p>
+<h2 id="_2">대상별로 할 일</h2>
+<p><strong>개발자</strong></p>
+<ol>
+<li>데이터베이스 질의는 입력값을 분리하는 방식(파라미터 바인딩)으로 바꾸고, 입력값은 서버에서 검증합니다.</li>
+<li>조회 API마다 "이 사람이 이 자료를 볼 수 있는가"를 서버에서 확인합니다. 로그인 확인만으로는 부족합니다.</li>
+<li>응답에는 화면에 필요한 항목만 담습니다.</li>
+</ol>
+<p><strong>서버 담당자</strong></p>
+<ol>
+<li>웹 공개 폴더에서 sql, bak, zip, tar 같은 백업 파일을 찾아 옮깁니다. 옛 홈페이지와 개발 서버도 포함합니다. 이미 노출됐던 파일이라면 지우기 전에 접속 기록부터 보관하고 내려받은 흔적을 확인하세요.</li>
+<li>DB 서버를 인터넷에서 분리하고, 쓰지 않는 운영체제 명령 실행 기능을 끕니다. 서비스 계정 권한도 최소로 줄입니다.</li>
+<li>NAS 관리 화면은 인터넷에서 막고 다중 인증을 켭니다. 백업은 운영망과 떨어진 곳에 하나 더 둡니다.</li>
+<li>사고가 나면 바로 초기화하지 말고 격리한 뒤 로그와 디스크를 먼저 보존합니다.</li>
+</ol>
+<p><strong>기업 담당자</strong></p>
+<ol>
+<li>우리 회사가 인터넷에 열어 둔 사이트와 서버 목록을 새로 만듭니다. 잊힌 서버가 목록에서 빠져 있기 쉽습니다.</li>
+<li>관리자 화면에 다중 인증을 적용하고, 회원 목록 내려받기와 대량 문자 발송에는 별도 승인이나 알림을 둡니다.</li>
+</ol>
+<p><strong>일반인</strong></p>
+<ul>
+<li>거래하던 업체 이름으로 온 문자라도 링크는 누르지 마세요. 업체의 실제 발송 기능이 악용된 사례가 있어서, 평소와 같은 번호로 와도 안심할 수 없습니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>가장 먼저 볼 것은 웹방화벽이 탐지 모드인지 차단 모드인지입니다. 도입할 때 오탐을 걱정해 탐지로 두고 잊는 경우가 있습니다. 사이트와 정책별로 확인하세요.</li>
+<li>차단으로 바꿀 때는 한 번에 바꾸지 말고, 로그로 오탐을 정리한 규칙부터 차례로 적용하세요.</li>
+<li>백업 파일 확장자에 대한 외부 요청은 웹방화벽에서 막기 쉽습니다. 다만 업무상 압축 파일을 내려받게 하는 경로는 예외로 둬야 합니다.</li>
+<li>API 권한 누락은 요청 모양이 정상이어서 시그니처로 잡히지 않습니다. 한 IP나 한 계정이 서로 다른 회원번호를 얼마나 많이 조회하는지를 세어 보세요.</li>
+<li>짧은 시간에 SQL 인젝션 탐지가 수백 건 쌓였다면, 차단됐더라도 DB 서버에서 이상한 프로그램이 실행됐는지 이어서 확인하세요.</li>
+</ul>
+<h2 id="_3">한 줄 정리</h2>
+<p>장비가 있는지보다 실제로 막고 있는지가 중요합니다. 오늘은 웹방화벽의 차단 모드와 웹 폴더의 백업 파일, 두 가지부터 확인하세요.</p>
+<h2 id="_4">출처</h2>
+<ul>
+<li><a href="https://www.krcert.or.kr/kr/bbs/view.do?searchCnd=&amp;bbsId=B0000127&amp;searchWrd=&amp;menuNo=205021&amp;pageIndex=1&amp;categoryCode=&amp;nttId=73350" target="_blank" rel="noopener noreferrer">KISA 보호나라, 2026년 하반기 침해사고 원인분석 및 대응조치 서비스 동향보고서</a></li>
+<li><a href="https://www.dailysecu.com/news/articleView.html?idxno=210612" target="_blank" rel="noopener noreferrer">데일리시큐, KISA가 분석한 5대 침해 유형</a></li>
+</ul>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#KISA</span><span class="tag">#침해사고</span><span class="tag">#랜섬웨어</span><span class="tag">#SQL인젝션</span><span class="tag">#API보안</span><span class="tag">#웹방화벽</span><span class="tag">#ModSecurity</span><span class="tag">#NAS보안</span><span class="tag">#개인정보유출</span><span class="tag">#정보보안</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2026-12-31-letuin-data-leak/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">취업교육 플랫폼 렛유인 해킹, 이름과 휴대전화번호 유출</span></a>
+<a class="post-nav-link next" href="/posts/2026-12-31-tvving-ci-leak-fine/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">티빙 CI 1,323만 건 유출에 과태료 1,125만 원, 새해부터 CI와 주민번호는 따로 보관</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2026 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

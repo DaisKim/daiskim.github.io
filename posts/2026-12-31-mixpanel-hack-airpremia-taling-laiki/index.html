@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-view="list">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EU8jTkCPPRSGf2YhHaOmTQ7UtXxF7EiMVSjIgNGC6q0">
+<title>믹스패널 해킹으로 에어프레미아, 탈잉, 라이키 개인정보 유출, 앱 분석 도구를 점검하세요 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="웹과 앱의 이용 통계를 내주는 미국 업체 믹스패널(Mixpanel)이 해킹됐고, 이 도구를 쓰던 국내 서비스에서 개인정보 유출 안내가 이어졌습니다. 이름과 전화번호가 나간 곳도 있고 닉네임만 나간 곳도 있습니다. 차이는 각 회사가 분석 도구에 무엇을 보냈느냐에서…">
+<meta name="keywords" content="믹스패널, Mixpanel, 에어프레미아, 탈잉, 라이키, 개인정보유출, 공급망보안, 스미싱, 앱개발, 정보보안">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2026-12-31-mixpanel-hack-airpremia-taling-laiki/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="믹스패널 해킹으로 에어프레미아, 탈잉, 라이키 개인정보 유출, 앱 분석 도구를 점검하세요">
+<meta property="og:description" content="웹과 앱의 이용 통계를 내주는 미국 업체 믹스패널(Mixpanel)이 해킹됐고, 이 도구를 쓰던 국내 서비스에서 개인정보 유출 안내가 이어졌습니다. 이름과 전화번호가 나간 곳도 있고 닉네임만 나간 곳도 있습니다. 차이는 각 회사가 분석 도구에 무엇을 보냈느냐에서…">
+<meta property="og:url" content="https://daiskim.github.io/posts/2026-12-31-mixpanel-hack-airpremia-taling-laiki/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2026-12-31T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-31T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="믹스패널">
+<meta property="article:tag" content="Mixpanel">
+<meta property="article:tag" content="에어프레미아">
+<meta property="article:tag" content="탈잉">
+<meta property="article:tag" content="라이키">
+<meta property="article:tag" content="개인정보유출">
+<meta property="article:tag" content="공급망보안">
+<meta property="article:tag" content="스미싱">
+<meta property="article:tag" content="앱개발">
+<meta property="article:tag" content="정보보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="믹스패널 해킹으로 에어프레미아, 탈잉, 라이키 개인정보 유출, 앱 분석 도구를 점검하세요">
+<meta name="twitter:description" content="웹과 앱의 이용 통계를 내주는 미국 업체 믹스패널(Mixpanel)이 해킹됐고, 이 도구를 쓰던 국내 서비스에서 개인정보 유출 안내가 이어졌습니다. 이름과 전화번호가 나간 곳도 있고 닉네임만 나간 곳도 있습니다. 차이는 각 회사가 분석 도구에 무엇을 보냈느냐에서…">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var v=localStorage.getItem('daiskim-view');document.documentElement.setAttribute('data-view',v==='card'?'card':'list');}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "믹스패널 해킹으로 에어프레미아, 탈잉, 라이키 개인정보 유출, 앱 분석 도구를 점검하세요", "description": "웹과 앱의 이용 통계를 내주는 미국 업체 믹스패널(Mixpanel)이 해킹됐고, 이 도구를 쓰던 국내 서비스에서 개인정보 유출 안내가 이어졌습니다. 이름과 전화번호가 나간 곳도 있고 닉네임만 나간 곳도 있습니다. 차이는 각 회사가 분석 도구에 무엇을 보냈느냐에서…", "datePublished": "2026-12-31T09:00:00+09:00", "dateModified": "2026-12-31T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-31-mixpanel-hack-airpremia-taling-laiki/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-31-mixpanel-hack-airpremia-taling-laiki/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["믹스패널", "Mixpanel", "에어프레미아", "탈잉", "라이키", "개인정보유출", "공급망보안", "스미싱", "앱개발", "정보보안"], "wordCount": 2089, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2026-12-31">2026년 12월 31일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 5분 읽기</span>
+      
+    </div>
+    <h1 class="post-title">믹스패널 해킹으로 에어프레미아, 탈잉, 라이키 개인정보 유출, 앱 분석 도구를 점검하세요</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">무슨 일인가</a></li><li><a href="#_2">국내 서비스별로 나간 정보</a></li><li><a href="#_3">아직 모르는 것</a></li><li><a href="#_4">대상별로 할 일</a></li><li><a href="#ips">IPS와 웹방화벽 관점</a></li><li><a href="#_5">한 줄 정리</a></li><li><a href="#_6">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>웹과 앱의 이용 통계를 내주는 미국 업체 믹스패널(Mixpanel)이 해킹됐고, 이 도구를 쓰던 국내 서비스에서 개인정보 유출 안내가 이어졌습니다. 이름과 전화번호가 나간 곳도 있고 닉네임만 나간 곳도 있습니다. 차이는 각 회사가 분석 도구에 무엇을 보냈느냐에서 갈렸습니다.</p>
+<p>기준일: 2026년 12월 31일 새벽 4시 20분 (한국시간)</p>
+<h2 id="_1">무슨 일인가</h2>
+<ul>
+<li>11월 26일: 공격자가 믹스패널 웹 애플리케이션의 파일 올리기 기능을 노려 침입하기 시작했습니다. 원인은 외부 오픈소스 소프트웨어의 취약점입니다.</li>
+<li>11월 30일: 믹스패널이 의심 활동을 발견하고 공격 IP를 막았습니다.</li>
+<li>12월 1일: 원인을 찾아 고쳤습니다.</li>
+<li>12월 4일: 보안 공지를 내고 영향을 받은 고객사에 메일을 보내기 시작했습니다.</li>
+<li>12월 9일과 10일: 에어프레미아는 9일, 라이키는 10일에 자사 데이터가 반출됐다는 통보를 받았습니다. 에어프레미아와 탈잉은 10일에 이용자에게 알렸습니다.</li>
+</ul>
+<p>앞의 네 줄은 믹스패널이 공개한 시간표로, 세계 표준시 기준입니다.</p>
+<h2 id="_2">국내 서비스별로 나간 정보</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>규모</th>
+<th>나갔거나 나갔을 수 있는 정보</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>에어프레미아 (항공사)</td>
+<td>확인 중</td>
+<td>이름, 생년월일, 이메일, 전화번호, 성별, 국적, 고객번호, 회원등급, 접속 환경과 이용 기록</td>
+</tr>
+<tr>
+<td>탈잉 (온라인 교육)</td>
+<td>101명</td>
+<td>이름, 이메일, 휴대전화번호, 생년월일, 성별, 회사명 등 (사람마다 다름)</td>
+</tr>
+<tr>
+<td>라이키 (콘텐츠 플랫폼)</td>
+<td>60명</td>
+<td>회원번호, 닉네임, 성별, 국가, 성인 인증 여부, 대략의 접속 지역 등</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>에어프레미아는 공지에서 유출과 유출 가능성을 함께 안내했고, 정확한 규모와 항목을 확인하고 있습니다. 12월 7일까지 홈페이지나 앱을 이용한 회원과 비회원이 대상입니다. 비회원은 접속 환경과 이용 기록만 해당합니다. 안내한 항목에 여권, 예약, 결제 정보는 없습니다.</li>
+<li>탈잉은 비밀번호, 결제 정보, 주소는 나가지 않았다고 밝혔습니다. 처음 85명으로 알렸다가 다음 날 101명으로 고쳤습니다.</li>
+<li>라이키는 이름, 이메일, 전화번호, 비밀번호, 결제 정보는 나가지 않았다고 밝혔습니다.</li>
+</ul>
+<p>에어프레미아는 11월 26일에도 고객센터 위탁업체 메타엠의 침해사고로 고객정보 유출 가능성을 안내했습니다. 이번과는 다른 사고입니다.</p>
+<h2 id="_3">아직 모르는 것</h2>
+<ul>
+<li>믹스패널은 영향을 받은 고객사 수와 문제가 된 오픈소스의 이름을 공개하지 않았습니다.</li>
+<li>국내에서 이 도구를 쓰는 서비스가 더 있을 수 있습니다. 위 세 곳은 저희가 공지와 보도로 확인한 곳이며 전체 목록이 아닙니다.</li>
+</ul>
+<h2 id="_4">대상별로 할 일</h2>
+<p><strong>일반인</strong></p>
+<ol>
+<li>에어프레미아를 이용했다면 예약 변경, 환불, 보상을 내세운 전화와 문자를 조심하세요. 이름과 생년월일을 알고 있어도 진짜 항공사라는 증거가 되지 않습니다. 직접 공식 앱이나 예약센터(1800-2626)로 확인하세요.</li>
+<li>탈잉 회원은 수강료 환불이나 강의 안내를 가장한 연락을 조심하세요.</li>
+<li>비밀번호나 인증번호, 카드번호를 묻는 연락에는 답하지 마세요. 의심스러운 연락은 118에 상담하고, 금전 피해가 있으면 112에 신고하세요.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ol>
+<li>우리 서비스가 믹스패널을 쓰는지 확인합니다. 사고 전에 만든 프로젝트 API 비밀키와 데이터 조회용 서비스 계정은 모두 폐기됐습니다. 새로 발급하고, 옛 키가 남은 코드와 자동 작업을 정리하세요.</li>
+<li>분석 도구로 보내는 값을 실제로 열어 보세요. 이름, 이메일, 전화번호, 생년월일이 들어 있으면 빼고, 그 자체로는 누구인지 알 수 없는 내부 번호로 바꾸세요.</li>
+<li>이미 쌓인 개인정보는 분석 업체에 삭제를 요청하세요. 탈잉도 전송을 멈추고 저장된 정보를 지웠습니다.</li>
+</ol>
+<p><strong>기업 담당자</strong></p>
+<ol>
+<li>믹스패널을 쓴다면 security-notice@mixpanel.com에서 온 메일이 스팸함에 있는지 확인하세요. 이를 흉내 낸 가짜 메일도 있을 수 있습니다. 메일의 링크를 누르지 말고 믹스패널 보안 공지 페이지에 직접 접속해 대조하세요.</li>
+<li>통보를 받지 못했더라도 믹스패널에 우리 프로젝트의 영향 여부를 문의해 답변을 남겨 두세요.</li>
+<li>유출이 확인되면 개인정보보호위원회 신고와 이용자 통지가 필요한지 개인정보 담당자와 바로 검토하세요.</li>
+<li>분석, 광고, 상담 도구처럼 외부로 개인정보가 나가는 곳을 목록으로 만드세요. 개인정보 처리방침의 위탁과 국외 이전 항목이 실제와 맞는지도 확인하세요.</li>
+</ol>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>이번 침입은 분석 업체의 서버에서 일어났습니다. 우리 회사의 IPS와 웹방화벽은 이런 유출을 볼 수도 막을 수도 없습니다.</li>
+<li>이용자 브라우저나 앱이 분석 업체로 바로 보내는 데이터는 회사 장비를 지나지 않습니다. 네트워크 장비보다 코드에서 보내는 항목을 줄이는 것이 효과적입니다.</li>
+<li>회사 서버에서 분석 업체로 보내는 구조라면 밖으로 나가는 통신을 점검할 수 있습니다. 허용한 목적지인지, 내용에 전화번호나 이메일 형식이 들어 있는지 보세요. 암호화된 통신은 복호화해야 내용을 볼 수 있습니다.</li>
+<li>파일 올리기 기능은 공격이 잦은 곳입니다. 우리 서비스에도 있다면 파일을 처리하는 오픈소스의 버전을 확인하고, 처리 서버를 다른 내부 시스템과 분리하세요.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>분석 도구에 보내지 않은 개인정보는 그 업체가 뚫려도 새지 않습니다. 이용자는 항공사와 강의 플랫폼을 사칭한 연락을 조심하세요.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li><a href="https://trust.mixpanel.com/updates" target="_blank" rel="noopener noreferrer">믹스패널 보안 공지</a></li>
+<li><a href="https://www.mixpanelstatus.com/incidents/6n0cjkcm95tv" target="_blank" rel="noopener noreferrer">믹스패널 상태 페이지, 인증키 교체 안내</a></li>
+<li><a href="https://www.airpremia.com/a/ko/customer/notice/828" target="_blank" rel="noopener noreferrer">에어프레미아 공지</a></li>
+<li><a href="https://www.dailysecu.com/news/articleView.html?idxno=210375" target="_blank" rel="noopener noreferrer">데일리시큐, 탈잉 유출</a></li>
+<li><a href="https://www.nbntv.co.kr/news/articleView.html?idxno=4029356" target="_blank" rel="noopener noreferrer">내외경제TV, 라이키 유출</a></li>
+<li><a href="https://www.kpinews.kr/newsView/1065594178679405" target="_blank" rel="noopener noreferrer">KPI뉴스, 서비스별 유출 항목 비교</a></li>
+<li><a href="https://bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers" target="_blank" rel="noopener noreferrer">블리핑컴퓨터(BleepingComputer)</a></li>
+</ul>
+<p>탈잉과 라이키의 공지 원문은 확인하지 못해 보도를 근거로 적었습니다.</p>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#믹스패널</span><span class="tag">#Mixpanel</span><span class="tag">#에어프레미아</span><span class="tag">#탈잉</span><span class="tag">#라이키</span><span class="tag">#개인정보유출</span><span class="tag">#공급망보안</span><span class="tag">#스미싱</span><span class="tag">#앱개발</span><span class="tag">#정보보안</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2026-12-31-vcenter-exploit-papercut-trellix/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">VMware vCenter 또 공격 확인, 11월 패치로는 부족합니다 (PaperCut, Trellix HX도 악용 목록에)</span></a>
+<a class="post-nav-link next" href="/posts/2026-12-31-letuin-data-leak/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">취업교육 플랫폼 렛유인 해킹, 이름과 휴대전화번호 유출</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2026 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
