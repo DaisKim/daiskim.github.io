@@ -2,6 +2,7 @@
 title: 게임 포털 피망 해킹, 5만 6,926명 CI 유출, 탈퇴 계정도 포함 가능
 date: '2026-12-29'
 updated: '2026-12-30'
+updated_at: '2026-12-30T11:21:14+09:00'
 category: 보안
 slug: 2026-12-29-pmang-neowiz-ci-leak
 tags:

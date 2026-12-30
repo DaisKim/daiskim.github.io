@@ -25,13 +25,55 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daiskim.github.io/posts/2026-12-30-woori-bank-hack-timeline/</loc>
+    <loc>https://daiskim.github.io/posts/2026-12-30-iphone-p7-malware-infection/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-30-apache-asf-demo-site-breach/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://daiskim.github.io/posts/2026-12-30-tp-link-omada-6-vulnerabilities/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-30-kg-steel-partner-data-leak/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-30-gemini-cli-github-actions-vulnerability/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-30-google-gemini-chat-title-exposure/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-30-woori-bank-hack-timeline/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-30-flitune-foodcare-delivery-leak/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-30-gemini4-model-code-leak/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -49,6 +91,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://daiskim.github.io/posts/2026-12-30-moj-immigration-foreigner-data-leak/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-30-glowpick-1-17m-accounts-leak/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://daiskim.github.io/posts/2026-12-30-qemu-vm-escape-vulnerability/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
@@ -61,37 +115,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daiskim.github.io/posts/2026-12-30-moj-immigration-foreigner-data-leak/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-30-laravel-livewire-urgent-patch/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-30-kg-steel-partner-data-leak/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-30-iphone-p7-malware-infection/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-30-ibm-verify-access-vulnerability/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-30-google-gemini-chat-title-exposure/</loc>
+    <loc>https://daiskim.github.io/posts/2026-12-30-gemini-api-key-theft-billing-shock/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -103,55 +127,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daiskim.github.io/posts/2026-12-30-glowpick-1-17m-accounts-leak/</loc>
+    <loc>https://daiskim.github.io/posts/2026-12-30-laravel-livewire-urgent-patch/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daiskim.github.io/posts/2026-12-30-gemini4-model-code-leak/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-30-gemini-cli-github-actions-vulnerability/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-30-gemini-api-key-theft-billing-shock/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-30-flitune-foodcare-delivery-leak/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-30-apache-asf-demo-site-breach/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-toss-securities-survey-997-leak/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-riss-data-leak/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-pmang-neowiz-ci-leak/</loc>
+    <loc>https://daiskim.github.io/posts/2026-12-30-ibm-verify-access-vulnerability/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -163,7 +145,19 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-lightllm-ai-key-theft/</loc>
+    <loc>https://daiskim.github.io/posts/2026-12-29-pmang-neowiz-ci-leak/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-ansible-galaxy-hack/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-toss-securities-survey-997-leak/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -181,8 +175,50 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-ansible-galaxy-hack/</loc>
+    <loc>https://daiskim.github.io/posts/2026-12-29-lightllm-ai-key-theft/</loc>
     <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-riss-data-leak/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-fake-teams-meeting-north-korea-crypto-hack/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-citrix-endpoint-management-hack/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-linux-tcp-kernel-remote-vuln-checklist/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-ai-agent-16-hour-nationwide-scan/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-keycloak-new-auth-bypass-no-fix/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-bytedance-ui-tars-mcp-server-vuln/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -193,13 +229,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-windows-iis-three-cves/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-webmin-login-bypass/</loc>
+    <loc>https://daiskim.github.io/posts/2026-12-29-highlocal-highworker-leak/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -211,7 +241,25 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-teamviewer-rce/</loc>
+    <loc>https://daiskim.github.io/posts/2026-12-29-webmin-login-bypass/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-adalplo-python-package-malware/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-jeonbuk-public-systems-hack/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-ottogi-callcenter-hack/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -229,61 +277,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-ottogi-callcenter-hack/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-openwrt-router-vulnerability/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-muberble-type-vulnerability/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-mongodb-ops-manager/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://daiskim.github.io/posts/2026-12-29-mailcow-sogo-mailbox-exposure/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-linux-tcp-kernel-remote-vuln-checklist/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-keycloak-new-auth-bypass-no-fix/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-jeonbuk-public-systems-hack/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-iptime-wifi-vulnerability/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-highlocal-highworker-leak/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -301,7 +295,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-fake-teams-meeting-north-korea-crypto-hack/</loc>
+    <loc>https://daiskim.github.io/posts/2026-12-29-muberble-type-vulnerability/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -313,19 +307,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-citrix-endpoint-management-hack/</loc>
+    <loc>https://daiskim.github.io/posts/2026-12-29-windows-iis-three-cves/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-bytedance-ui-tars-mcp-server-vuln/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-ai-agent-16-hour-nationwide-scan/</loc>
+    <loc>https://daiskim.github.io/posts/2026-12-29-iptime-wifi-vulnerability/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -337,7 +325,19 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daiskim.github.io/posts/2026-12-29-adalplo-python-package-malware/</loc>
+    <loc>https://daiskim.github.io/posts/2026-12-29-openwrt-router-vulnerability/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-mongodb-ops-manager/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-29-teamviewer-rce/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -349,7 +349,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daiskim.github.io/posts/2026-12-28-webzen-mu-leak/</loc>
+    <loc>https://daiskim.github.io/posts/2026-12-28-navercloud-nks-leak/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -361,19 +361,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daiskim.github.io/posts/2026-12-28-onprem-llm-weekly-briefing/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-28-navercloud-nks-leak/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://daiskim.github.io/posts/2026-12-28-kakao-cloud-admin-takeover/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-28-webzen-mu-leak/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -385,61 +379,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daiskim.github.io/posts/2026-12-28-yonsei-data-leak/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-28-windows-dc-kerberos/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-28-vim-editor-vulnerability/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-28-trellix-hx-zeroday/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <loc>https://daiskim.github.io/posts/2026-12-28-onprem-llm-weekly-briefing/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://daiskim.github.io/posts/2026-12-28-linux-anacron-backdoor/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-28-lg-cns-support-system-hack/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-28-keycloak-account-takeover/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-28-exchange-mail-server-zeroday/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-28-customs-declaration-hack/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-28-cisco-firewall-vpn/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -463,19 +409,67 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://daiskim.github.io/posts/2026-12-28-lg-cns-support-system-hack/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-28-exchange-mail-server-zeroday/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://daiskim.github.io/posts/2026-12-28-activemq-cacti-vulnerability/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daiskim.github.io/posts/2026-12-27-zikida-data-leak/</loc>
+    <loc>https://daiskim.github.io/posts/2026-12-28-keycloak-account-takeover/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daiskim.github.io/posts/2026-12-27-windows-smb-unpatched/</loc>
+    <loc>https://daiskim.github.io/posts/2026-12-28-yonsei-data-leak/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-28-vim-editor-vulnerability/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-28-cisco-firewall-vpn/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-28-windows-dc-kerberos/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-28-customs-declaration-hack/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-28-trellix-hx-zeroday/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-27-fortiweb-waf-cve/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -487,13 +481,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://daiskim.github.io/posts/2026-12-27-zikida-data-leak/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://daiskim.github.io/posts/2026-12-27-ios-27-3-1-update/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daiskim.github.io/posts/2026-12-27-fortiweb-waf-cve/</loc>
+    <loc>https://daiskim.github.io/posts/2026-12-27-windows-smb-unpatched/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

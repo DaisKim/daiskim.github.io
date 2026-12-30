@@ -2,6 +2,7 @@
 title: 윈도우 파일 공유 취약점, 패치가 없는 지금 할 일
 date: '2026-12-27'
 updated: '2026-12-28'
+updated_at: '2026-12-28T06:14:05+09:00'
 category: 보안
 slug: 2026-12-27-windows-smb-unpatched
 tags:

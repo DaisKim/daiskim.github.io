@@ -2,6 +2,7 @@
 title: CU 점주와 아르바이트생 4만 8,469명 정보 유출, 한 달 새 두 번째
 date: '2026-12-28'
 updated: '2026-12-30'
+updated_at: '2026-12-30T16:22:03+09:00'
 category: 보안
 slug: 2026-12-28-cu-school-leak
 tags:

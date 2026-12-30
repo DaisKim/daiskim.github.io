@@ -2,6 +2,7 @@
 title: LG CNS 지원 시스템 해킹, 투썸플레이스 직원 정보까지 유출
 date: '2026-12-28'
 updated: '2026-12-28'
+updated_at: '2026-12-28T20:22:16+09:00'
 category: 보안
 slug: 2026-12-28-lg-cns-support-system-hack
 tags:

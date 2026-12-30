@@ -2,6 +2,7 @@
 title: KG스틸 업무 시스템 3곳 해킹, 협력사 대표의 주민등록번호와 계좌번호 유출
 date: '2026-12-30'
 updated: '2026-12-30'
+updated_at: '2026-12-30T13:22:34+09:00'
 category: 보안
 slug: 2026-12-30-kg-steel-partner-data-leak
 tags:

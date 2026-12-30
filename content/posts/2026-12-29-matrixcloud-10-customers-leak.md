@@ -2,6 +2,7 @@
 title: 콜센터 업체 한 곳 해킹에 10개 회사 고객 번호 유출, 팔도와 매일유업도
 date: '2026-12-29'
 updated: '2026-12-30'
+updated_at: '2026-12-30T14:22:26+09:00'
 category: 보안
 slug: 2026-12-29-matrixcloud-10-customers-leak
 tags:

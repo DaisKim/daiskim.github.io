@@ -128,6 +128,19 @@ def parse_date(v) -> date:
     return datetime.strptime(str(v)[:10], "%Y-%m-%d").date()
 
 
+def parse_datetime(v) -> datetime:
+    if isinstance(v, datetime):
+        dt = v
+    else:
+        s = str(v).strip()
+        if s.endswith("Z"):
+            s = s[:-1] + "+00:00"
+        dt = datetime.fromisoformat(s)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=KST)
+    return dt
+
+
 def date_ko(d: date) -> str:
     return f"{d.year}년 {d.month}월 {d.day}일"
 
@@ -358,6 +371,7 @@ def load_posts():
             "title": str(fm["title"]).strip(),
             "date": parse_date(fm["date"]),
             "updated": parse_date(fm.get("updated") or fm["date"]),
+            "updated_at": parse_datetime(fm["updated_at"]) if fm.get("updated_at") else parse_datetime(f"{str(fm['date'])[:10]}T00:00:00+09:00"),
             "category": category,
             "tags": [str(t) for t in (fm.get("tags") or [])],
             "excerpt": str(fm.get("excerpt") or "").strip(),
@@ -372,8 +386,8 @@ def load_posts():
             "plain": text_only,
         }
         posts.append(post)
-    # newest first; ties broken by update time, then slug
-    posts.sort(key=lambda p: (p["date"], p["updated"], p["slug"]), reverse=True)
+    # newest first; ties broken by second-level update time, then slug
+    posts.sort(key=lambda p: (p["date"], p["updated_at"], p["slug"]), reverse=True)
     return posts
 
 

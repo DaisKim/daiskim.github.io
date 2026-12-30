@@ -2,6 +2,7 @@
 title: '온프레미스 LLM 주간 동향: GLM-5.4 가중치 공개와 vLLM·SGLang의 ROCm 지원 확대'
 date: '2026-12-28'
 updated: '2026-12-29'
+updated_at: '2026-12-29T00:26:46+09:00'
 category: AI
 slug: 2026-12-28-onprem-llm-weekly-briefing
 tags:

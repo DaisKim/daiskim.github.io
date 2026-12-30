@@ -2,6 +2,7 @@
 title: 시스코 방화벽 VPN 취약점, 9월 업데이트만으로 충분할까
 date: '2026-12-28'
 updated: '2026-12-28'
+updated_at: '2026-12-28T11:22:23+09:00'
 category: 보안
 slug: 2026-12-28-cisco-firewall-vpn
 tags:

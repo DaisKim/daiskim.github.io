@@ -2,6 +2,7 @@
 title: AI 에이전트가 16시간 동안 한 나라 전체를 훑었다, 뚫린 곳은 모두 알려진 구멍
 date: '2026-12-29'
 updated: '2026-12-29'
+updated_at: '2026-12-29T21:22:54+09:00'
 category: 보안
 slug: 2026-12-29-ai-agent-16-hour-nationwide-scan
 tags:

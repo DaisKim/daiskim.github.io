@@ -2,6 +2,7 @@
 title: 의협, 메디스태프, 미소몰닷컴 잇단 해킹, 면허번호와 징계 여부까지 유출
 date: '2026-12-29'
 updated: '2026-12-30'
+updated_at: '2026-12-30T08:07:15+09:00'
 category: 보안
 slug: 2026-12-29-kma-medistaff-doctor-info-leak
 tags:

@@ -2,6 +2,7 @@
 title: 통합 로그인 키클록(Keycloak)에 또 다른 취약점, 아직 수정 버전이 없습니다
 date: '2026-12-29'
 updated: '2026-12-29'
+updated_at: '2026-12-29T21:22:52+09:00'
 category: 보안
 slug: 2026-12-29-keycloak-new-auth-bypass-no-fix
 tags:

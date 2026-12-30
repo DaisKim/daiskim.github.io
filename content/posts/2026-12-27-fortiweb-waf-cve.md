@@ -2,6 +2,7 @@
 title: '웹방화벽이 뚫렸다: 패치만 하면 안 되는 이유'
 date: '2026-12-27'
 updated: '2026-12-28'
+updated_at: '2026-12-28T06:14:15+09:00'
 category: 보안
 slug: 2026-12-27-fortiweb-waf-cve
 tags:

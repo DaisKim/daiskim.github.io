@@ -2,6 +2,7 @@
 title: 티맥스티베로와 티맥스소프트, 임직원과 협력사 계정정보 유출 가능성
 date: '2026-12-29'
 updated: '2026-12-29'
+updated_at: '2026-12-29T16:31:00+09:00'
 category: 보안
 slug: 2026-12-29-tmax-data-leak-possibility
 tags:

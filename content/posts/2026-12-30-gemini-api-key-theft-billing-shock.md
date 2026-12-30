@@ -2,6 +2,7 @@
 title: 월 2만 원 쓰던 이용자에게 하루 2,200만 원 청구, 구글 제미나이 API 키 도용을 막는 법
 date: '2026-12-30'
 updated: '2026-12-30'
+updated_at: '2026-12-30T06:22:51+09:00'
 category: 보안
 slug: 2026-12-30-gemini-api-key-theft-billing-shock
 tags:

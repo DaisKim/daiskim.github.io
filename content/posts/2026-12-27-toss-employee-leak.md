@@ -2,6 +2,7 @@
 title: 토스 임직원 정보 유출, 보안 업체가 뚫리면 생기는 일
 date: '2026-12-27'
 updated: '2026-12-28'
+updated_at: '2026-12-28T06:14:13+09:00'
 category: 보안
 slug: 2026-12-27-toss-employee-leak
 tags:

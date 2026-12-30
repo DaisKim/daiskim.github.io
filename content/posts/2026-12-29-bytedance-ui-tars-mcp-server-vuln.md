@@ -2,6 +2,7 @@
 title: 바이트댄스 UI-TARS의 MCP 서버 취약점 CVE-2026-81735, npm에는 아직 수정본이 없습니다
 date: '2026-12-29'
 updated: '2026-12-29'
+updated_at: '2026-12-29T20:22:43+09:00'
 category: 보안
 slug: 2026-12-29-bytedance-ui-tars-mcp-server-vuln
 tags:

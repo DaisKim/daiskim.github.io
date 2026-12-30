@@ -2,6 +2,7 @@
 title: 리눅스 서버 관리 도구 웹민, 로그인에 실패해도 관리자가 되는 취약점
 date: '2026-12-29'
 updated: '2026-12-29'
+updated_at: '2026-12-29T16:30:58+09:00'
 category: 보안
 slug: 2026-12-29-webmin-login-bypass
 tags:

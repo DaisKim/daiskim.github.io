@@ -2,6 +2,7 @@
 title: 노란우산, 주민등록번호와 여권번호, 건강 상담 내역까지 유출 추가 확인
 date: '2026-12-30'
 updated: '2026-12-30'
+updated_at: '2026-12-30T20:07:43+09:00'
 category: 보안
 slug: 2026-12-30-yellow-umbrella-additional-data-leak
 tags:

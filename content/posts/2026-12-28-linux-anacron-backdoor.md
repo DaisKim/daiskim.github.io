@@ -2,6 +2,7 @@
 title: 리눅스 기본 프로그램에 1년 동안 숨어 있던 백도어, anacron
 date: '2026-12-28'
 updated: '2026-12-28'
+updated_at: '2026-12-28T20:25:15+09:00'
 category: 보안
 slug: 2026-12-28-linux-anacron-backdoor
 tags:

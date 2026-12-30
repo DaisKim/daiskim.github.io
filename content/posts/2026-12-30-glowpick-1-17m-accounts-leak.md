@@ -2,6 +2,7 @@
 title: 글로우픽, 117만 계정 유출에 이어 8만 3천여 명 추가 유출
 date: '2026-12-30'
 updated: '2026-12-30'
+updated_at: '2026-12-30T08:07:25+09:00'
 category: 보안
 slug: 2026-12-30-glowpick-1-17m-accounts-leak
 tags:

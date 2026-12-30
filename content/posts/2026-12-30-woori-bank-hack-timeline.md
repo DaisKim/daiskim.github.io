@@ -2,6 +2,7 @@
 title: 우리은행 해킹, 12시간 전 공격 시도를 탐지하고도 1만 4천여 명 유출
 date: '2026-12-30'
 updated: '2026-12-30'
+updated_at: '2026-12-30T13:18:04+09:00'
 category: 보안
 slug: 2026-12-30-woori-bank-hack-timeline
 tags:

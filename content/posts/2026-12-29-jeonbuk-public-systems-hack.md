@@ -2,6 +2,7 @@
 title: 전북 공공기관 9곳 업무시스템 해킹, 카카오클라우드 사고보다 6일 빨랐다
 date: '2026-12-29'
 updated: '2026-12-29'
+updated_at: '2026-12-29T15:59:34+09:00'
 category: 보안
 slug: 2026-12-29-jeonbuk-public-systems-hack
 tags:

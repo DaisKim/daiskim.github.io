@@ -2,6 +2,7 @@
 title: 코인베이스, 크리스마스에 입금 처리 버그로 회사 자금 탈취
 date: '2026-12-29'
 updated: '2026-12-29'
+updated_at: '2026-12-29T07:54:10+09:00'
 category: 보안
 slug: 2026-12-29-coinbase-deposit-bug
 tags:

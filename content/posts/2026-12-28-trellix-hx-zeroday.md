@@ -2,6 +2,7 @@
 title: 보안 장비가 뚫렸다, Trellix HX 제로데이 점검할 것
 date: '2026-12-28'
 updated: '2026-12-28'
+updated_at: '2026-12-28T06:13:55+09:00'
 category: 보안
 slug: 2026-12-28-trellix-hx-zeroday
 tags:

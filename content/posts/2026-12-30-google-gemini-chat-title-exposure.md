@@ -2,6 +2,7 @@
 title: 로그인 없이 남의 제미나이 채팅 제목이 보였다, 구글이 고친 결함과 이용자가 할 일
 date: '2026-12-30'
 updated: '2026-12-30'
+updated_at: '2026-12-30T13:18:07+09:00'
 category: 보안
 slug: 2026-12-30-google-gemini-chat-title-exposure
 tags:

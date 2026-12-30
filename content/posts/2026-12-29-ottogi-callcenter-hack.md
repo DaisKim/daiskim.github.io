@@ -2,6 +2,7 @@
 title: 오뚜기도 고객 전화번호 1,621건 유출, 동원F&B와 같은 콜센터 업체
 date: '2026-12-29'
 updated: '2026-12-29'
+updated_at: '2026-12-29T15:59:31+09:00'
 category: 보안
 slug: 2026-12-29-ottogi-callcenter-hack
 tags:

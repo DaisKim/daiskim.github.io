@@ -2,6 +2,7 @@
 title: 카카오클라우드 관리자 계정 탈취, 고객사는 접근 키부터 바꾸세요
 date: '2026-12-28'
 updated: '2026-12-29'
+updated_at: '2026-12-29T07:53:58+09:00'
 category: 보안
 slug: 2026-12-28-kakao-cloud-admin-takeover
 tags:

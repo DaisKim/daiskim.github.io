@@ -2,6 +2,7 @@
 title: AI 열쇠 창고를 노린다, 라이트LLM 공격 확인과 새 취약점 5건
 date: '2026-12-29'
 updated: '2026-12-30'
+updated_at: '2026-12-30T08:07:10+09:00'
 category: 보안
 slug: 2026-12-29-lightllm-ai-key-theft
 tags:

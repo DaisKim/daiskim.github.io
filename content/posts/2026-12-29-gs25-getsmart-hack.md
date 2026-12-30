@@ -2,6 +2,7 @@
 title: GS25 점주 정보 유출, 100여 개 기업이 쓰는 교육 플랫폼 겟스마트 해킹 여파
 date: '2026-12-29'
 updated: '2026-12-29'
+updated_at: '2026-12-29T15:59:19+09:00'
 category: 보안
 slug: 2026-12-29-gs25-getsmart-hack
 tags:

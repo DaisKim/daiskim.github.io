@@ -2,6 +2,7 @@
 title: 비밀번호 없이 관리자가 된다, 통합 로그인 Keycloak 취약점
 date: '2026-12-28'
 updated: '2026-12-28'
+updated_at: '2026-12-28T18:21:59+09:00'
 category: 보안
 slug: 2026-12-28-keycloak-account-takeover
 tags:

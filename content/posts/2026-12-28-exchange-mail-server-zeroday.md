@@ -2,6 +2,7 @@
 title: 12월 업데이트로도 안 막힌다, 익스체인지 메일서버 제로데이
 date: '2026-12-28'
 updated: '2026-12-28'
+updated_at: '2026-12-28T20:22:14+09:00'
 category: 보안
 slug: 2026-12-28-exchange-mail-server-zeroday
 tags:

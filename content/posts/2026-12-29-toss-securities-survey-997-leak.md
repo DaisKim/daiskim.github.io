@@ -2,6 +2,7 @@
 title: 토스증권, 외부 공개 설문에 지급 명단이 연결돼 997명 개인정보 유출
 date: '2026-12-29'
 updated: '2026-12-30'
+updated_at: '2026-12-30T08:07:18+09:00'
 category: 보안
 slug: 2026-12-29-toss-securities-survey-997-leak
 tags:

@@ -2,6 +2,7 @@
 title: 교보증권도 해킹, 증권사 두 곳이 같은 "비로그인 조회"에서 뚫렸다
 date: '2026-12-28'
 updated: '2026-12-28'
+updated_at: '2026-12-28T20:22:19+09:00'
 category: 보안
 slug: 2026-12-28-brokerage-unauth-lookup-hack
 tags:

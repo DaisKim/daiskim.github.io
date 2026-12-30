@@ -2,6 +2,7 @@
 title: 취업포털 커리어 해킹, 이력서와 역량검사 결과까지 유출
 date: '2026-12-28'
 updated: '2026-12-28'
+updated_at: '2026-12-28T20:22:24+09:00'
 category: 보안
 slug: 2026-12-28-career-resume-leak
 tags:

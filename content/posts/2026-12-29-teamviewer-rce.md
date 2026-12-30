@@ -2,6 +2,7 @@
 title: 팀뷰어 쓰고 있다면 버전부터 확인하세요, 위험도 10점 취약점
 date: '2026-12-29'
 updated: '2026-12-29'
+updated_at: '2026-12-29T00:21:31+09:00'
 category: 보안
 slug: 2026-12-29-teamviewer-rce
 tags:

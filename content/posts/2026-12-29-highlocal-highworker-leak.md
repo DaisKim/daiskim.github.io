@@ -2,6 +2,7 @@
 title: 언어교환 앱 하이로컬과 외국인 근로자 앱 하이워커, 대화 내용까지 유출
 date: '2026-12-29'
 updated: '2026-12-29'
+updated_at: '2026-12-29T16:31:03+09:00'
 category: 보안
 slug: 2026-12-29-highlocal-highworker-leak
 tags:

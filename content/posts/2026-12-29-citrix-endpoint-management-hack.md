@@ -2,6 +2,7 @@
 title: 시트릭스 단말관리 클라우드 해킹, 오래된 부품 아파치 Axis 1.x가 입구였다
 date: '2026-12-29'
 updated: '2026-12-29'
+updated_at: '2026-12-29T23:22:10+09:00'
 category: 보안
 slug: 2026-12-29-citrix-endpoint-management-hack
 tags:

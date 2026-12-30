@@ -2,6 +2,7 @@
 title: 구글 제미나이 4 모델 코드 유출, 이용자 정보는 괜찮을까
 date: '2026-12-30'
 updated: '2026-12-30'
+updated_at: '2026-12-30T13:01:36+09:00'
 category: 보안
 slug: 2026-12-30-gemini4-model-code-leak
 tags:

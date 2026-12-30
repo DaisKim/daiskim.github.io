@@ -2,6 +2,7 @@
 title: 관세청 세관신고 웹 해킹, 86만 명 정보 유출 추정
 date: '2026-12-28'
 updated: '2026-12-28'
+updated_at: '2026-12-28T06:13:58+09:00'
 category: 보안
 slug: 2026-12-28-customs-declaration-hack
 tags:

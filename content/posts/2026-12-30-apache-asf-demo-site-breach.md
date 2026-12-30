@@ -2,6 +2,7 @@
 title: 아파치 재단, 누구나 쓰던 시연 사이트로 내부까지 뚫렸다
 date: '2026-12-30'
 updated: '2026-12-30'
+updated_at: '2026-12-30T15:21:38+09:00'
 category: 보안
 slug: 2026-12-30-apache-asf-demo-site-breach
 tags:

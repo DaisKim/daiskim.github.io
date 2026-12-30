@@ -2,6 +2,7 @@
 title: 서버 자동화 저장소 앤서블 갤럭시 해킹, 12월 7일 이후 받은 파일을 확인하세요
 date: '2026-12-29'
 updated: '2026-12-30'
+updated_at: '2026-12-30T08:07:34+09:00'
 category: 보안
 slug: 2026-12-29-ansible-galaxy-hack
 tags:

@@ -2,6 +2,7 @@
 title: 티피링크 오마다(Omada) 컨트롤러 취약점 6건, 매장과 사무실 와이파이 관리 서버 업데이트하세요
 date: '2026-12-30'
 updated: '2026-12-30'
+updated_at: '2026-12-30T14:22:23+09:00'
 category: 보안
 slug: 2026-12-30-tp-link-omada-6-vulnerabilities
 tags:

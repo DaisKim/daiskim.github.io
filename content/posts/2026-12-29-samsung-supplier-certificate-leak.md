@@ -2,6 +2,7 @@
 title: 협력사 소스코드 저장소의 인증서 하나로 뚫린 삼성전자 업무용 클라우드
 date: '2026-12-29'
 updated: '2026-12-29'
+updated_at: '2026-12-29T15:59:23+09:00'
 category: 보안
 slug: 2026-12-29-samsung-supplier-certificate-leak
 tags:

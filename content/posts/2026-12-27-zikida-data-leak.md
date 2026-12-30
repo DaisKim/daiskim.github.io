@@ -2,6 +2,7 @@
 title: 개인정보 보호 서비스 '지키다' 해킹, 이용 기업이 확인할 것
 date: '2026-12-27'
 updated: '2026-12-28'
+updated_at: '2026-12-28T06:14:10+09:00'
 category: 보안
 slug: 2026-12-27-zikida-data-leak
 tags:

@@ -2,6 +2,7 @@
 title: 윈도우 웹서버 IIS 취약점 세 건이 모두 공격에, 업데이트 하나로는 부족합니다
 date: '2026-12-29'
 updated: '2026-12-29'
+updated_at: '2026-12-29T07:54:08+09:00'
 category: 보안
 slug: 2026-12-29-windows-iis-three-cves
 tags:

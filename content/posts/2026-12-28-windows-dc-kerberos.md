@@ -2,6 +2,7 @@
 title: 윈도우 도메인 컨트롤러 재부팅 공격 코드 공개, 12월 패치 확인하세요
 date: '2026-12-28'
 updated: '2026-12-28'
+updated_at: '2026-12-28T06:14:03+09:00'
 category: 보안
 slug: 2026-12-28-windows-dc-kerberos
 tags:

@@ -2,6 +2,7 @@
 title: 법무부 출입국 홈페이지 3곳 해킹, 외국인 개인정보 약 39만 8천 건 유출 추정
 date: '2026-12-30'
 updated: '2026-12-30'
+updated_at: '2026-12-30T08:07:27+09:00'
 category: 보안
 slug: 2026-12-30-moj-immigration-foreigner-data-leak
 tags:

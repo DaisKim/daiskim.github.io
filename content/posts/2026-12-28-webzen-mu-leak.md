@@ -2,6 +2,7 @@
 title: 웹젠 "뮤" 게임 두 곳 정보 유출, 결제 내역 아는 사기 주의
 date: '2026-12-28'
 updated: '2026-12-29'
+updated_at: '2026-12-29T07:53:55+09:00'
 category: 보안
 slug: 2026-12-28-webzen-mu-leak
 tags:

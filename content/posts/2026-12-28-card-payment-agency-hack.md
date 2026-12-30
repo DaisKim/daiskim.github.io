@@ -2,6 +2,7 @@
 title: 카드결제 업체 두 곳 해킹, 병원에서 카드로 결제했다면 확인하세요
 date: '2026-12-28'
 updated: '2026-12-28'
+updated_at: '2026-12-28T20:22:21+09:00'
 category: 보안
 slug: 2026-12-28-card-payment-agency-hack
 tags:

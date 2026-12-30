@@ -2,6 +2,7 @@
 title: 연세대 두 달 만에 또 해킹, 주민등록번호와 계좌번호까지 유출
 date: '2026-12-28'
 updated: '2026-12-28'
+updated_at: '2026-12-28T15:21:24+09:00'
 category: 보안
 slug: 2026-12-28-yonsei-data-leak
 tags:

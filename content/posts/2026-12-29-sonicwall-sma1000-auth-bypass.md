@@ -2,6 +2,7 @@
 title: 소닉월 원격접속 장비 SMA1000, 로그인 없이 설정을 바꾸는 취약점 악용 확인
 date: '2026-12-29'
 updated: '2026-12-29'
+updated_at: '2026-12-29T15:59:26+09:00'
 category: 보안
 slug: 2026-12-29-sonicwall-sma1000-auth-bypass
 tags:

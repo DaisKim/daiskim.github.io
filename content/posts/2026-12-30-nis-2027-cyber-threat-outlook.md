@@ -2,6 +2,7 @@
 title: 국정원이 꼽은 2027년 5대 사이버위협, 자율해킹 AI에 무엇을 준비할까
 date: '2026-12-30'
 updated: '2026-12-30'
+updated_at: '2026-12-30T06:22:54+09:00'
 category: 보안
 slug: 2026-12-30-nis-2027-cyber-threat-outlook
 tags:

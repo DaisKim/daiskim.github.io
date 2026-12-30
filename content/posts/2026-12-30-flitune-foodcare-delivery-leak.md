@@ -2,6 +2,7 @@
 title: 플릿튠 해킹으로 푸드케어 이유식 고객 주소와 공동현관 정보 유출
 date: '2026-12-30'
 updated: '2026-12-30'
+updated_at: '2026-12-30T13:18:02+09:00'
 category: 보안
 slug: 2026-12-30-flitune-foodcare-delivery-leak
 tags:

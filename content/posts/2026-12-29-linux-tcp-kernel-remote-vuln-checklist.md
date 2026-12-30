@@ -2,6 +2,7 @@
 title: 리눅스 서버 커널, 세 가지 TCP 취약점을 한 번에 점검하세요
 date: '2026-12-29'
 updated: '2026-12-29'
+updated_at: '2026-12-29T22:22:38+09:00'
 category: 보안
 slug: 2026-12-29-linux-tcp-kernel-remote-vuln-checklist
 tags:

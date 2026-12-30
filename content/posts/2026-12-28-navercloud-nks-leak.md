@@ -2,6 +2,7 @@
 title: '[정정] 네이버클라우드 공공기관용 NKS 해킹, 고객사 인증정보도 유출된 것으로 보도'
 date: '2026-12-28'
 updated: '2026-12-29'
+updated_at: '2026-12-29T17:48:45+09:00'
 category: 보안
 slug: 2026-12-28-navercloud-nks-leak
 tags:

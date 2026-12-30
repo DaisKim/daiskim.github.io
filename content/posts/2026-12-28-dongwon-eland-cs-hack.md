@@ -2,6 +2,7 @@
 title: 고객 상담 시스템이 뚫렸다, 동원F&B와 이랜드몰 연휴 해킹
 date: '2026-12-28'
 updated: '2026-12-29'
+updated_at: '2026-12-29T07:53:53+09:00'
 category: 보안
 slug: 2026-12-28-dongwon-eland-cs-hack
 tags:

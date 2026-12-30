@@ -2,6 +2,7 @@
 title: MongoDB Ops Manager 취약점, 로그인 없이 최고 관리자 비밀번호 변경 가능
 date: '2026-12-29'
 updated: '2026-12-29'
+updated_at: '2026-12-29T05:21:51+09:00'
 category: 보안
 slug: 2026-12-29-mongodb-ops-manager
 tags:

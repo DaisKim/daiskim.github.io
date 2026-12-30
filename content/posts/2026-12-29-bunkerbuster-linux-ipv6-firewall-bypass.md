@@ -2,6 +2,7 @@
 title: 막아 둔 포트가 열린다, 리눅스 방화벽 우회 취약점 벙커버스터
 date: '2026-12-29'
 updated: '2026-12-30'
+updated_at: '2026-12-30T08:07:12+09:00'
 category: 보안
 slug: 2026-12-29-bunkerbuster-linux-ipv6-firewall-bypass
 tags:

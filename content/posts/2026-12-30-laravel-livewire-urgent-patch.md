@@ -2,6 +2,7 @@
 title: 라라벨 라이브와이어(Livewire) 치명적 취약점, 로그인 없이 PHP 코드 실행까지 가능
 date: '2026-12-30'
 updated: '2026-12-30'
+updated_at: '2026-12-30T04:23:00+09:00'
 category: 보안
 slug: 2026-12-30-laravel-livewire-urgent-patch
 tags:

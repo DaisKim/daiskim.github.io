@@ -2,6 +2,7 @@
 title: 출력 관리 서버 PaperCut 긴급 패치 공개, 26.0.8이나 25.0.15로 올리세요
 date: '2026-12-28'
 updated: '2026-12-29'
+updated_at: '2026-12-29T12:21:39+09:00'
 category: 보안
 slug: 2026-12-28-papercut-zeroday
 tags:

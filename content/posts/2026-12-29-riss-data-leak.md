@@ -2,6 +2,7 @@
 title: 논문 검색 RISS 해킹, 회원 정보와 소셜 로그인 정보 유출
 date: '2026-12-29'
 updated: '2026-12-30'
+updated_at: '2026-12-30T08:07:08+09:00'
 category: 보안
 slug: 2026-12-29-riss-data-leak
 tags:

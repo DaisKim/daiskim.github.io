@@ -2,6 +2,7 @@
 title: 자체 메일서버 메일카우, 로그인 없이 모든 메일함이 열릴 수 있는 취약점 악용 중
 date: '2026-12-29'
 updated: '2026-12-29'
+updated_at: '2026-12-29T15:59:21+09:00'
 category: 보안
 slug: 2026-12-29-mailcow-sogo-mailbox-exposure
 tags:

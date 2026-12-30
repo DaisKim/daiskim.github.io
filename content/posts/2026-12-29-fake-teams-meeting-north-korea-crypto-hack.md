@@ -2,6 +2,7 @@
 title: 회의가 안 되면 이걸 붙여 넣으세요? 가짜 팀즈 회의로 1,900여 명 감염
 date: '2026-12-29'
 updated: '2026-12-29'
+updated_at: '2026-12-29T23:22:12+09:00'
 category: 보안
 slug: 2026-12-29-fake-teams-meeting-north-korea-crypto-hack
 tags:
