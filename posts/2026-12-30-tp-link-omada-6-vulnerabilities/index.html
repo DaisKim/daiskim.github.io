@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-view="list">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EU8jTkCPPRSGf2YhHaOmTQ7UtXxF7EiMVSjIgNGC6q0">
+<title>티피링크 오마다(Omada) 컨트롤러 취약점 6건, 매장과 사무실 와이파이 관리 서버 업데이트하세요 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="티피링크(TP-Link)가 12월 29일 업무용 네트워크 관리 제품 오마다 컨트롤러(Omada Controller)의 취약점 6건을 공개하고 수정 버전을 내놓았습니다. 가장 위험한 CVE-2026-126502는 로그인 없이 컨트롤러에서 원하는 코드를 실행할 수 있는…">
+<meta name="keywords" content="티피링크, TPLink, 오마다, Omada, 와이파이보안, 네트워크보안, CVE2026126502, 보안업데이트, 중소기업보안, 보안뉴스">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2026-12-30-tp-link-omada-6-vulnerabilities/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="티피링크 오마다(Omada) 컨트롤러 취약점 6건, 매장과 사무실 와이파이 관리 서버 업데이트하세요">
+<meta property="og:description" content="티피링크(TP-Link)가 12월 29일 업무용 네트워크 관리 제품 오마다 컨트롤러(Omada Controller)의 취약점 6건을 공개하고 수정 버전을 내놓았습니다. 가장 위험한 CVE-2026-126502는 로그인 없이 컨트롤러에서 원하는 코드를 실행할 수 있는…">
+<meta property="og:url" content="https://daiskim.github.io/posts/2026-12-30-tp-link-omada-6-vulnerabilities/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="티피링크">
+<meta property="article:tag" content="TPLink">
+<meta property="article:tag" content="오마다">
+<meta property="article:tag" content="Omada">
+<meta property="article:tag" content="와이파이보안">
+<meta property="article:tag" content="네트워크보안">
+<meta property="article:tag" content="CVE2026126502">
+<meta property="article:tag" content="보안업데이트">
+<meta property="article:tag" content="중소기업보안">
+<meta property="article:tag" content="보안뉴스">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="티피링크 오마다(Omada) 컨트롤러 취약점 6건, 매장과 사무실 와이파이 관리 서버 업데이트하세요">
+<meta name="twitter:description" content="티피링크(TP-Link)가 12월 29일 업무용 네트워크 관리 제품 오마다 컨트롤러(Omada Controller)의 취약점 6건을 공개하고 수정 버전을 내놓았습니다. 가장 위험한 CVE-2026-126502는 로그인 없이 컨트롤러에서 원하는 코드를 실행할 수 있는…">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var v=localStorage.getItem('daiskim-view');document.documentElement.setAttribute('data-view',v==='card'?'card':'list');}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "티피링크 오마다(Omada) 컨트롤러 취약점 6건, 매장과 사무실 와이파이 관리 서버 업데이트하세요", "description": "티피링크(TP-Link)가 12월 29일 업무용 네트워크 관리 제품 오마다 컨트롤러(Omada Controller)의 취약점 6건을 공개하고 수정 버전을 내놓았습니다. 가장 위험한 CVE-2026-126502는 로그인 없이 컨트롤러에서 원하는 코드를 실행할 수 있는…", "datePublished": "2026-12-30T09:00:00+09:00", "dateModified": "2026-12-30T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-30-tp-link-omada-6-vulnerabilities/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-30-tp-link-omada-6-vulnerabilities/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["티피링크", "TPLink", "오마다", "Omada", "와이파이보안", "네트워크보안", "CVE2026126502", "보안업데이트", "중소기업보안", "보안뉴스"], "wordCount": 1971, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2026-12-30">2026년 12월 30일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 4분 읽기</span>
+      
+    </div>
+    <h1 class="post-title">티피링크 오마다(Omada) 컨트롤러 취약점 6건, 매장과 사무실 와이파이 관리 서버 업데이트하세요</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">무슨 일인가</a></li><li><a href="#_2">확인된 것과 아직 모르는 것</a></li><li><a href="#6">취약점 6건</a></li><li><a href="#_3">어떤 버전으로 올려야 하나</a></li><li><a href="#_4">대상별로 할 일</a></li><li><a href="#ips">IPS와 웹방화벽 관점</a></li><li><a href="#_7">한 줄 정리</a></li><li><a href="#_8">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>기준일: 2026년 12월 30일 오후 2시 30분 (한국시간)</p>
+<h2 id="_1">무슨 일인가</h2>
+<p>티피링크(TP-Link)가 12월 29일 업무용 네트워크 관리 제품 오마다 컨트롤러(Omada Controller)의 취약점 6건을 공개하고 수정 버전을 내놓았습니다. 가장 위험한 CVE-2026-126502는 로그인 없이 컨트롤러에서 원하는 코드를 실행할 수 있는 취약점입니다. 심각도는 10점 만점에 9.3점입니다(CVSS 4.0).</p>
+<p>오마다 컨트롤러는 여러 대의 무선 공유기(AP)와 스위치, 게이트웨이를 한 화면에서 관리하는 서버입니다. 매장, 학원, 숙박업소, 중소 사무실에서 많이 쓰는 종류의 제품입니다. 이 서버를 빼앗기면 연결된 장비의 설정까지 바뀔 수 있습니다.</p>
+<h2 id="_2">확인된 것과 아직 모르는 것</h2>
+<ul>
+<li>실제 공격은 아직 확인되지 않았습니다. CVE 기록에 붙은 미국 CISA의 12월 29일 평가도 "악용 없음"입니다.</li>
+<li>126502를 악용하려면 컨트롤러끼리 통신하는 내부 기능(클러스터 조정 서비스)에 접속할 수 있어야 합니다. 관리 화면이 인터넷에 열려 있다는 것과 같은 뜻은 아닙니다.</li>
+<li>제조사는 이 서비스가 쓰는 포트 번호를 안내문에 적지 않았습니다. 서버 한 대만 쓰는 환경도 위험한지도 분명하게 설명하지 않았습니다.</li>
+<li>티피링크가 운영하는 클라우드형 컨트롤러가 해당하는지는 안내문에 나오지 않습니다.</li>
+</ul>
+<h2 id="6">취약점 6건</h2>
+<ul>
+<li>CVE-2026-126502 (9.3): 클러스터 조정 서비스를 통한 코드 실행</li>
+<li>CVE-2026-126504 (8.8): 서버 간 통신에서 상대를 확인하지 않음</li>
+<li>CVE-2026-126505 (8.3): 로그인 세션 정보가 로그에 그대로 남음</li>
+<li>CVE-2026-126506 (8.3): 서버 간 암호 통신이 변조될 수 있음</li>
+<li>CVE-2026-126501 (6.9): 클러스터 모드에서 모든 설치본이 같은 암호 키를 사용</li>
+<li>CVE-2026-126503 (5.9): 관리자 비밀번호 해시가 추측 공격에 약하게 저장됨</li>
+</ul>
+<h2 id="_3">어떤 버전으로 올려야 하나</h2>
+<p>6건을 모두 고친 버전입니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>제품</th>
+<th>수정 버전</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>소프트웨어 컨트롤러(윈도우, 리눅스)</td>
+<td>6.4.0.53</td>
+</tr>
+<tr>
+<td>OC220 V1</td>
+<td>1.8.12 Build 20261212</td>
+</tr>
+<tr>
+<td>OC220 V2</td>
+<td>2.7.12 Build 20261212</td>
+</tr>
+<tr>
+<td>OC300</td>
+<td>1.37.12 Build 20261212</td>
+</tr>
+<tr>
+<td>OC400</td>
+<td>1.15.12 Build 20261212</td>
+</tr>
+</tbody>
+</table></div>
+<p>소프트웨어 6.3.0.111은 일부만 고친 버전입니다. 특히 리눅스에서는 가장 위험한 126502가 고쳐지지 않습니다. 이미 6.3.0.111로 올렸더라도 6.4.0.53으로 다시 올리세요.</p>
+<h2 id="_4">대상별로 할 일</h2>
+<h3 id="_5">매장과 소규모 사무실</h3>
+<ol>
+<li>컨트롤러가 어디에 있는지부터 확인하세요. OC220, OC300, OC400이라고 적힌 작은 상자이거나, PC나 서버에 설치된 프로그램일 수 있습니다. 설치 업체가 관리한다면 이 글을 전달하고 버전을 물어보세요.</li>
+<li>업데이트 전에 설정을 백업하고, 영업이 끝난 뒤에 진행하세요. 컨트롤러가 다시 시작되는 동안 관리 기능과 손님용 와이파이 로그인 화면이 멈출 수 있습니다.</li>
+<li>업데이트한 뒤 관리자 비밀번호를 바꾸세요. 다른 곳과 같은 비밀번호를 썼다면 그곳도 바꾸세요.</li>
+</ol>
+<p>집에서 쓰는 일반 공유기만 있고 오마다 컨트롤러를 설치한 적이 없다면 해당하지 않습니다.</p>
+<h3 id="_6">네트워크 관리자</h3>
+<ul>
+<li>컨트롤러는 관리용 네트워크에만 두고, 손님용 와이파이와 직원 PC 구간에서 접속하지 못하게 막으세요.</li>
+<li>컨트롤러를 여러 대 묶어 쓴다면 서버끼리만 통신하도록 제한하세요. 바로 업데이트하지 못할 때 가장 먼저 할 일입니다.</li>
+<li>예전에 로그 파일을 외부 업체나 기술지원에 보낸 적이 있다면, 그 안에 세션 정보가 들어 있었을 수 있습니다. 모든 관리자를 로그아웃시키고 비밀번호를 바꾸세요.</li>
+<li>모르는 관리자 계정이나 바뀐 무선 설정, DNS 주소가 있는지 확인하세요.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견이며, 장비에서 시험한 내용은 아닙니다.</p>
+<ul>
+<li>이번 취약점은 웹 화면이 아니라 서버 간 통신에 있습니다. 관리 화면 앞에 웹방화벽을 둬도 막지 못할 가능성이 큽니다.</li>
+<li>암호화된 내부 통신이라 IPS가 내용을 들여다보기도 어렵습니다. 시그니처를 기다리기보다 접속할 수 있는 주소를 좁히는 쪽이 확실합니다.</li>
+<li>컨트롤러가 평소 접속하지 않던 외부 주소로 나가는 통신을 만들면 경보가 오게 하세요. 침입에 성공한 뒤의 움직임을 잡는 방법입니다.</li>
+</ul>
+<h2 id="_7">한 줄 정리</h2>
+<p>오마다 컨트롤러를 쓴다면 소프트웨어는 6.4.0.53, 하드웨어는 12월 12일 빌드로 올리고, 손님용 와이파이에서 컨트롤러에 접속되지 않는지 확인하세요.</p>
+<h2 id="_8">출처</h2>
+<ul>
+<li>티피링크 오마다 보안 안내문(12월 29일): <a href="https://support.omadanetworks.com/us/document/143607" target="_blank" rel="noopener noreferrer">https://support.omadanetworks.com/us/document/143607</a></li>
+<li>CVE 기록 CVE-2026-126502: <a href="https://www.cve.org/CVERecord?id=CVE-2026-126502" target="_blank" rel="noopener noreferrer">https://www.cve.org/CVERecord?id=CVE-2026-126502</a></li>
+<li>브랜드펜스(Brandefense) 분석: <a href="https://brandefense.io/security-news/omada-controller-cluster-rce/" target="_blank" rel="noopener noreferrer">https://brandefense.io/security-news/omada-controller-cluster-rce/</a></li>
+</ul>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#티피링크</span><span class="tag">#TPLink</span><span class="tag">#오마다</span><span class="tag">#Omada</span><span class="tag">#와이파이보안</span><span class="tag">#네트워크보안</span><span class="tag">#CVE2026126502</span><span class="tag">#보안업데이트</span><span class="tag">#중소기업보안</span><span class="tag">#보안뉴스</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2026-12-30-synology-nas-dsm-vulnerability/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">시놀로지 NAS 쓴다면 지금 버전 확인하세요, 로그인 없이 파일이 털리는 취약점</span></a>
+<a class="post-nav-link next" href="/posts/2026-12-30-woori-bank-hack-timeline/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">우리은행 해킹, 12시간 전 공격 시도를 탐지하고도 1만 4천여 명 유출</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2026 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

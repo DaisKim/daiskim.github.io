@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-view="list">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EU8jTkCPPRSGf2YhHaOmTQ7UtXxF7EiMVSjIgNGC6q0">
+<title>노란우산, 주민등록번호와 여권번호, 건강 상담 내역까지 유출 추가 확인 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="중소기업중앙회가 운영하는 소상공인 공제 노란우산에서 11월에 유출된 정보의 범위가 크게 늘었습니다. 중앙회는 12월 30일, 주민등록번호와 여권번호 같은 고유식별정보와 상담 내역도 유출됐다고 추가로 안내했습니다.">
+<meta name="keywords" content="노란우산, 소상공인, 개인정보유출, 주민등록번호유출, 명의도용방지, 여권번호, 보이스피싱, 중소기업중앙회, 자영업자, 보안뉴스">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2026-12-30-yellow-umbrella-additional-data-leak/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="노란우산, 주민등록번호와 여권번호, 건강 상담 내역까지 유출 추가 확인">
+<meta property="og:description" content="중소기업중앙회가 운영하는 소상공인 공제 노란우산에서 11월에 유출된 정보의 범위가 크게 늘었습니다. 중앙회는 12월 30일, 주민등록번호와 여권번호 같은 고유식별정보와 상담 내역도 유출됐다고 추가로 안내했습니다.">
+<meta property="og:url" content="https://daiskim.github.io/posts/2026-12-30-yellow-umbrella-additional-data-leak/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="노란우산">
+<meta property="article:tag" content="소상공인">
+<meta property="article:tag" content="개인정보유출">
+<meta property="article:tag" content="주민등록번호유출">
+<meta property="article:tag" content="명의도용방지">
+<meta property="article:tag" content="여권번호">
+<meta property="article:tag" content="보이스피싱">
+<meta property="article:tag" content="중소기업중앙회">
+<meta property="article:tag" content="자영업자">
+<meta property="article:tag" content="보안뉴스">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="노란우산, 주민등록번호와 여권번호, 건강 상담 내역까지 유출 추가 확인">
+<meta name="twitter:description" content="중소기업중앙회가 운영하는 소상공인 공제 노란우산에서 11월에 유출된 정보의 범위가 크게 늘었습니다. 중앙회는 12월 30일, 주민등록번호와 여권번호 같은 고유식별정보와 상담 내역도 유출됐다고 추가로 안내했습니다.">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var v=localStorage.getItem('daiskim-view');document.documentElement.setAttribute('data-view',v==='card'?'card':'list');}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "노란우산, 주민등록번호와 여권번호, 건강 상담 내역까지 유출 추가 확인", "description": "중소기업중앙회가 운영하는 소상공인 공제 노란우산에서 11월에 유출된 정보의 범위가 크게 늘었습니다. 중앙회는 12월 30일, 주민등록번호와 여권번호 같은 고유식별정보와 상담 내역도 유출됐다고 추가로 안내했습니다.", "datePublished": "2026-12-30T09:00:00+09:00", "dateModified": "2026-12-30T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-30-yellow-umbrella-additional-data-leak/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-30-yellow-umbrella-additional-data-leak/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["노란우산", "소상공인", "개인정보유출", "주민등록번호유출", "명의도용방지", "여권번호", "보이스피싱", "중소기업중앙회", "자영업자", "보안뉴스"], "wordCount": 2085, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2026-12-30">2026년 12월 30일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 5분 읽기</span>
+      
+    </div>
+    <h1 class="post-title">노란우산, 주민등록번호와 여권번호, 건강 상담 내역까지 유출 추가 확인</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">무슨 일인가</a></li><li><a href="#_2">지금까지의 경과</a></li><li><a href="#_3">새로 확인된 항목</a></li><li><a href="#_4">아직 모르는 것</a></li><li><a href="#_5">대상별로 할 일</a></li><li><a href="#ips">IPS와 웹방화벽 관점</a></li><li><a href="#_9">한 줄 정리</a></li><li><a href="#_10">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>기준일: 2026년 12월 30일 오후 1시 30분 (한국시간)</p>
+<h2 id="_1">무슨 일인가</h2>
+<p>중소기업중앙회가 운영하는 소상공인 공제 노란우산에서 11월에 유출된 정보의 범위가 크게 늘었습니다. 중앙회는 12월 30일, 주민등록번호와 여권번호 같은 고유식별정보와 상담 내역도 유출됐다고 추가로 안내했습니다.</p>
+<p>11월에는 주민등록번호 앞 6자리만 유출됐고 뒷자리는 암호화돼 안전하다고 설명했습니다. 그때 안내를 보고 안심했던 가입자도 다시 확인해야 합니다. 중앙회는 새로운 해킹이 아니라 기존 사고를 정밀 조사하다 확인한 내용이라고 밝혔습니다.</p>
+<h2 id="_2">지금까지의 경과</h2>
+<ul>
+<li>11월 10일: 외부인이 노란우산 홈페이지에 비정상적으로 접근</li>
+<li>11월 14일: 홈페이지에 공지하고 약 20만 5천 명의 유출 가능성을 신고</li>
+<li>11월 18일: 외부 전문기관 조사로 36만 2천 명으로 확대. 전체 가입자 192만 명의 약 19%</li>
+<li>12월 30일: 유출 항목 추가 확인</li>
+</ul>
+<h2 id="_3">새로 확인된 항목</h2>
+<ul>
+<li>신분 정보: 주민등록번호, 운전면허번호, 여권번호, 외국인등록번호, 외국인 일련번호, 신분증 발급일자, 여권 만료일자</li>
+<li>상담 정보: 경영자문과 상담 때 적은 이름, 연락처, 주소, 주민등록번호, 계좌번호와 법률, 세무회계, 노무, 건강 상담 내역</li>
+<li>사업 정보: 폐업일자, 연평균 매출액, 업태, 긴급연락처</li>
+<li>동의 정보: 개인정보와 수신 동의 여부</li>
+<li>일부 자문위원의 학력, 경력, 자격사항과 공제상담사의 명함 정보</li>
+</ul>
+<p>이 가운데 건강 정보는 개인정보 보호법상 민감정보로 분류됩니다.</p>
+<p>11월에 이미 확인된 항목은 이름, 휴대전화번호, 주소, 이메일, 사업자등록번호, 납부 정보, 이체 은행과 계좌번호입니다. 사람마다 유출된 항목이 다릅니다.</p>
+<h2 id="_4">아직 모르는 것</h2>
+<ul>
+<li>주민등록번호 등이 추가로 유출된 사람이 몇 명인지 공개되지 않았습니다.</li>
+<li>새로 확인된 주민등록번호가 뒷자리까지인지, 암호화된 상태였는지는 확인한 보도에 나오지 않습니다.</li>
+<li>노란우산 홈페이지에 올라온 추가 안내문 원문은 직접 열지 못해, 언론 보도로 정리했습니다.</li>
+</ul>
+<h2 id="_5">대상별로 할 일</h2>
+<h3 id="_6">노란우산 가입자와 상담을 받은 분</h3>
+<ol>
+<li>노란우산 홈페이지(8899.or.kr)를 직접 주소창에 입력해 들어가 공지사항에서 추가 안내를 확인하세요. 11월에는 홈페이지에서 개인별 유출 항목을 조회할 수 있었습니다. 문의는 고객센터 1666-9988입니다.</li>
+<li>금융감독원 개인정보노출자 사고예방시스템(pd.fss.or.kr)에 등록하세요. 내 이름으로 계좌를 만들거나 대출을 받을 때 본인 확인이 강화됩니다. 은행 창구나 앱에서 여신거래와 비대면 계좌개설 안심차단도 신청할 수 있습니다.</li>
+<li>엠세이퍼(msafer.or.kr)에서 내 이름으로 개통된 휴대전화를 확인하고 가입 제한을 설정하세요.</li>
+<li>운전면허번호나 여권번호가 유출된 것으로 나오면 재발급을 알아보세요. 새로 발급하면 번호가 바뀝니다. 예전 신분증을 쓰는 서비스에는 새 번호를 다시 등록해야 합니다.</li>
+<li>주민등록번호 유출로 피해를 입었거나 입을 우려가 있으면 주민센터에서 번호 변경을 신청할 수 있습니다. 심사를 거쳐 결정됩니다.</li>
+</ol>
+<h3 id="_7">이런 연락을 조심하세요</h3>
+<ul>
+<li>"노란우산 납부 계좌가 바뀌었다"거나 "폐업 공제금을 먼저 지급한다"는 전화. 월 납부액이나 폐업일까지 맞혀도 믿을 근거가 되지 않습니다.</li>
+<li>예전 세무나 노무 상담 내용을 말하며 추가 서류나 비용을 요구하는 연락</li>
+<li>소상공인 대출을 권하며 앱 설치나 비밀번호를 요구하는 연락</li>
+</ul>
+<p>전화를 끊고 1666-9988로 직접 확인하세요. 돈을 보냈다면 바로 112로 신고해 지급정지를 요청하세요.</p>
+<h3 id="_8">기업 담당자와 개발자</h3>
+<ul>
+<li>상담 신청서와 첨부 파일을 점검하세요. 본 데이터베이스는 암호화하면서 상담 게시판에는 주민등록번호가 그대로 남아 있는 경우가 있습니다.</li>
+<li>꼭 필요하지 않은 고유식별정보는 받지 말고, 상담이 끝나면 지우는 기한을 정하세요.</li>
+<li>사고 초기에 "이 항목은 안전하다"고 단정하지 마세요. 조사가 끝나지 않았다면 확인 중이라고 알리는 편이 이용자의 대응에 도움이 됩니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견이며, 이번 침입의 상세 경로는 공개되지 않았습니다.</p>
+<ul>
+<li>남의 정보를 조회하는 요청은 정상 화면을 그대로 쓰는 경우가 많아 공격 시그니처에 걸리지 않을 수 있습니다. 한 계정이나 IP가 짧은 시간에 많은 고객번호를 조회하는지 보세요.</li>
+<li>웹방화벽의 개인정보 유출 탐지 기능에 주민등록번호뿐 아니라 여권번호, 운전면허번호, 외국인등록번호 형식도 넣으세요. 첨부 파일로 나가는 정보는 검사되지 않는 경우가 있으니 따로 확인하세요.</li>
+<li>근본 대책은 서버가 요청마다 본인의 자료인지 확인하는 것입니다.</li>
+</ul>
+<h2 id="_9">한 줄 정리</h2>
+<p>노란우산 가입자는 11월에 확인했더라도 유출 항목을 다시 확인하고, 명의도용 차단부터 신청하세요.</p>
+<h2 id="_10">출처</h2>
+<ul>
+<li>세이프타임즈(12월 30일): <a href="https://www.safetimes.co.kr/news/articleView.html?idxno=249096" target="_blank" rel="noopener noreferrer">https://www.safetimes.co.kr/news/articleView.html?idxno=249096</a></li>
+<li>경북도민일보(12월 30일): <a href="https://www.hidomin.com/news/articleView.html?idxno=736004" target="_blank" rel="noopener noreferrer">https://www.hidomin.com/news/articleView.html?idxno=736004</a></li>
+<li>시선뉴스(12월 30일): <a href="https://www.sisunnews.co.kr/news/articleView.html?idxno=252602" target="_blank" rel="noopener noreferrer">https://www.sisunnews.co.kr/news/articleView.html?idxno=252602</a></li>
+<li>이투데이(11월 18일 발표): <a href="https://www.etoday.co.kr/news/view/2649944" target="_blank" rel="noopener noreferrer">https://www.etoday.co.kr/news/view/2649944</a></li>
+<li>노란우산 홈페이지: <a href="https://www.8899.or.kr/" target="_blank" rel="noopener noreferrer">https://www.8899.or.kr/</a></li>
+</ul>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#노란우산</span><span class="tag">#소상공인</span><span class="tag">#개인정보유출</span><span class="tag">#주민등록번호유출</span><span class="tag">#명의도용방지</span><span class="tag">#여권번호</span><span class="tag">#보이스피싱</span><span class="tag">#중소기업중앙회</span><span class="tag">#자영업자</span><span class="tag">#보안뉴스</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2026-12-30-woori-bank-hack-timeline/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">우리은행 해킹, 12시간 전 공격 시도를 탐지하고도 1만 4천여 명 유출</span></a>
+<span class="post-nav-link is-empty" aria-hidden="true"></span>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2026 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

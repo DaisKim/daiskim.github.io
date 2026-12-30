@@ -19,7 +19,19 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://daiskim.github.io/posts/2026-12-30-yellow-umbrella-additional-data-leak/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://daiskim.github.io/posts/2026-12-30-woori-bank-hack-timeline/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-30-tp-link-omada-6-vulnerabilities/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -56,6 +68,18 @@
   </url>
   <url>
     <loc>https://daiskim.github.io/posts/2026-12-30-laravel-livewire-urgent-patch/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-30-kg-steel-partner-data-leak/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-30-iphone-p7-malware-infection/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

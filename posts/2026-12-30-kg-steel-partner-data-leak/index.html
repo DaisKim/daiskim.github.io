@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-view="list">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EU8jTkCPPRSGf2YhHaOmTQ7UtXxF7EiMVSjIgNGC6q0">
+<title>KG스틸 업무 시스템 3곳 해킹, 협력사 대표의 주민등록번호와 계좌번호 유출 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="철강회사 KG스틸이 외부의 불법 접근으로 고객과 협력사 관계자의 개인정보가 유출됐다고 12월 29일 안내했습니다. 회사가 유출을 확인한 날은 12월 24일입니다.">
+<meta name="keywords" content="KG스틸, 개인정보유출, 협력사보안, 주민등록번호유출, 계좌변경사기, BEC, 공급망보안, 웹방화벽, 기업보안, 보안뉴스">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2026-12-30-kg-steel-partner-data-leak/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KG스틸 업무 시스템 3곳 해킹, 협력사 대표의 주민등록번호와 계좌번호 유출">
+<meta property="og:description" content="철강회사 KG스틸이 외부의 불법 접근으로 고객과 협력사 관계자의 개인정보가 유출됐다고 12월 29일 안내했습니다. 회사가 유출을 확인한 날은 12월 24일입니다.">
+<meta property="og:url" content="https://daiskim.github.io/posts/2026-12-30-kg-steel-partner-data-leak/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="KG스틸">
+<meta property="article:tag" content="개인정보유출">
+<meta property="article:tag" content="협력사보안">
+<meta property="article:tag" content="주민등록번호유출">
+<meta property="article:tag" content="계좌변경사기">
+<meta property="article:tag" content="BEC">
+<meta property="article:tag" content="공급망보안">
+<meta property="article:tag" content="웹방화벽">
+<meta property="article:tag" content="기업보안">
+<meta property="article:tag" content="보안뉴스">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KG스틸 업무 시스템 3곳 해킹, 협력사 대표의 주민등록번호와 계좌번호 유출">
+<meta name="twitter:description" content="철강회사 KG스틸이 외부의 불법 접근으로 고객과 협력사 관계자의 개인정보가 유출됐다고 12월 29일 안내했습니다. 회사가 유출을 확인한 날은 12월 24일입니다.">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var v=localStorage.getItem('daiskim-view');document.documentElement.setAttribute('data-view',v==='card'?'card':'list');}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "KG스틸 업무 시스템 3곳 해킹, 협력사 대표의 주민등록번호와 계좌번호 유출", "description": "철강회사 KG스틸이 외부의 불법 접근으로 고객과 협력사 관계자의 개인정보가 유출됐다고 12월 29일 안내했습니다. 회사가 유출을 확인한 날은 12월 24일입니다.", "datePublished": "2026-12-30T09:00:00+09:00", "dateModified": "2026-12-30T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-30-kg-steel-partner-data-leak/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-30-kg-steel-partner-data-leak/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["KG스틸", "개인정보유출", "협력사보안", "주민등록번호유출", "계좌변경사기", "BEC", "공급망보안", "웹방화벽", "기업보안", "보안뉴스"], "wordCount": 1644, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2026-12-30">2026년 12월 30일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 4분 읽기</span>
+      
+    </div>
+    <h1 class="post-title">KG스틸 업무 시스템 3곳 해킹, 협력사 대표의 주민등록번호와 계좌번호 유출</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">무슨 일인가</a></li><li><a href="#_2">시스템별 유출 항목</a></li><li><a href="#_3">아직 모르는 것</a></li><li><a href="#_4">대상별로 할 일</a></li><li><a href="#ips">IPS와 웹방화벽 관점</a></li><li><a href="#_8">한 줄 정리</a></li><li><a href="#_9">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>기준일: 2026년 12월 30일 오후 1시 30분 (한국시간)</p>
+<h2 id="_1">무슨 일인가</h2>
+<p>철강회사 KG스틸이 외부의 불법 접근으로 고객과 협력사 관계자의 개인정보가 유출됐다고 12월 29일 안내했습니다. 회사가 유출을 확인한 날은 12월 24일입니다.</p>
+<p>뚫린 곳은 일반 소비자용 사이트가 아니라 거래처가 쓰는 업무 시스템 3곳입니다. 협력사 대표의 주민등록번호와 회사 계좌번호가 함께 나가, 거래대금을 노린 사기에 쓰일 위험이 큽니다.</p>
+<h2 id="_2">시스템별 유출 항목</h2>
+<ul>
+<li>비즈플라자: 아이디, 이름, 상호, 대표자명, 사업자등록번호, 부서, 연락처, 이메일, 주소. 예전 경매회원의 비밀번호와 일부 회원의 주민등록번호, 생년월일도 포함</li>
+<li>전자구매시스템: 업체명, 대표자명, 사업자등록번호, 법인등록번호, 주민등록번호, 연락처, 이메일, 주소, 계좌번호, 예금주</li>
+<li>안전보건시스템: 이름, 연락처, 이메일, 업체명, 주민등록번호, 생년월일, 주소, 사업자등록번호</li>
+</ul>
+<p>회사는 비정상 접속을 차단하고 일부 시스템의 외부 접속을 제한했으며, 대상자를 확인해 개별 통지하고 개인정보보호위원회에 신고하겠다고 밝혔습니다.</p>
+<h2 id="_3">아직 모르는 것</h2>
+<ul>
+<li>피해 인원이 공개되지 않았습니다.</li>
+<li>침입 경로와 시작 시점이 알려지지 않았습니다.</li>
+<li>유출된 비밀번호가 암호화된 상태였는지 보도에 나오지 않습니다. 암호화되지 않았다고 생각하고 대응하는 편이 안전합니다.</li>
+<li>KG스틸 안내문 원문은 직접 열지 못해, 언론 보도 두 곳으로 정리했습니다.</li>
+</ul>
+<h2 id="_4">대상별로 할 일</h2>
+<h3 id="kg">KG스틸과 거래하는 업체</h3>
+<ol>
+<li>"입금 계좌가 바뀌었다"는 메일이나 전화를 받으면, 메일에 적힌 번호가 아니라 예전부터 알던 담당자 번호로 전화해 확인하세요. 회사도 권고한 조치입니다.</li>
+<li>반대로 우리 회사를 사칭한 연락이 KG스틸이나 다른 거래처로 갈 수 있습니다. 주요 거래처에 "계좌 변경은 메일로 알리지 않는다"고 미리 알려 두세요.</li>
+<li>비즈플라자와 같은 비밀번호를 쓰는 사이트가 있다면 모두 바꾸세요. 예전에 경매회원이었고 지금은 쓰지 않는 분도 해당합니다.</li>
+<li>피해가 있거나 의심스러운 연락을 받으면 KG스틸 인사팀에 접수하라고 안내됐습니다.</li>
+</ol>
+<h3 id="_5">주민등록번호가 유출됐을 수 있는 분</h3>
+<ul>
+<li>금융감독원 개인정보노출자 사고예방시스템(pd.fss.or.kr)에 등록하고, 엠세이퍼(msafer.or.kr)에서 휴대전화 개통 여부를 확인하세요.</li>
+<li>현장 안전교육이나 출입 때문에 안전보건시스템에 정보를 낸 협력사 직원도 대상일 수 있습니다. 소속 회사에 확인을 요청하세요.</li>
+</ul>
+<h3 id="_6">협력사 시스템을 운영하는 기업</h3>
+<ul>
+<li>구매, 안전보건, 경매처럼 거래처가 쓰는 사이트의 목록을 만들고 관리 부서를 정하세요. 대표 홈페이지보다 점검에서 빠지기 쉽습니다.</li>
+<li>끝난 서비스의 회원 정보를 지우세요. 이번에도 예전 경매회원의 비밀번호가 나왔습니다.</li>
+<li>주민등록번호는 법에 근거가 있을 때만 받을 수 있습니다. 안전교육 명단처럼 생년월일로 충분한 곳에서 받고 있지 않은지 확인하세요.</li>
+</ul>
+<h3 id="_7">개발자</h3>
+<ul>
+<li>비밀번호는 bcrypt나 Argon2 같은 전용 해시로 저장하고, 오래된 방식으로 저장된 값은 남겨 두지 말고 재설정하게 하세요.</li>
+<li>여러 업무 시스템이 같은 데이터베이스 계정을 쓰지 않게 나누세요. 한 곳이 뚫려도 다른 곳으로 번지지 않습니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견이며, 이번 사고의 원인을 설명하는 것은 아닙니다.</p>
+<ul>
+<li>협력사용 시스템은 별도 포트나 별도 도메인으로 열려 있어 웹방화벽 보호 대상에서 빠지는 일이 많습니다. 외부에 열린 주소 전체와 웹방화벽 등록 목록을 맞춰 보세요.</li>
+<li>접속하는 회사가 정해져 있다면 협력사 IP만 허용하거나 VPN을 거치게 하세요. 공격 탐지 규칙을 늘리는 것보다 효과가 확실합니다.</li>
+<li>시스템 3곳에서 함께 유출됐다면 서버 사이의 이동도 살펴야 합니다. IPS를 인터넷 경계에만 두지 말고 업무 서버 구간의 통신도 보이게 하세요.</li>
+</ul>
+<h2 id="_8">한 줄 정리</h2>
+<p>KG스틸과 거래한다면 계좌 변경 요청은 반드시 전화로 확인하고, 기업은 협력사용 시스템을 점검 목록에 넣으세요.</p>
+<h2 id="_9">출처</h2>
+<ul>
+<li>데일리시큐(12월 30일): <a href="https://www.dailysecu.com/news/articleView.html?idxno=210598" target="_blank" rel="noopener noreferrer">https://www.dailysecu.com/news/articleView.html?idxno=210598</a></li>
+<li>내외경제TV(12월 29일): <a href="https://www.nbntv.co.kr/news/articleView.html?idxno=4029900" target="_blank" rel="noopener noreferrer">https://www.nbntv.co.kr/news/articleView.html?idxno=4029900</a></li>
+</ul>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#KG스틸</span><span class="tag">#개인정보유출</span><span class="tag">#협력사보안</span><span class="tag">#주민등록번호유출</span><span class="tag">#계좌변경사기</span><span class="tag">#BEC</span><span class="tag">#공급망보안</span><span class="tag">#웹방화벽</span><span class="tag">#기업보안</span><span class="tag">#보안뉴스</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2026-12-30-iphone-p7-malware-infection/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">가짜 드라마 사이트에 접속한 아이폰 수천 대 감염, 비밀번호와 가상자산 지갑 노려</span></a>
+<a class="post-nav-link next" href="/posts/2026-12-30-laravel-livewire-urgent-patch/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">라라벨 라이브와이어(Livewire) 치명적 취약점, 로그인 없이 PHP 코드 실행까지 가능</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2026 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
