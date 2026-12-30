@@ -1269,6 +1269,88 @@
 </ul>]]></content:encoded>
   </item>
   <item>
+    <title>콜센터 업체 한 곳 해킹에 10개 회사 고객 번호 유출, 팔도와 매일유업도</title>
+    <link>https://daiskim.github.io/posts/2026-12-29-matrixcloud-10-customers-leak/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-29-matrixcloud-10-customers-leak/</guid>
+    <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>매트릭스클라우드</category><category>팔도</category><category>와디즈</category><category>매일유업</category><category>에이피알</category><category>콜센터해킹</category><category>개인정보유출</category><category>SQL인젝션</category><category>웹방화벽</category><category>스미싱주의</category>
+    <description>콜센터 솔루션 업체 매트릭스클라우드의 해킹 피해가 고객사 10곳, 전화번호 약 2만4천 건으로 늘었습니다. 동원F&amp;B와 오뚜기에 이어 팔도와 매일유업도 29일 유출 사실이 알려졌습니다. 삼양사도 통보를 받은 것으로 보도됐습니다.</description>
+    <content:encoded><![CDATA[<p>기준일: 2026년 12월 29일 오후 6시 30분 (한국시간)</p>
+<p>보완(12월 30일): 크라우드펀딩 플랫폼 와디즈의 유출 공지를 추가했습니다.</p>
+<p>콜센터 솔루션 업체 매트릭스클라우드의 해킹 피해가 고객사 10곳, 전화번호 약 2만4천 건으로 늘었습니다. 동원F&amp;B와 오뚜기에 이어 팔도와 매일유업도 29일 유출 사실이 알려졌습니다. 삼양사도 통보를 받은 것으로 보도됐습니다.</p>
+<p>화장품 브랜드 메디큐브 등을 운영하는 에이피알은 이름과 주소까지 포함한 유출 가능성을 따로 공지했습니다. 여러 언론 보도를 비교해 정리했으며, 각 회사의 공지 원문은 직접 확인하지 못했습니다.</p>
+<h2 id="_1">지금까지 알려진 피해</h2>
+<ul>
+<li><strong>동원F&amp;B:</strong> 전화번호 5,168건</li>
+<li><strong>매일유업:</strong> 전화번호 1,711건</li>
+<li><strong>오뚜기:</strong> 1,621건 (오뚜기 1,023건, 오뚜기라면 598건)</li>
+<li><strong>팔도:</strong> 고객 225명</li>
+<li><strong>삼양사:</strong> 통보받은 것으로 보도됐고 건수는 나오지 않음</li>
+<li><strong>와디즈:</strong> 전화번호, 통화 식별번호, 통화 날짜. 12월 29일 공지했고 건수는 공개하지 않음</li>
+</ul>
+<p>건수가 나온 네 곳을 더하면 8,725건입니다. 전체 약 2만4천 건 가운데 1만5천 건가량은 어느 회사 고객인지 아직 알려지지 않았습니다. 10곳의 전체 명단도 공개되지 않았습니다.</p>
+<p>일부 기사에는 매트릭스클라우드 홈페이지에 적힌 고객사 이름이 나옵니다. 고객사라는 사실만으로 유출됐다고 볼 수는 없습니다.</p>
+<h2 id="_2">무엇이 유출됐나</h2>
+<p>빠져나간 것은 음성 콜백 녹음 파일의 이름 목록입니다. 이름에 전화번호와 통화 날짜가 들어 있었습니다. 일부 회사는 통화 식별번호도 포함됐다고 밝혔습니다. 이름, 주소, 상담 내용, 녹음 음성은 유출되지 않았다고 설명했습니다.</p>
+<ul>
+<li><strong>25일 오전 11시 36분께:</strong> 공격자가 서버에 침입했습니다. 웹 프로그램의 SQL 인젝션 취약점이 이용된 것으로 보도됐습니다.</li>
+<li><strong>26일:</strong> 매트릭스클라우드가 한국인터넷진흥원(KISA)에 침해사고를 신고했습니다.</li>
+<li><strong>27일:</strong> 접속 기록을 점검하다 전화번호 유출을 확인했습니다.</li>
+<li><strong>28일:</strong> 고객사에 알렸습니다. 와디즈는 오전 10시 12분에 메일로 통보받았다고 밝혔습니다. 침입 뒤 약 70시간 만입니다.</li>
+</ul>
+<h2 id="_3">에이피알은 경우가 다릅니다</h2>
+<p>에이피알에서는 전화번호 목록이 아니라 외부 고객상담 서비스를 연결하는 인증정보가 유출됐습니다. 24일 오후 1시 35분부터 2시 9분까지 고객상담 시스템에 비정상 접근이 있었습니다. 앞의 침입보다 하루 빠릅니다.</p>
+<ul>
+<li><strong>유출 가능 항목:</strong> 이름, 전화번호, 이메일, 생년월일, 성별, 쇼핑몰 아이디, 회원등급, 적립금, 주소, 우편번호, 상담 내용</li>
+<li><strong>관련 브랜드:</strong> 메디큐브, 에이프릴스킨, 포맨트, NDY. EBN은 글램디 바이오와 포토그레이도 영향권이라고 전했습니다.</li>
+<li><strong>현재 상태:</strong> 실제로 유출됐는지는 아직 확인되지 않았고, 회사가 조사하고 있습니다.</li>
+</ul>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>고객</strong></p>
+<ol>
+<li>최근 이 회사들의 고객센터에 전화한 적이 있다면 "보상", "환불", "상담 만족도 조사"를 내세운 연락을 조심합니다.</li>
+<li>링크를 누르지 말고 제품이나 공식 홈페이지에 적힌 번호로 직접 확인합니다.</li>
+<li>앱 설치, 인증번호, 계좌 비밀번호를 요구하면 끊습니다. 피해가 의심되면 경찰(112)이나 KISA 상담전화(118)에 문의합니다.</li>
+<li>에이피알 브랜드 회원은 주소와 상담 내용까지 아는 사람이 연락해 올 수 있다고 생각하고 더 조심합니다.</li>
+</ol>
+<p><strong>매트릭스클라우드를 쓰는 기업</strong></p>
+<ol>
+<li>음성 콜백만 확인하지 말고, 상담 시스템과 연결한 API 키와 계정을 모두 새로 발급합니다.</li>
+<li>25일만 보지 말고 24일 이전부터 상담 시스템 접속 기록을 확인합니다. 에이피알의 비정상 접근은 24일에 있었습니다.</li>
+<li>유출 여부를 서면으로 받고, 고객 통지와 신고 의무가 있는지 바로 검토합니다.</li>
+</ol>
+<p><strong>콜센터를 외부에 맡긴 모든 기업</strong></p>
+<ol>
+<li>외부 상담 서비스에 준 권한을 최소로 줄이고, 접속할 수 있는 IP를 제한합니다.</li>
+<li>위탁업체가 고객 정보를 어떤 형태로 얼마나 오래 보관하는지 확인합니다. 파일 이름도 물어보세요.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ol>
+<li>파일 이름과 주소에 전화번호 같은 개인정보를 넣지 않습니다.</li>
+<li>검색과 목록 기능에도 준비된 쿼리(Prepared Statement)를 씁니다.</li>
+</ol>
+<h2 id="ips">IPS, 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>SQL 인젝션은 웹방화벽이 가장 오래 막아 온 공격입니다. 그래서 규칙이 있는지보다, 그 규칙이 모든 주소에 적용되고 차단 모드로 동작하는지가 중요합니다.</li>
+<li>고객사별 관리 화면이나 연동용 API는 오탐 때문에 예외로 빼 두는 일이 많습니다. 예외 목록부터 점검하세요.</li>
+<li>훔친 인증정보로 들어오는 접속은 정상 요청과 모양이 같습니다. 처음 보는 IP에서 짧은 시간에 많은 고객을 조회하는지 봐야 합니다.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>고객센터 업체 한 곳이 뚫리면 여러 회사 고객이 함께 위험해집니다. 고객은 상담 기록을 아는 연락을 의심하고, 기업은 연결된 키부터 바꾸세요.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>전자신문: <a href="https://www.etnews.com/20261229000350" target="_blank" rel="noopener noreferrer">고객사 10곳과 팔도, 매일유업</a></li>
+<li>이투데이: <a href="https://www.etoday.co.kr/news/view/2666504" target="_blank" rel="noopener noreferrer">팔도와 매일유업 유출 항목</a></li>
+<li>파이낸셜뉴스: <a href="https://www.fnnews.com/news/202612291727463593" target="_blank" rel="noopener noreferrer">삼양사 통보</a></li>
+<li>뉴스핌: <a href="https://www.newspim.com/news/view/20261229001090" target="_blank" rel="noopener noreferrer">에이피알 비정상 접근</a></li>
+<li>EBN: <a href="https://www.ebn.co.kr/news/articleView.html?idxno=1735403" target="_blank" rel="noopener noreferrer">피해 확산과 에이피알 브랜드</a></li>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210597" target="_blank" rel="noopener noreferrer">와디즈 유출</a></li>
+<li>내외경제TV: <a href="https://www.nbntv.co.kr/news/articleView.html?idxno=4029922" target="_blank" rel="noopener noreferrer">와디즈 유출 항목과 통보 시각</a></li>
+<li>브릿지경제: <a href="https://www.viva100.com/article/20261229501084" target="_blank" rel="noopener noreferrer">침해 경위와 고객사</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
     <title>AI 열쇠 창고를 노린다, 라이트LLM 공격 확인과 새 취약점 5건</title>
     <link>https://daiskim.github.io/posts/2026-12-29-lightllm-ai-key-theft/</link>
     <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-29-lightllm-ai-key-theft/</guid>
@@ -2349,84 +2431,6 @@
 <li>MongoDB: <a href="https://www.mongodb.com/docs/ops-manager/current/release-notes/application/" target="_blank" rel="noopener noreferrer">Ops Manager 릴리스 노트</a></li>
 <li>CVE 기록: <a href="https://www.cve.org/CVERecord?id=CVE-2026-155101" target="_blank" rel="noopener noreferrer">CVE-2026-155101</a></li>
 <li>The Hacker News: <a href="https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html" target="_blank" rel="noopener noreferrer">MongoDB Ops Manager 보도</a></li>
-</ul>]]></content:encoded>
-  </item>
-  <item>
-    <title>콜센터 업체 한 곳 해킹에 10개 회사 고객 번호 유출, 팔도와 매일유업도</title>
-    <link>https://daiskim.github.io/posts/2026-12-29-matrixcloud-10-customers-leak/</link>
-    <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-29-matrixcloud-10-customers-leak/</guid>
-    <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
-    <category>보안</category><category>보안뉴스</category><category>매트릭스클라우드</category><category>팔도</category><category>매일유업</category><category>에이피알</category><category>콜센터해킹</category><category>개인정보유출</category><category>SQL인젝션</category><category>웹방화벽</category><category>스미싱주의</category>
-    <description>콜센터 솔루션 업체 매트릭스클라우드의 해킹 피해가 고객사 10곳, 전화번호 약 2만4천 건으로 늘었습니다. 동원F&amp;B와 오뚜기에 이어 팔도와 매일유업도 29일 유출 사실이 알려졌습니다. 삼양사도 통보를 받은 것으로 보도됐습니다.</description>
-    <content:encoded><![CDATA[<p>기준일: 2026년 12월 29일 오후 6시 30분 (한국시간)</p>
-<p>콜센터 솔루션 업체 매트릭스클라우드의 해킹 피해가 고객사 10곳, 전화번호 약 2만4천 건으로 늘었습니다. 동원F&amp;B와 오뚜기에 이어 팔도와 매일유업도 29일 유출 사실이 알려졌습니다. 삼양사도 통보를 받은 것으로 보도됐습니다.</p>
-<p>화장품 브랜드 메디큐브 등을 운영하는 에이피알은 이름과 주소까지 포함한 유출 가능성을 따로 공지했습니다. 여러 언론 보도를 비교해 정리했으며, 각 회사의 공지 원문은 직접 확인하지 못했습니다.</p>
-<h2 id="_1">지금까지 알려진 피해</h2>
-<ul>
-<li><strong>동원F&amp;B:</strong> 전화번호 5,168건</li>
-<li><strong>매일유업:</strong> 전화번호 1,711건</li>
-<li><strong>오뚜기:</strong> 1,621건 (오뚜기 1,023건, 오뚜기라면 598건)</li>
-<li><strong>팔도:</strong> 고객 225명</li>
-<li><strong>삼양사:</strong> 통보받은 것으로 보도됐고 건수는 나오지 않음</li>
-</ul>
-<p>건수가 나온 네 곳을 더하면 8,725건입니다. 전체 약 2만4천 건 가운데 1만5천 건가량은 어느 회사 고객인지 아직 알려지지 않았습니다. 10곳의 전체 명단도 공개되지 않았습니다.</p>
-<p>일부 기사에는 매트릭스클라우드 홈페이지에 적힌 고객사 이름이 나옵니다. 고객사라는 사실만으로 유출됐다고 볼 수는 없습니다.</p>
-<h2 id="_2">무엇이 유출됐나</h2>
-<p>빠져나간 것은 음성 콜백 녹음 파일의 이름 목록입니다. 이름에 전화번호와 통화 날짜가 들어 있었습니다. 일부 회사는 통화 식별번호도 포함됐다고 밝혔습니다. 이름, 주소, 상담 내용, 녹음 음성은 유출되지 않았다고 설명했습니다.</p>
-<ul>
-<li><strong>25일 오전 11시 36분께:</strong> 공격자가 서버에 침입했습니다. 웹 프로그램의 SQL 인젝션 취약점이 이용된 것으로 보도됐습니다.</li>
-<li><strong>26일:</strong> 매트릭스클라우드가 한국인터넷진흥원(KISA)에 침해사고를 신고했습니다.</li>
-<li><strong>27일:</strong> 접속 기록을 점검하다 전화번호 유출을 확인했습니다.</li>
-<li><strong>28일:</strong> 고객사에 알렸습니다.</li>
-</ul>
-<h2 id="_3">에이피알은 경우가 다릅니다</h2>
-<p>에이피알에서는 전화번호 목록이 아니라 외부 고객상담 서비스를 연결하는 인증정보가 유출됐습니다. 24일 오후 1시 35분부터 2시 9분까지 고객상담 시스템에 비정상 접근이 있었습니다. 앞의 침입보다 하루 빠릅니다.</p>
-<ul>
-<li><strong>유출 가능 항목:</strong> 이름, 전화번호, 이메일, 생년월일, 성별, 쇼핑몰 아이디, 회원등급, 적립금, 주소, 우편번호, 상담 내용</li>
-<li><strong>관련 브랜드:</strong> 메디큐브, 에이프릴스킨, 포맨트, NDY. EBN은 글램디 바이오와 포토그레이도 영향권이라고 전했습니다.</li>
-<li><strong>현재 상태:</strong> 실제로 유출됐는지는 아직 확인되지 않았고, 회사가 조사하고 있습니다.</li>
-</ul>
-<h2 id="_4">대상별 할 일</h2>
-<p><strong>고객</strong></p>
-<ol>
-<li>최근 이 회사들의 고객센터에 전화한 적이 있다면 "보상", "환불", "상담 만족도 조사"를 내세운 연락을 조심합니다.</li>
-<li>링크를 누르지 말고 제품이나 공식 홈페이지에 적힌 번호로 직접 확인합니다.</li>
-<li>앱 설치, 인증번호, 계좌 비밀번호를 요구하면 끊습니다. 피해가 의심되면 경찰(112)이나 KISA 상담전화(118)에 문의합니다.</li>
-<li>에이피알 브랜드 회원은 주소와 상담 내용까지 아는 사람이 연락해 올 수 있다고 생각하고 더 조심합니다.</li>
-</ol>
-<p><strong>매트릭스클라우드를 쓰는 기업</strong></p>
-<ol>
-<li>음성 콜백만 확인하지 말고, 상담 시스템과 연결한 API 키와 계정을 모두 새로 발급합니다.</li>
-<li>25일만 보지 말고 24일 이전부터 상담 시스템 접속 기록을 확인합니다. 에이피알의 비정상 접근은 24일에 있었습니다.</li>
-<li>유출 여부를 서면으로 받고, 고객 통지와 신고 의무가 있는지 바로 검토합니다.</li>
-</ol>
-<p><strong>콜센터를 외부에 맡긴 모든 기업</strong></p>
-<ol>
-<li>외부 상담 서비스에 준 권한을 최소로 줄이고, 접속할 수 있는 IP를 제한합니다.</li>
-<li>위탁업체가 고객 정보를 어떤 형태로 얼마나 오래 보관하는지 확인합니다. 파일 이름도 물어보세요.</li>
-</ol>
-<p><strong>개발자</strong></p>
-<ol>
-<li>파일 이름과 주소에 전화번호 같은 개인정보를 넣지 않습니다.</li>
-<li>검색과 목록 기능에도 준비된 쿼리(Prepared Statement)를 씁니다.</li>
-</ol>
-<h2 id="ips">IPS, 웹방화벽 관점</h2>
-<p>아래는 일반적인 의견입니다.</p>
-<ul>
-<li>SQL 인젝션은 웹방화벽이 가장 오래 막아 온 공격입니다. 그래서 규칙이 있는지보다, 그 규칙이 모든 주소에 적용되고 차단 모드로 동작하는지가 중요합니다.</li>
-<li>고객사별 관리 화면이나 연동용 API는 오탐 때문에 예외로 빼 두는 일이 많습니다. 예외 목록부터 점검하세요.</li>
-<li>훔친 인증정보로 들어오는 접속은 정상 요청과 모양이 같습니다. 처음 보는 IP에서 짧은 시간에 많은 고객을 조회하는지 봐야 합니다.</li>
-</ul>
-<h2 id="_5">한 줄 정리</h2>
-<p>고객센터 업체 한 곳이 뚫리면 여러 회사 고객이 함께 위험해집니다. 고객은 상담 기록을 아는 연락을 의심하고, 기업은 연결된 키부터 바꾸세요.</p>
-<h2 id="_6">출처</h2>
-<ul>
-<li>전자신문: <a href="https://www.etnews.com/20261229000350" target="_blank" rel="noopener noreferrer">고객사 10곳과 팔도, 매일유업</a></li>
-<li>이투데이: <a href="https://www.etoday.co.kr/news/view/2666504" target="_blank" rel="noopener noreferrer">팔도와 매일유업 유출 항목</a></li>
-<li>파이낸셜뉴스: <a href="https://www.fnnews.com/news/202612291727463593" target="_blank" rel="noopener noreferrer">삼양사 통보</a></li>
-<li>뉴스핌: <a href="https://www.newspim.com/news/view/20261229001090" target="_blank" rel="noopener noreferrer">에이피알 비정상 접근</a></li>
-<li>EBN: <a href="https://www.ebn.co.kr/news/articleView.html?idxno=1735403" target="_blank" rel="noopener noreferrer">피해 확산과 에이피알 브랜드</a></li>
-<li>브릿지경제: <a href="https://www.viva100.com/article/20261229501084" target="_blank" rel="noopener noreferrer">침해 경위와 고객사</a></li>
 </ul>]]></content:encoded>
   </item>
   <item>
