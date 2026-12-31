@@ -9,6 +9,361 @@
   <lastBuildDate>Thu, 31 Dec 2026 09:00:00 +0900</lastBuildDate>
   <generator>daiskim.github.io build.py</generator>
   <item>
+    <title>hy(옛 한국야쿠르트) 전자서명 시스템 침입, 임직원과 프레시 매니저 2만4천 명 정보 유출</title>
+    <link>https://daiskim.github.io/posts/2026-12-31-hy-e-signature-system-hack/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-31-hy-e-signature-system-hack/</guid>
+    <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>hy</category><category>한국야쿠르트</category><category>프레시매니저</category><category>개인정보유출</category><category>전자서명</category><category>비밀번호변경</category><category>스미싱주의</category><category>웹방화벽</category><category>기업보안</category><category>정보보안</category>
+    <description>hy의 사내 전자서명 시스템에 외부인이 접근해 임직원과 프레시 매니저의 개인정보가 유출됐습니다. 침입은 11월 14일과 15일에 있었고, 당사자들은 12월 31일에 안내 문자를 받았습니다.</description>
+    <content:encoded><![CDATA[<p>기준일: 2026년 12월 31일 오후 7시 21분 (한국시간)</p>
+<p>hy의 사내 전자서명 시스템에 외부인이 접근해 임직원과 프레시 매니저의 개인정보가 유출됐습니다. 침입은 11월 14일과 15일에 있었고, 당사자들은 12월 31일에 안내 문자를 받았습니다.</p>
+<p>회사 안내문 원문은 직접 보지 못해 언론 보도 다섯 건을 비교해 정리했습니다. 콕스뉴스는 안내문의 유출 항목에 고객 정보는 없다고 전했습니다.</p>
+<h2 id="_1">무슨 일이 있었나</h2>
+<ul>
+<li><strong>11월 14일부터 15일:</strong> 외부에서 전자서명 시스템에 비정상적으로 접근했습니다.</li>
+<li><strong>대응:</strong> 회사는 접속 경로를 차단하고 보안 점검을 마쳤으며, 한국인터넷진흥원(KISA)에 신고했다고 밝혔습니다.</li>
+<li><strong>12월 31일:</strong> 당사자에게 문자로 알리고 사과했습니다.</li>
+</ul>
+<h2 id="_2">유출된 정보</h2>
+<ul>
+<li><strong>공통으로 보도된 항목:</strong> 이름, 임직원 사번, 매니저 코드, 암호화된 비밀번호</li>
+<li><strong>일부 매체가 추가로 전한 항목:</strong> 주소, 휴대전화번호, 근로계약 정보</li>
+</ul>
+<p>추가 항목과 약 2만4천 명이라는 규모는 아이뉴스24와 서울경제 영문판이 전했습니다. 안내문에는 인원이 적혀 있지 않다는 보도도 있습니다. 내 정보 가운데 무엇이 나갔는지는 회사에 직접 확인하는 것이 정확합니다.</p>
+<h2 id="_3">아직 모르는 것</h2>
+<ul>
+<li>어떤 방법으로 침입했는지</li>
+<li>비밀번호를 어떤 방식으로 암호화했는지</li>
+<li>서명된 계약서 파일 자체가 빠져나갔는지</li>
+<li>회사가 유출을 언제 알았는지</li>
+</ul>
+<h2 id="46">침입부터 안내까지 46일</h2>
+<p>침입이 끝난 날부터 안내 문자가 나온 날까지 46일이 걸렸습니다. 개인정보 보호법 시행령은 유출을 알게 된 때부터 72시간 안에 당사자에게 알리도록 합니다. 부득이한 사유가 있으면 예외가 인정됩니다.</p>
+<p>기준은 침입한 날이 아니라 회사가 알게 된 날입니다. hy는 최근 확인했다고만 밝혔으므로, 46일이라는 숫자만으로 법을 어겼다고 말할 수는 없습니다. 다만 그동안 당사자는 비밀번호를 바꿀 기회가 없었습니다.</p>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>hy 임직원과 프레시 매니저</strong></p>
+<ol>
+<li>전자서명 시스템과 같은 비밀번호를 쓰는 곳이 있다면 모두 바꿉니다. 암호화됐더라도 짧고 쉬운 비밀번호는 풀릴 수 있습니다.</li>
+<li>"계약서 재서명", "수수료 정산", "유출 피해 보상"을 내세운 문자의 링크를 누르지 않습니다. 사번이나 매니저 코드를 알고 있어도 믿을 근거가 되지 않습니다.</li>
+<li>회사 연락인지 헷갈리면 원래 알던 지점이나 본사 번호로 전화합니다.</li>
+<li>이미 링크를 눌렀거나 피해가 의심되면 경찰(112)이나 KISA 상담전화(118)에 문의합니다.</li>
+</ol>
+<p><strong>전자서명 시스템을 쓰는 기업, 일반적인 권고</strong></p>
+<ol>
+<li>인터넷에서 바로 열리는 화면이 무엇인지 확인합니다. 서명하는 사람에게 필요한 화면만 열고, 관리자 화면은 사내망이나 VPN에서만 열리게 합니다.</li>
+<li>관리자와 인사 담당자 계정에 2단계 인증을 겁니다.</li>
+<li>서명이 끝난 계약서는 보관 기간을 정하고 접근 권한이 따로 있는 저장소로 옮깁니다.</li>
+<li>접속 기록을 최소 몇 달 치는 남깁니다. 늦게 발견하면 기록이 없어 피해 범위를 알 수 없습니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ul>
+<li>비밀번호는 bcrypt나 Argon2처럼 비밀번호용으로 만든 단방향 해시로 저장합니다. 복호화할 수 있는 암호화는 키가 함께 유출되면 소용이 없습니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다. 이번 침입 방법은 공개되지 않았습니다.</p>
+<ul>
+<li>전자서명이나 인사 시스템은 "사내 시스템"으로 분류돼 웹방화벽 적용 대상에서 빠지기 쉽습니다. 외부 직원이 휴대전화로 서명한다면 사실상 공개 웹사이트이므로 같은 수준으로 보호해야 합니다.</li>
+<li>문서 번호나 사번을 차례로 바꿔 가며 조회하는 요청은 한 건씩 보면 정상입니다. 한 IP나 한 계정이 짧은 시간에 여러 사람의 문서를 여는지 횟수로 봐야 합니다.</li>
+<li>주말의 대량 조회에 경보를 거세요. 이번에 침입이 있었던 11월 14일과 15일은 토요일과 일요일이었습니다.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>직원이 밖에서 접속하는 전자서명 시스템은 사내 시스템이 아니라 공개 웹사이트처럼 지켜야 합니다. hy 임직원과 매니저는 같은 비밀번호를 쓰는 곳부터 바꾸세요.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>디지털데일리: <a href="https://www.ddaily.co.kr/page/view/2026123117292546360" target="_blank" rel="noopener noreferrer">hy 전자서명 시스템 외부 침입</a></li>
+<li>아이뉴스24: <a href="https://www.inews24.com/view/9994188" target="_blank" rel="noopener noreferrer">2만4천 명 유출과 추가 항목</a></li>
+<li>콕스뉴스: <a href="https://www.coxnews.co.kr/news/articleView.html?idxno=7690" target="_blank" rel="noopener noreferrer">46일 지나 안내 문자</a></li>
+<li>서울경제 영문판: <a href="https://en.sedaily.com/business/2026/12/31/data-breach-hits-hy-e-signature-system-exposing-24000-staff" target="_blank" rel="noopener noreferrer">hy 전자서명 시스템 유출</a></li>
+<li>주간한국: <a href="https://weekly.hankooki.com/news/articleView.html?idxno=7201569" target="_blank" rel="noopener noreferrer">회사 조치와 안내</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
+    <title>조호(Zoho)와 구글 클라우드 총판 에이클런 해킹, 가짜 청구서와 계좌 변경 메일을 조심하세요</title>
+    <link>https://daiskim.github.io/posts/2026-12-31-zoho-aicrun-partner-breach/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-31-zoho-aicrun-partner-breach/</guid>
+    <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>조호</category><category>Zoho</category><category>에이클런</category><category>구글클라우드</category><category>개인정보유출</category><category>송금사기</category><category>피싱메일</category><category>거래처사칭</category><category>정보보안</category>
+    <description>업무용 클라우드 서비스 회사 조호(Zoho)와 구글 클라우드(Google Cloud) 국내 총판 에이클런이 각각 해킹을 당해 고객사와 파트너사 담당자의 연락처가 유출됐습니다. 두 사고가 관련 있다는 정보는 없습니다. 다만 유출된 정보의 성격이 비슷하고, 두 회사 모두…</description>
+    <content:encoded><![CDATA[<p>기준일: 2026년 12월 31일 오후 6시 21분 (한국시간)</p>
+<p>업무용 클라우드 서비스 회사 조호(Zoho)와 구글 클라우드(Google Cloud) 국내 총판 에이클런이 각각 해킹을 당해 고객사와 파트너사 담당자의 연락처가 유출됐습니다. 두 사고가 관련 있다는 정보는 없습니다. 다만 유출된 정보의 성격이 비슷하고, 두 회사 모두 결제나 계좌 변경을 노린 사칭 연락을 경고했습니다.</p>
+<p>두 회사의 공지를 직접 확인했습니다.</p>
+<h2 id="_1">두 사고 비교</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>조호</th>
+<th>에이클런</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>공지한 날</td>
+<td>12월 30일(31일 수정)</td>
+<td>12월 29일</td>
+</tr>
+<tr>
+<td>침입 방법</td>
+<td>미국 직원 2명을 속여 로그인 정보를 빼냄</td>
+<td>파트너 포털에 무단 접근. 자세한 방법은 비공개</td>
+</tr>
+<tr>
+<td>유출됐거나 유출 가능성이 있는 정보</td>
+<td>이름, 직함, 이메일, 전화번호, 회사 주소, 구독과 청구, 계약 정보, 상담 기록</td>
+<td>담당자 이름, 이메일, 전화번호 등 파트너사 정보</td>
+</tr>
+<tr>
+<td>회사가 유출되지 않았다고 밝힌 정보</td>
+<td>비밀번호, 카드와 계좌번호, 고객이 조호 앱에 저장한 자료</td>
+<td>주민등록번호, 계좌번호, 로그인 비밀번호</td>
+</tr>
+<tr>
+<td>피해 규모</td>
+<td>비공개</td>
+<td>비공개</td>
+</tr>
+</tbody>
+</table></div>
+<p>에이클런은 구글 클라우드와 구글 워크스페이스(Google Workspace) 자체가 침해된 것은 아니라고 밝혔습니다. 파트너 포털은 보안 점검이 끝날 때까지 닫혀 있습니다.</p>
+<h2 id="_2">왜 연락처만으로도 위험한가</h2>
+<p>공격자는 누가 어떤 서비스를 쓰고, 언제 갱신하며, 담당자가 누구인지 알 수 있습니다. 이런 내용을 넣은 가짜 청구서는 진짜와 구분하기 어렵습니다. 갱신이 몰리는 연말연시에는 더 쉽게 속을 수 있습니다.</p>
+<h2 id="_3">대상별 할 일</h2>
+<p><strong>조호를 쓰거나 에이클런과 거래하는 회사</strong></p>
+<ol>
+<li>견적, 계약 조건, 세금계산서, 입금 계좌를 바꿔 달라는 요청은 원래 알던 번호로 전화해 확인합니다. 메일에 적힌 번호나 답장으로 확인하지 않습니다.</li>
+<li>회계 담당자와 영업 담당자에게 이 내용을 바로 알립니다. 실제로 돈을 보내는 사람이 알아야 막을 수 있습니다.</li>
+<li>두 회사 모두 비밀번호나 일회용 인증번호를 묻지 않는다고 밝혔습니다. 물으면 사기로 보고 끊습니다.</li>
+<li>보낸 주소를 자세히 봅니다. 철자가 한 글자 다르거나 뒤에 다른 단어가 붙은 주소가 자주 쓰입니다.</li>
+<li>이미 돈을 보냈다면 바로 거래 은행에 지급정지를 요청하고 경찰(112)에 신고합니다.</li>
+</ol>
+<p><strong>에이클런 파트너사</strong></p>
+<ul>
+<li>포털이 닫힌 동안 사업 등록은 sales@aiclrun.co.kr, 기술 지원은 tech@aiclrun.co.kr에서 받습니다. 다른 주소로 온 "포털 재로그인" 안내는 열지 않습니다.</li>
+</ul>
+<p><strong>기업 보안 담당자, 일반적인 권고</strong></p>
+<ol>
+<li>고객을 상대하는 직원의 계정에는 피싱에 강한 인증(보안 키나 패스키)을 먼저 적용합니다.</li>
+<li>영업과 상담 직원이 한 번에 조회하거나 내려받을 수 있는 고객 수를 제한합니다.</li>
+<li>전화나 메신저로 로그인 정보를 묻는 사람을 어떻게 확인할지 절차를 정합니다.</li>
+<li>계좌 변경은 두 사람이 승인해야 처리되게 합니다.</li>
+</ol>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>직원이 속아서 넘긴 계정으로 들어온 접속은 시그니처로 잡기 어렵습니다. 평소와 다른 위치의 로그인과 대량 조회를 보는 편이 낫습니다.</li>
+<li>파트너 포털은 본 홈페이지와 다른 업체가 만들거나 따로 운영하는 일이 많습니다. 웹방화벽 보호 대상에 들어 있는지 확인하세요.</li>
+<li>메일 보안 장비에서는 거래처와 비슷한 도메인, 최근에 등록된 도메인에서 온 메일에 경고를 붙이는 기능을 켜 둡니다.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>입금 계좌를 바꿔 달라는 메일은 거래처 이름이 맞아도 전화로 확인하세요.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>조호(Zoho): <a href="https://www.zoho.com/blog/general/security-notice.html" target="_blank" rel="noopener noreferrer">보안 공지</a></li>
+<li>에이클런: <a href="https://aiclrun.co.kr/" target="_blank" rel="noopener noreferrer">개인정보 유출 사고 안내</a></li>
+<li>더해커뉴스(The Hacker News): <a href="https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html" target="_blank" rel="noopener noreferrer">조호 고객 정보 유출</a></li>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210635" target="_blank" rel="noopener noreferrer">에이클런 파트너 포털 해킹</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
+    <title>KFC코리아 그룹웨어에 남의 계정으로 침입, 임직원 급여와 계좌번호 유출</title>
+    <link>https://daiskim.github.io/posts/2026-12-31-kfc-korea-groupware-hack/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-31-kfc-korea-groupware-hack/</guid>
+    <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>KFC코리아</category><category>개인정보유출</category><category>그룹웨어</category><category>계정탈취</category><category>2단계인증</category><category>보이스피싱</category><category>웹방화벽</category><category>기업보안</category><category>정보보안</category>
+    <description>KFC코리아의 사내 그룹웨어에 외부인이 들어와 문서를 내려받았습니다. 전현직 임직원의 급여, 계좌번호, 주민등록번호 일부 등이 유출됐다고 회사가 12월 31일 홈페이지에 알렸습니다.</description>
+    <content:encoded><![CDATA[<p>기준일: 2026년 12월 31일 오후 6시 21분 (한국시간)</p>
+<p>KFC코리아의 사내 그룹웨어에 외부인이 들어와 문서를 내려받았습니다. 전현직 임직원의 급여, 계좌번호, 주민등록번호 일부 등이 유출됐다고 회사가 12월 31일 홈페이지에 알렸습니다.</p>
+<p>회사 공지 원문은 열지 못해 언론 보도 세 건을 비교해 정리했습니다. 보도에는 일반 고객의 정보가 영향을 받았는지는 나오지 않습니다.</p>
+<h2 id="_1">무슨 일이 있었나</h2>
+<ul>
+<li><strong>12월 26일부터 28일:</strong> 외부인이 계정 정보를 이용해 그룹웨어에 접속하고 사내 문서를 내려받았습니다.</li>
+<li><strong>대응:</strong> 회사는 사용된 계정을 차단하고, 외부에서 그룹웨어 관리자 페이지에 들어올 수 없게 막았습니다. 한국인터넷진흥원(KISA)에도 신고했습니다.</li>
+<li><strong>12월 31일:</strong> 유출 사실을 공지했습니다. 대상자에게는 따로 알릴 예정입니다.</li>
+</ul>
+<h2 id="_2">유출된 정보</h2>
+<ul>
+<li><strong>전현직 임직원:</strong> 이름, 주민등록번호 일부, 직위와 근무지, 입사일과 퇴사일, 발령 이력, 급여와 퇴직금 내역, 세금과 공제 내역, 은행명과 계좌번호</li>
+<li><strong>협력사 담당자:</strong> 이름, 전화번호, 이메일 주소</li>
+</ul>
+<p>사람마다 유출된 항목은 다릅니다. 내려받은 문서 가운데 아직 다 확인하지 못한 것이 있어 항목이 늘어날 수 있습니다.</p>
+<h2 id="_3">아직 모르는 것</h2>
+<ul>
+<li>공격자가 계정 정보를 어디에서 얻었는지</li>
+<li>그룹웨어에 2단계 인증이 걸려 있었는지</li>
+<li>피해 인원이 몇 명인지</li>
+</ul>
+<h2 id="_4">왜 그룹웨어가 위험한가</h2>
+<p>그룹웨어에는 메일, 결재, 인사 문서가 한곳에 모입니다. 계정 하나로 들어오면 별도의 해킹 기술 없이 첨부 파일을 내려받을 수 있습니다. 관리자 계정이라면 전 직원의 문서까지 볼 수 있습니다. 이번에 쓰인 계정이 관리자 계정이었는지는 알려지지 않았습니다.</p>
+<h2 id="_5">대상별 할 일</h2>
+<p><strong>KFC코리아 전현직 임직원</strong></p>
+<ol>
+<li>회사의 개별 안내에서 내 정보 중 무엇이 유출됐는지 확인합니다.</li>
+<li>"퇴직금 정산 오류", "연말정산 환급", "급여 계좌 확인"을 내세운 연락을 조심합니다. 실제 금액이나 근무지를 알고 있어도 믿을 근거가 되지 않습니다.</li>
+<li>엠세이퍼(msafer.or.kr)에서 내 이름으로 개통된 휴대전화가 있는지 확인합니다.</li>
+<li>그룹웨어와 같은 비밀번호를 쓰는 곳이 있다면 모두 바꿉니다.</li>
+</ol>
+<p><strong>협력사 담당자</strong></p>
+<ul>
+<li>KFC코리아 직원 이름으로 온 계좌 변경이나 대금 요청은 원래 알던 번호로 전화해 확인합니다.</li>
+</ul>
+<p><strong>기업 보안 담당자, 일반적인 권고</strong></p>
+<ol>
+<li>외부에서 접속하는 그룹웨어 계정에 2단계 인증을 겁니다. 관리자 계정이 먼저입니다.</li>
+<li>그룹웨어 관리자 페이지는 사내망이나 VPN에서만 열리게 합니다.</li>
+<li>퇴사자 계정과 오래 쓰지 않은 계정을 지웁니다.</li>
+<li>급여와 인사 문서를 결재 첨부로 올렸다면 볼 수 있는 사람과 보관 기간을 제한합니다.</li>
+<li>우리 회사 메일 주소의 비밀번호가 다른 사이트에서 유출된 적이 있는지 점검하고, 있다면 바꾸게 합니다.</li>
+</ol>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>맞는 아이디와 비밀번호로 들어온 접속은 정상 요청과 똑같이 보입니다. 공격 시그니처로 막을 수 없습니다.</li>
+<li>로그인 주소에서 실패 횟수를 세고, 여러 계정을 돌아가며 시도하는 IP를 막는 규칙은 도움이 됩니다. 처음부터 맞는 비밀번호를 가진 공격자에게는 통하지 않습니다.</li>
+<li>처음 보는 국가나 IP에서의 로그인, 짧은 시간에 첨부 파일을 많이 내려받는 행동에 경보를 거세요. 이번처럼 사흘 동안 이어지는 접근을 일찍 알아챌 수 있습니다.</li>
+</ul>
+<h2 id="_6">한 줄 정리</h2>
+<p>그룹웨어는 비밀번호 하나로 지키기에는 담긴 정보가 너무 많습니다. 2단계 인증과 관리자 페이지 접근 제한부터 확인하세요.</p>
+<h2 id="_7">출처</h2>
+<ul>
+<li>파이낸셜뉴스: <a href="https://www.fnnews.com/news/202612311702164331" target="_blank" rel="noopener noreferrer">KFC코리아 전현직 임직원 정보 유출</a></li>
+<li>아주경제: <a href="https://www.ajunews.com/view/20261231172106336" target="_blank" rel="noopener noreferrer">급여와 계좌번호까지 유출</a></li>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210636" target="_blank" rel="noopener noreferrer">KFC코리아 그룹웨어 해킹</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
+    <title>소노인터내셔널 투숙 정보 노출, 해킹이 아니라 권한 설정 실수였다</title>
+    <link>https://daiskim.github.io/posts/2026-12-31-sono-international-guest-info-exposure/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-31-sono-international-guest-info-exposure/</guid>
+    <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>소노인터내셔널</category><category>소노호텔앤리조트</category><category>소노스테이션</category><category>개인정보유출</category><category>투숙정보</category><category>스미싱주의</category><category>접근권한</category><category>웹방화벽</category><category>정보보안</category>
+    <description>소노호텔앤리조트를 운영하는 소노인터내셔널이 고객의 이름과 투숙 날짜 등이 외부에서 조회될 수 있는 상태였다고 12월 31일 알렸습니다. 회사는 외부 해킹이 아니라 내부 시스템의 접근 권한을 잘못 설정한 것이 원인이라고 설명했습니다.</description>
+    <content:encoded><![CDATA[<p>기준일: 2026년 12월 31일 오후 5시 21분 (한국시간)</p>
+<p>소노호텔앤리조트를 운영하는 소노인터내셔널이 고객의 이름과 투숙 날짜 등이 외부에서 조회될 수 있는 상태였다고 12월 31일 알렸습니다. 회사는 외부 해킹이 아니라 내부 시스템의 접근 권한을 잘못 설정한 것이 원인이라고 설명했습니다.</p>
+<p>회사 공지 원문은 열지 못해 이를 전한 언론 보도 두 건을 비교해 정리했습니다.</p>
+<h2 id="_1">무엇이 노출됐나</h2>
+<ul>
+<li>고객 이름</li>
+<li>입실일과 퇴실일</li>
+<li>이용한 호텔이나 리조트 이름</li>
+<li>차량번호 일부</li>
+<li>온라인 회원번호. 일부만 노출됐다고 전한 보도도 있습니다.</li>
+</ul>
+<p>비밀번호 같은 인증 정보는 유출되지 않았다고 회사는 밝혔습니다.</p>
+<h2 id="_2">지금까지의 경과</h2>
+<ul>
+<li><strong>12월 28일:</strong> 회사가 문제를 알고 외부 접근 경로를 차단한 뒤 설정을 되돌렸습니다.</li>
+<li><strong>12월 31일:</strong> 홈페이지에 사과문과 안내문을 올렸습니다. 개인정보보호위원회에도 신고했습니다.</li>
+</ul>
+<h2 id="_3">아직 모르는 것</h2>
+<ul>
+<li>언제부터 노출돼 있었는지는 "일정 기간"이라고만 알려졌습니다.</li>
+<li>대상 인원은 공개되지 않았습니다.</li>
+<li>외부인이 실제로 정보를 봤거나 가져갔는지는 회사가 조사하고 있습니다.</li>
+</ul>
+<h2 id="_4">같은 그룹의 다른 사고와는 원인이 다릅니다</h2>
+<p>포쓰저널에 따르면 소노그룹의 상조 계열사 소노스테이션도 회원 전용 쇼핑몰 "아임레디몰"이 해킹돼 회원과 협력사 직원 정보가 유출됐다고 12월에 알렸습니다. 회원 이름, 생년월일, 휴대전화번호, 주소, 온라인 본인확인 값(CI), 암호화된 비밀번호 등이 포함됐습니다.</p>
+<p>소노스테이션 사고는 외부 해킹, 이번 일은 설정 실수입니다. 두 사고가 기술적으로 연결됐다는 사실은 확인되지 않았습니다.</p>
+<h2 id="_5">왜 투숙 정보가 위험한가</h2>
+<p>이름, 숙소, 날짜가 함께 있으면 매우 그럴듯한 사기 문자를 만들 수 있습니다. "00일 투숙하신 객실의 추가 요금", "주차 차량 파손", "예약 취소 환불" 같은 내용입니다. 언제 집을 비우는지도 드러날 수 있습니다.</p>
+<h2 id="_6">대상별 할 일</h2>
+<p><strong>소노 이용 고객</strong></p>
+<ol>
+<li>숙박과 관련된 문자의 링크를 누르지 말고, 공식 홈페이지나 앱을 직접 열어 확인합니다.</li>
+<li>추가 요금이나 환불을 이유로 카드번호나 인증번호를 물으면 응하지 않습니다.</li>
+<li>회사는 비밀번호 변경도 권했습니다. 같은 비밀번호를 쓰는 다른 사이트가 있다면 함께 바꿉니다.</li>
+<li>아임레디몰 회원이라면 소노스테이션의 안내를 따로 확인합니다.</li>
+</ol>
+<p><strong>기업 담당자와 개발자, 일반적인 권고</strong></p>
+<ol>
+<li>로그인하지 않은 상태와 다른 회원으로 로그인한 상태에서 남의 예약이 보이는지 직접 시험합니다. 서버를 바꾸거나 배포할 때마다 자동으로 확인하게 만듭니다.</li>
+<li>권한은 기본으로 막고 필요한 것만 엽니다.</li>
+<li>예약번호나 회원번호를 하나씩 바꿔 가며 조회할 수 없게, 요청한 사람이 주인인지 서버에서 확인합니다.</li>
+<li>지난 투숙 기록과 차량번호를 얼마나 보관할지 정하고 기한이 지나면 지웁니다.</li>
+<li>노출을 발견하면 설정을 고치기 전에 접속 기록부터 보존합니다. 실제로 누가 봤는지 확인할 유일한 근거일 수 있습니다.</li>
+</ol>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>권한 설정 실수로 열린 페이지는 정상 요청과 정상 응답으로 보입니다. 공격 시그니처로는 잡히지 않습니다.</li>
+<li>대신 응답을 볼 수 있습니다. 웹방화벽의 개인정보 노출 탐지 기능에 이름과 차량번호 형식이 포함돼 있는지 확인하세요. 주민등록번호와 카드번호만 켜 둔 곳이 많습니다.</li>
+<li>한 IP가 번호만 바꿔 같은 주소를 반복해서 부르면 경보를 내거나 속도를 제한합니다.</li>
+</ul>
+<h2 id="_7">한 줄 정리</h2>
+<p>해킹이 없어도 정보는 샙니다. 이용자는 투숙 내역을 들먹이는 연락을 조심하고, 기업은 로그인 없이 보이는 화면이 있는지 확인하세요.</p>
+<h2 id="_8">출처</h2>
+<ul>
+<li>시사저널: <a href="https://www.sisajournal.com/news/articleView.html?idxno=399412" target="_blank" rel="noopener noreferrer">소노인터내셔널 개인정보 유출</a></li>
+<li>포쓰저널: <a href="http://www.4th.kr/news/articleView.html?idxno=2125340" target="_blank" rel="noopener noreferrer">소노그룹의 잇단 개인정보 유출</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
+    <title>세아그룹 보안 포털 해킹, 인터넷에 열린 개발 서버의 인증 정보가 운영 서버 문을 열었다</title>
+    <link>https://daiskim.github.io/posts/2026-12-31-seah-group-security-portal-hack/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-31-seah-group-security-portal-hack/</guid>
+    <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>세아그룹</category><category>브이엔티지</category><category>시큐센터</category><category>개인정보유출</category><category>개발서버</category><category>피싱훈련</category><category>계정관리</category><category>웹방화벽</category><category>정보보안</category>
+    <description>세아그룹 계열사 임직원과 퇴직자가 쓰는 그룹 보안 포털 &quot;시큐센터&quot;가 해킹돼 개인정보가 유출됐습니다. 그룹의 IT 계열사 브이엔티지(VNTG)가 12월 30일 홈페이지에 안내문을 올렸습니다. 공격자는 외부에 공개된 개발 서버에서 얻은 인증 정보로 실제 운영 서버에…</description>
+    <content:encoded><![CDATA[<p>기준일: 2026년 12월 31일 오후 4시 21분 (한국시간)</p>
+<p>세아그룹 계열사 임직원과 퇴직자가 쓰는 그룹 보안 포털 "시큐센터"가 해킹돼 개인정보가 유출됐습니다. 그룹의 IT 계열사 브이엔티지(VNTG)가 12월 30일 홈페이지에 안내문을 올렸습니다. 공격자는 외부에 공개된 개발 서버에서 얻은 인증 정보로 실제 운영 서버에 관리자 권한으로 들어갔습니다.</p>
+<p>브이엔티지의 안내문과 데일리시큐 보도를 함께 확인했습니다.</p>
+<h2 id="_1">무슨 일이 있었나</h2>
+<ul>
+<li><strong>12월 24일 오후 6시 37분부터 25일 오전 9시 21분:</strong> 외부인이 관리자 권한으로 시큐센터에 접근해 정보를 빼냈습니다. 성탄 연휴의 밤과 새벽이었습니다.</li>
+<li><strong>12월 28일 오후 2시:</strong> 관제 시스템이 외부 공격을 탐지했습니다. 공격 IP를 조사하다가 시큐센터 침해를 알게 됐습니다.</li>
+<li><strong>12월 30일:</strong> 회사가 유출 사실을 안내했습니다.</li>
+</ul>
+<h2 id="_2">유출된 정보</h2>
+<ul>
+<li><strong>재직자:</strong> 회사명, 부서, 이름, 이메일 주소, 피싱 모의훈련 결과</li>
+<li><strong>퇴직자:</strong> 회사명, 부서, 이름, 이메일 주소, PC IP, 마지막 로그인 시각, 미사용 USB 상태</li>
+</ul>
+<p>회사는 비밀번호, 주민등록번호, 금융정보, 이메일 본문은 유출되지 않았다고 밝혔습니다.</p>
+<p>아직 모르는 것도 있습니다. 피해 인원과 해당 계열사 이름은 공개되지 않았습니다.</p>
+<h2 id="_3">피싱 훈련 결과가 왜 위험한가</h2>
+<p>피싱 모의훈련 결과에는 보통 누가 가짜 메일을 열었거나 링크를 눌렀는지가 남습니다. 이번에 유출된 결과가 어디까지 자세한지는 공개되지 않았습니다. 그런 내용이 부서, 이메일 주소와 함께 넘어갔다면 공격자는 속기 쉬운 사람부터 골라 메일을 보낼 수 있습니다.</p>
+<p>보안 부서가 가진 자료는 이처럼 공격자에게도 쓸모가 있습니다. 훈련 결과, 취약점 점검 보고서, 장비 목록, 예외 정책 목록은 개인정보만큼 엄격하게 관리해야 합니다.</p>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>세아그룹 계열사 임직원과 퇴직자, 회사가 안내한 조치</strong></p>
+<ol>
+<li>임직원, 거래처, 보안 담당자를 사칭한 메일과 문자의 링크나 첨부 파일을 열지 않습니다. 회사는 이 사고에 관한 안내를 secu@vntgcorp.com에서만 보낸다고 밝혔습니다.</li>
+<li>송금이나 계좌 변경 요청은 원래 알던 번호로 전화해 확인합니다.</li>
+<li>전화나 메일로 비밀번호와 인증번호를 요구하면 알려 주지 않습니다.</li>
+</ol>
+<p>보낸 사람 주소는 꾸며 낼 수 있습니다. 위 주소로 온 메일이라도 비밀번호를 묻거나 파일 실행을 요구하면 의심하세요.</p>
+<p><strong>거래처 담당자</strong></p>
+<ul>
+<li>세아그룹 직원 이름으로 온 계좌 변경이나 견적 요청은 전화로 한 번 더 확인합니다.</li>
+</ul>
+<p><strong>기업 보안 담당자, 일반적인 권고</strong></p>
+<ol>
+<li>인터넷에서 접속되는 개발 서버와 시험 서버를 찾습니다. dev, test, stg가 들어간 주소부터 봅니다.</li>
+<li>개발 서버와 운영 서버가 같은 인증 키, 같은 토큰 서명 키, 같은 데이터베이스 계정을 쓰는지 확인하고 다르게 바꿉니다.</li>
+<li>관리자 권한은 사내망이나 VPN에서만 쓸 수 있게 하고 2단계 인증을 겁니다.</li>
+<li>피싱 훈련 결과는 필요한 기간만 보관하고, 가능하면 개인 이름 대신 부서별 통계로 남깁니다.</li>
+<li>퇴직자의 접속 기록과 PC 정보를 언제 지우는지 정해 둡니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ol>
+<li>토큰을 확인할 때 서명만 보지 말고 어느 환경에서 누구를 위해 발급한 것인지(발급자와 대상)도 검사합니다.</li>
+<li>개발 서버에 실제 임직원 정보를 넣지 않습니다.</li>
+</ol>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견이며, 회사가 어떤 장비를 썼는지는 알려지지 않았습니다.</p>
+<ul>
+<li>정상 인증 정보로 들어온 접속에는 공격 문구가 없습니다. IPS나 웹방화벽의 시그니처로는 잡기 어렵습니다.</li>
+<li>개발 서버는 웹방화벽 보호 대상에서 빠져 있는 일이 많습니다. 보호 대상 목록과 실제로 외부에 열린 서버 목록을 맞춰 보세요.</li>
+<li>관리자 주소는 허용한 IP에서만 열리게 하는 규칙이 가장 효과적입니다.</li>
+<li>휴일이나 밤에 관리자 접속이 생기거나 명단을 대량으로 내려받으면 경보를 내세요. 이번에는 유출이 끝나고 사흘 넘게 지난 뒤에 알게 됐습니다.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>개발 서버의 열쇠로 운영 서버가 열리면 안 됩니다. 외부에 열린 개발 서버와 함께 쓰는 키가 있는지 확인하세요.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>브이엔티지(VNTG): <a href="https://www.vntgcorp.com/" target="_blank" rel="noopener noreferrer">개인정보 유출에 관한 안내</a></li>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210633" target="_blank" rel="noopener noreferrer">세아그룹 보안 포털 해킹</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
     <title>26년 된 리눅스 glibc 결함, 일반 계정으로 관리자 권한까지. 업데이트했는지 확인하세요</title>
     <link>https://daiskim.github.io/posts/2026-12-31-linux-glibc-root-privilege-escalation/</link>
     <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-31-linux-glibc-root-privilege-escalation/</guid>
@@ -4766,6 +5121,80 @@
 </ul>]]></content:encoded>
   </item>
   <item>
+    <title>LG CNS 지원 시스템 해킹, 투썸플레이스에 이어 LG AI연구원 직원 정보도 유출</title>
+    <link>https://daiskim.github.io/posts/2026-12-28-lg-cns-support-system-hack/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-28-lg-cns-support-system-hack/</guid>
+    <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+    <category>보안</category><category>LGCNS</category><category>LGAI연구원</category><category>투썸플레이스</category><category>개인정보유출</category><category>위탁업체보안</category><category>공급망보안</category><category>정보보안</category><category>보안뉴스</category>
+    <description>기업의 전산 업무를 맡아 운영하는 LG CNS의 지원 시스템이 해킹됐습니다. 투썸플레이스는 이 일로 전현직 임직원의 주민등록번호와 급여 내역 등이 유출됐다고 알렸습니다. LG AI연구원도 12월 29일 전현직 임직원의 주민등록번호, 연봉, 건강 정보 등이 유출됐다고…</description>
+    <content:encoded><![CDATA[<p>기업의 전산 업무를 맡아 운영하는 LG CNS의 지원 시스템이 해킹됐습니다. 투썸플레이스는 이 일로 전현직 임직원의 주민등록번호와 급여 내역 등이 유출됐다고 알렸습니다. LG AI연구원도 12월 29일 전현직 임직원의 주민등록번호, 연봉, 건강 정보 등이 유출됐다고 알렸습니다. 커피 구매 고객의 정보가 유출됐다는 발표는 아닙니다.</p>
+<p>기준일: 2026년 12월 31일 오후 5시 21분 (한국시간). 전체 피해 인원과 침입 경로는 공개되지 않았습니다. 세 회사의 공지 원문은 확인하지 못했고, 공지를 전한 언론 보도를 바탕으로 정리했습니다.</p>
+<p>보완(12월 31일): LG AI연구원의 피해와 침입 시각, LG CNS의 유출 인지일을 추가했습니다.</p>
+<h2 id="_1">지금까지 알려진 것</h2>
+<p><strong>LG AI연구원 공지를 전한 보도</strong></p>
+<ul>
+<li>인사 시스템 운영을 LG CNS에 맡기고 있었고, 투썸플레이스와 같은 지원 시스템(G-CSS)을 통해 유출됐습니다.</li>
+<li>유출 시점은 12월 19일경으로 추정됩니다. 연구원은 27일에 사고를 알았고 29일 홈페이지에 안내했습니다.</li>
+<li>데일리시큐는 LG CNS가 유출 사실을 안 날을 26일경으로 보도했습니다. LG CNS가 침입을 알았다고 밝힌 19일 오후 7시 14분쯤과는 다른 날짜이고, 차이가 나는 이유는 기사에 나오지 않습니다.</li>
+<li>유출 항목은 주민등록번호, 연봉과 상여, 계좌번호, 인사 평가와 징계 기록, 건강 상태와 임신 여부, 진료 관련 정보, 가족 이름 등입니다. 사람마다 다릅니다.</li>
+<li>피해 인원은 공개되지 않았습니다. AI 연구 자료나 엑사원(EXAONE) 기술 정보가 유출됐는지는 보도에서 확인되지 않았습니다.</li>
+</ul>
+<p><strong>투썸플레이스 공지를 전한 보도</strong></p>
+<ul>
+<li>LG CNS는 12월 19일 오후 7시 14분께 인사 시스템의 지원 서비스(G-CSS)에 외부인이 불법으로 접근한 것을 확인했습니다.</li>
+<li>투썸플레이스는 12월 25일 오전 LG CNS가 보낸 메일로 유출 사실을 알았고, 27일 홈페이지에 공지했습니다.</li>
+<li>유출 항목은 주민등록번호, 급여와 상여 내역, 이름, 주소, 연락처, 가족 생년월일, 직급, 근무 경력, 근태 기록 등입니다. 사람마다 다릅니다.</li>
+<li>투썸플레이스는 자사를 포함한 여러 고객사의 임직원 정보가 유출됐다고 알렸습니다. 전체 고객사의 수는 아직 공개되지 않았습니다.</li>
+<li>개인정보보호위원회와 한국인터넷진흥원(KISA)에 신고하고, 대상자에게 개별 통지했습니다.</li>
+</ul>
+<p><strong>LG CNS 공지를 전한 보도</strong></p>
+<ul>
+<li>12월 19일 오전 1시 5분쯤 기술 지원 문의 시스템에 침입이 있었고, 회사는 약 18시간 뒤인 오후 7시 14분쯤 알았습니다.</li>
+<li>대상은 스마트팩토리 제품 팩토바(FACTOVA), 개발 도구 데브온(DevOn), 기업용 챗GPT(ChatGPT Enterprise) 등 여섯 개 서비스군의 문의 시스템입니다.</li>
+<li>현재까지 확인된 항목은 사번과 이름 등입니다.</li>
+</ul>
+<h2 id="_2">구분해서 봐야 할 것</h2>
+<ul>
+<li>두 공지는 발견 시기가 비슷하지만 유출 항목이 다릅니다. LG CNS가 밝힌 여섯 개 서비스에는 투썸플레이스가 쓰는 인사 시스템이 들어 있지 않고, 같은 침입인지는 확인되지 않았다고 보도됐습니다.</li>
+<li>챗GPT를 만든 오픈AI(OpenAI)의 시스템이 뚫린 것은 아닙니다. 챗GPT 대화 내용이나 공장 가동 정보가 유출됐다고 확인된 사실도 없습니다.</li>
+<li>12월 6일 LG 계열사용 클라우드 PC에서 발견된 침해와 연결됐는지도 아직 확인되지 않았습니다. 29일 보도 기준으로 과학기술정보통신부가 살펴보고 있습니다.</li>
+</ul>
+<h2 id="_3">왜 중요한가</h2>
+<p>직원 정보는 회사 안에만 있지 않습니다. 인사, 급여, 전산 업무를 맡기면 업체의 지원 시스템에도 정보가 남을 수 있습니다. 문의 글에 붙인 화면 사진이나 엑셀 파일이 대표적입니다.</p>
+<h2 id="_4">정보가 유출된 임직원이 지금 할 일</h2>
+<ol>
+<li>회사가 보낸 개별 통지에서 내 유출 항목을 확인합니다. 문의는 회사 공식 홈페이지에 안내된 창구로 합니다.</li>
+<li>엠세이퍼(Msafer)에서 내 이름으로 개통된 휴대전화를 확인하고 가입 제한을 신청합니다.</li>
+<li>거래 은행에서 비대면 계좌 개설과 대출 안심차단을 신청합니다. 이미 있는 계좌의 사기까지 막아 주지는 않습니다.</li>
+<li>건강 정보나 인사 평가를 들먹이며 돈을 요구하는 연락을 받으면 응하지 말고, 내용을 저장한 뒤 경찰(112)에 신고합니다.</li>
+<li>급여, 연말정산, 퇴직금, 근무 이력을 내세운 연락을 조심합니다. 투썸플레이스는 이메일, 문자, 전화로 비밀번호나 계좌정보를 요구하지 않는다고 밝혔습니다.</li>
+</ol>
+<h2 id="_5">업무를 맡긴 기업 담당자가 볼 점</h2>
+<p>아래는 회사 권고가 아니라 일반적인 점검 항목입니다.</p>
+<ol>
+<li>LG CNS의 서비스를 쓴다면 통지 대상인지, 문의 글과 첨부 파일도 영향을 받았는지 서면으로 확인합니다.</li>
+<li>문의 시스템에 올린 자료에 주민등록번호, 급여 자료, 접속 계정이 있는지 찾습니다. 계정이나 인증키가 있었다면 유출 여부와 관계없이 바꿉니다.</li>
+<li>처리가 끝난 문의 자료는 지우는 기한을 계약에 넣습니다.</li>
+<li>사고를 알게 된 뒤 몇 시간 안에 알려야 하는지 계약서에서 확인합니다.</li>
+<li>지원 시스템 접속에 2단계 인증을 쓰고, 첨부 파일을 대량으로 내려받으면 알림이 가게 합니다.</li>
+</ol>
+<h2 id="_6">한 줄 정리</h2>
+<p>외부 업체의 문의 게시판도 개인정보 저장소입니다. 무엇을 올렸는지부터 확인하세요.</p>
+<h2 id="_7">출처</h2>
+<ul>
+<li><a href="https://www.ddaily.co.kr/page/view/2026122721110933426" target="_blank" rel="noopener noreferrer">디지털데일리</a></li>
+<li><a href="https://www.fnnews.com/news/202612272049346355" target="_blank" rel="noopener noreferrer">파이낸셜뉴스</a></li>
+<li><a href="https://www.dailysecu.com/news/articleView.html?idxno=210533" target="_blank" rel="noopener noreferrer">데일리시큐</a></li>
+<li><a href="https://www.newsian.co.kr/news/articleView.html?idxno=103928" target="_blank" rel="noopener noreferrer">뉴시안</a></li>
+<li><a href="https://www.newspim.com/news/view/20261228000092" target="_blank" rel="noopener noreferrer">뉴스핌</a></li>
+<li><a href="https://www.boannews.com/news/articleView.html?idxno=148284" target="_blank" rel="noopener noreferrer">보안뉴스</a></li>
+<li><a href="http://www.finomy.com/news/articleView.html?idxno=271195" target="_blank" rel="noopener noreferrer">현대경제신문</a></li>
+<li><a href="https://www.dailysecu.com/news/articleView.html?idxno=210634" target="_blank" rel="noopener noreferrer">데일리시큐, LG AI연구원 피해</a></li>
+<li><a href="https://www.mdtoday.co.kr/news/articleView.html?idxno=634188" target="_blank" rel="noopener noreferrer">메디컬투데이, 침입과 인지 시각</a></li>
+<li><a href="https://www.msafer.or.kr/" target="_blank" rel="noopener noreferrer">엠세이퍼</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
     <title>CU 점주와 아르바이트생 4만 8,469명 정보 유출, 한 달 새 두 번째</title>
     <link>https://daiskim.github.io/posts/2026-12-28-cu-school-leak/</link>
     <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-28-cu-school-leak/</guid>
@@ -6244,68 +6673,6 @@
 <li><a href="https://www.boannews.com/news/articleView.html?idxno=148140" target="_blank" rel="noopener noreferrer">보안뉴스, 현대차증권</a></li>
 <li><a href="https://news.bizwatch.co.kr/article/market/2026/12/21/0021" target="_blank" rel="noopener noreferrer">비즈워치, 현대차증권</a></li>
 <li><a href="https://www.ddaily.co.kr/page/view/2026122114193136284" target="_blank" rel="noopener noreferrer">디지털데일리, 현대차증권</a></li>
-</ul>]]></content:encoded>
-  </item>
-  <item>
-    <title>LG CNS 지원 시스템 해킹, 투썸플레이스 직원 정보까지 유출</title>
-    <link>https://daiskim.github.io/posts/2026-12-28-lg-cns-support-system-hack/</link>
-    <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-28-lg-cns-support-system-hack/</guid>
-    <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
-    <category>보안</category><category>LGCNS</category><category>투썸플레이스</category><category>개인정보유출</category><category>위탁업체보안</category><category>공급망보안</category><category>정보보안</category><category>보안뉴스</category>
-    <description>기업의 전산 업무를 맡아 운영하는 LG CNS의 지원 시스템이 해킹됐습니다. 투썸플레이스는 이 일로 전현직 임직원의 주민등록번호와 급여 내역 등이 유출됐다고 알렸습니다. 커피 구매 고객의 정보가 유출됐다는 발표는 아닙니다.</description>
-    <content:encoded><![CDATA[<p>기업의 전산 업무를 맡아 운영하는 LG CNS의 지원 시스템이 해킹됐습니다. 투썸플레이스는 이 일로 전현직 임직원의 주민등록번호와 급여 내역 등이 유출됐다고 알렸습니다. 커피 구매 고객의 정보가 유출됐다는 발표는 아닙니다.</p>
-<p>기준일: 2026년 12월 28일. 전체 피해 인원과 침입 경로는 공개되지 않았습니다. 두 회사의 공지 원문은 28일 다시 찾아봤지만 확인하지 못했고, 공지를 전한 언론 보도를 바탕으로 정리했습니다.</p>
-<h2 id="_1">지금까지 알려진 것</h2>
-<p><strong>투썸플레이스 공지를 전한 보도</strong></p>
-<ul>
-<li>LG CNS는 12월 19일 오후 7시 14분께 인사 시스템의 지원 서비스(G-CSS)에 외부인이 불법으로 접근한 것을 확인했습니다.</li>
-<li>투썸플레이스는 12월 25일 오전 LG CNS가 보낸 메일로 유출 사실을 알았고, 27일 홈페이지에 공지했습니다.</li>
-<li>유출 항목은 주민등록번호, 급여와 상여 내역, 이름, 주소, 연락처, 가족 생년월일, 직급, 근무 경력, 근태 기록 등입니다. 사람마다 다릅니다.</li>
-<li>투썸플레이스는 자사를 포함한 여러 고객사의 임직원 정보가 유출됐다고 알렸습니다. 다른 회사의 이름과 수는 공개되지 않았고, LG CNS는 다른 고객사의 피해 여부를 조사 중이라고 밝혔습니다.</li>
-<li>개인정보보호위원회와 한국인터넷진흥원(KISA)에 신고하고, 대상자에게 개별 통지했습니다.</li>
-</ul>
-<p><strong>LG CNS 공지를 전한 보도</strong></p>
-<ul>
-<li>12월 19일경 기술 지원 문의 시스템에서 비인가 접근이 발견됐습니다.</li>
-<li>대상은 스마트팩토리 제품 팩토바(FACTOVA), 개발 도구 데브온(DevOn), 기업용 챗GPT(ChatGPT Enterprise) 등 여섯 개 서비스군의 문의 시스템입니다.</li>
-<li>현재까지 확인된 항목은 사번과 이름 등입니다.</li>
-</ul>
-<h2 id="_2">구분해서 봐야 할 것</h2>
-<ul>
-<li>두 공지는 발견 시기가 비슷하지만 유출 항목이 다릅니다. LG CNS가 밝힌 여섯 개 서비스에는 투썸플레이스가 쓰는 인사 시스템이 들어 있지 않고, 같은 침입인지는 확인되지 않았다고 보도됐습니다.</li>
-<li>챗GPT를 만든 오픈AI(OpenAI)의 시스템이 뚫린 것은 아닙니다. 챗GPT 대화 내용이나 공장 가동 정보가 유출됐다고 확인된 사실도 없습니다.</li>
-<li>12월 6일 LG 계열사용 클라우드 PC에서 발견된 침해와 연결됐다는 점도 확인되지 않았습니다.</li>
-</ul>
-<h2 id="_3">왜 중요한가</h2>
-<p>직원 정보는 회사 안에만 있지 않습니다. 인사, 급여, 전산 업무를 맡기면 업체의 지원 시스템에도 정보가 남을 수 있습니다. 문의 글에 붙인 화면 사진이나 엑셀 파일이 대표적입니다.</p>
-<h2 id="_4">정보가 유출된 임직원이 지금 할 일</h2>
-<ol>
-<li>회사가 보낸 개별 통지에서 내 유출 항목을 확인합니다. 문의는 회사 공식 홈페이지에 안내된 창구로 합니다.</li>
-<li>엠세이퍼(Msafer)에서 내 이름으로 개통된 휴대전화를 확인하고 가입 제한을 신청합니다.</li>
-<li>거래 은행에서 비대면 계좌 개설과 대출 안심차단을 신청합니다. 이미 있는 계좌의 사기까지 막아 주지는 않습니다.</li>
-<li>급여, 연말정산, 퇴직금, 근무 이력을 내세운 연락을 조심합니다. 투썸플레이스는 이메일, 문자, 전화로 비밀번호나 계좌정보를 요구하지 않는다고 밝혔습니다.</li>
-</ol>
-<h2 id="_5">업무를 맡긴 기업 담당자가 볼 점</h2>
-<p>아래는 회사 권고가 아니라 일반적인 점검 항목입니다.</p>
-<ol>
-<li>LG CNS의 서비스를 쓴다면 통지 대상인지, 문의 글과 첨부 파일도 영향을 받았는지 서면으로 확인합니다.</li>
-<li>문의 시스템에 올린 자료에 주민등록번호, 급여 자료, 접속 계정이 있는지 찾습니다. 계정이나 인증키가 있었다면 유출 여부와 관계없이 바꿉니다.</li>
-<li>처리가 끝난 문의 자료는 지우는 기한을 계약에 넣습니다.</li>
-<li>사고를 알게 된 뒤 몇 시간 안에 알려야 하는지 계약서에서 확인합니다.</li>
-<li>지원 시스템 접속에 2단계 인증을 쓰고, 첨부 파일을 대량으로 내려받으면 알림이 가게 합니다.</li>
-</ol>
-<h2 id="_6">한 줄 정리</h2>
-<p>외부 업체의 문의 게시판도 개인정보 저장소입니다. 무엇을 올렸는지부터 확인하세요.</p>
-<h2 id="_7">출처</h2>
-<ul>
-<li><a href="https://www.ddaily.co.kr/page/view/2026122721110933426" target="_blank" rel="noopener noreferrer">디지털데일리</a></li>
-<li><a href="https://www.fnnews.com/news/202612272049346355" target="_blank" rel="noopener noreferrer">파이낸셜뉴스</a></li>
-<li><a href="https://www.dailysecu.com/news/articleView.html?idxno=210533" target="_blank" rel="noopener noreferrer">데일리시큐</a></li>
-<li><a href="https://www.newsian.co.kr/news/articleView.html?idxno=103928" target="_blank" rel="noopener noreferrer">뉴시안</a></li>
-<li><a href="https://www.newspim.com/news/view/20261228000092" target="_blank" rel="noopener noreferrer">뉴스핌</a></li>
-<li><a href="https://www.boannews.com/news/articleView.html?idxno=148284" target="_blank" rel="noopener noreferrer">보안뉴스</a></li>
-<li><a href="http://www.finomy.com/news/articleView.html?idxno=271195" target="_blank" rel="noopener noreferrer">현대경제신문</a></li>
-<li><a href="https://www.msafer.or.kr/" target="_blank" rel="noopener noreferrer">엠세이퍼</a></li>
 </ul>]]></content:encoded>
   </item>
   <item>

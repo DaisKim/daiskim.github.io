@@ -19,6 +19,36 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://daiskim.github.io/posts/2026-12-31-hy-e-signature-system-hack/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-31-zoho-aicrun-partner-breach/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-31-kfc-korea-groupware-hack/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-31-sono-international-guest-info-exposure/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daiskim.github.io/posts/2026-12-31-seah-group-security-portal-hack/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://daiskim.github.io/posts/2026-12-31-linux-glibc-root-privilege-escalation/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
@@ -409,6 +439,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://daiskim.github.io/posts/2026-12-28-lg-cns-support-system-hack/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://daiskim.github.io/posts/2026-12-28-cu-school-leak/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
@@ -470,12 +506,6 @@
   </url>
   <url>
     <loc>https://daiskim.github.io/posts/2026-12-28-brokerage-unauth-lookup-hack/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://daiskim.github.io/posts/2026-12-28-lg-cns-support-system-hack/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
