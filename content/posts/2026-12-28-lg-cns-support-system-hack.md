@@ -17,7 +17,7 @@ tags:
 excerpt: 기업의 전산 업무를 맡아 운영하는 LG CNS의 지원 시스템이 해킹됐습니다. 투썸플레이스는 이 일로 전현직 임직원의 주민등록번호와
   급여 내역 등이 유출됐다고 알렸습니다. LG AI연구원도 12월 29일 전현직 임직원의 주민등록번호, 연봉, 건강 정보 등이 유출됐다고…
 source:
-  drive_path: 02_발행 대기/2026-12-28_LG-CNS-지원시스템-해킹_보완본2.md
+  drive_path: 03_발행 완료/2026-12-28_LG-CNS-지원시스템-해킹_보완본2.md
   drive_id: 1rTs9kuKiHGugxLYKXRN6OXIIpj7XsNAy
   file: 2026-12-28_LG-CNS-지원시스템-해킹.md
 ---
