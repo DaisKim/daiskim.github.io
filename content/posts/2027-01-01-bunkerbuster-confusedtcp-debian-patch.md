@@ -20,7 +20,7 @@ tags:
 excerpt: 며칠 전 소개한 리눅스 커널 취약점 두 건의 수정판이 데비안(Debian) 안정판에 나왔습니다. 한국인터넷진흥원(KISA)도 12월
   31일 보안 업데이트를 권고했습니다. 데비안 12와 13을 쓴다면 지금 업데이트하고 재부팅하세요. 우분투(Ubuntu)는 아직 기다려야…
 source:
-  drive_path: 02_발행 대기/2027-01-01_벙커버스터-컨퓨즈드TCP-데비안-패치-배포.md
+  drive_path: 03_발행 완료/2027-01-01_벙커버스터-컨퓨즈드TCP-데비안-패치-배포.md
   drive_id: 1vIrtijQNhXlx1wykTUbMQVdIjHukzOdL
   file: 2027-01-01_벙커버스터-컨퓨즈드TCP-데비안-패치-배포.md
 ---

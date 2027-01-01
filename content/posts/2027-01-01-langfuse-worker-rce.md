@@ -20,7 +20,7 @@ tags:
 excerpt: AI 서비스의 질문과 답변을 기록하고 분석하는 오픈소스 도구 랭퓨즈(Langfuse)에서 심각한 취약점이 공개됐습니다. 한국인터넷진흥원(KISA)도
   12월 31일 업데이트를 권고했습니다. 로그인한 사용자가 서버에서 코드를 실행해 다른 팀의 자료까지 볼 수 있는…
 source:
-  drive_path: 02_발행 대기/2027-01-01_랭퓨즈-Langfuse-워커-코드실행-취약점_보완본.md
+  drive_path: 03_발행 완료/2027-01-01_랭퓨즈-Langfuse-워커-코드실행-취약점_보완본.md
   drive_id: 1l2fH3RllYA90Joar_jELqfAIsX1vT9Sh
   file: 2027-01-01_랭퓨즈-Langfuse-워커-코드실행-취약점_보완본.md
 ---
