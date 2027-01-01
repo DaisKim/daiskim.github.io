@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-view="list">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EU8jTkCPPRSGf2YhHaOmTQ7UtXxF7EiMVSjIgNGC6q0">
+<title>플라우드(Plaud) AI 녹음기 해킹, 일부 고객의 녹음과 대화 요약이 외부인에게 열렸습니다 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="회의와 통화를 녹음해 글로 바꿔 주는 AI 녹음기 플라우드의 클라우드 저장소에 외부인이 들어왔습니다. 일부 고객의 녹음 파일과 전사본, AI 요약본에 접근한 것이 확인됐습니다. 국내에서도 판매되는 제품이지만 한국 이용자가 포함됐는지는 공개되지 않았습니다.">
+<meta name="keywords" content="보안뉴스, 플라우드, Plaud, AI녹음기, 녹음유출, 개인정보유출, 회의록, 클라우드보안, AWS, 보이스피싱, 2단계인증, 정보보안">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2027-01-02-plaud-ai-recorder-recording-leak/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="플라우드(Plaud) AI 녹음기 해킹, 일부 고객의 녹음과 대화 요약이 외부인에게 열렸습니다">
+<meta property="og:description" content="회의와 통화를 녹음해 글로 바꿔 주는 AI 녹음기 플라우드의 클라우드 저장소에 외부인이 들어왔습니다. 일부 고객의 녹음 파일과 전사본, AI 요약본에 접근한 것이 확인됐습니다. 국내에서도 판매되는 제품이지만 한국 이용자가 포함됐는지는 공개되지 않았습니다.">
+<meta property="og:url" content="https://daiskim.github.io/posts/2027-01-02-plaud-ai-recorder-recording-leak/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2027-01-02T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-02T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="보안뉴스">
+<meta property="article:tag" content="플라우드">
+<meta property="article:tag" content="Plaud">
+<meta property="article:tag" content="AI녹음기">
+<meta property="article:tag" content="녹음유출">
+<meta property="article:tag" content="개인정보유출">
+<meta property="article:tag" content="회의록">
+<meta property="article:tag" content="클라우드보안">
+<meta property="article:tag" content="AWS">
+<meta property="article:tag" content="보이스피싱">
+<meta property="article:tag" content="2단계인증">
+<meta property="article:tag" content="정보보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="플라우드(Plaud) AI 녹음기 해킹, 일부 고객의 녹음과 대화 요약이 외부인에게 열렸습니다">
+<meta name="twitter:description" content="회의와 통화를 녹음해 글로 바꿔 주는 AI 녹음기 플라우드의 클라우드 저장소에 외부인이 들어왔습니다. 일부 고객의 녹음 파일과 전사본, AI 요약본에 접근한 것이 확인됐습니다. 국내에서도 판매되는 제품이지만 한국 이용자가 포함됐는지는 공개되지 않았습니다.">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var v=localStorage.getItem('daiskim-view');document.documentElement.setAttribute('data-view',v==='card'?'card':'list');}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "플라우드(Plaud) AI 녹음기 해킹, 일부 고객의 녹음과 대화 요약이 외부인에게 열렸습니다", "description": "회의와 통화를 녹음해 글로 바꿔 주는 AI 녹음기 플라우드의 클라우드 저장소에 외부인이 들어왔습니다. 일부 고객의 녹음 파일과 전사본, AI 요약본에 접근한 것이 확인됐습니다. 국내에서도 판매되는 제품이지만 한국 이용자가 포함됐는지는 공개되지 않았습니다.", "datePublished": "2027-01-02T09:00:00+09:00", "dateModified": "2027-01-02T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2027-01-02-plaud-ai-recorder-recording-leak/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2027-01-02-plaud-ai-recorder-recording-leak/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "플라우드", "Plaud", "AI녹음기", "녹음유출", "개인정보유출", "회의록", "클라우드보안", "AWS", "보이스피싱", "2단계인증", "정보보안"], "wordCount": 1726, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2027-01-02">2027년 1월 2일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 4분 읽기</span>
+      
+    </div>
+    <h1 class="post-title">플라우드(Plaud) AI 녹음기 해킹, 일부 고객의 녹음과 대화 요약이 외부인에게 열렸습니다</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">지금까지 확인된 것</a></li><li><a href="#_2">아직 모르는 것</a></li><li><a href="#_3">대상별 할 일</a></li><li><a href="#ips">IPS와 웹방화벽 관점</a></li><li><a href="#_4">한 줄 정리</a></li><li><a href="#_5">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>기준일: 2027년 1월 2일 오전 7시 21분 (한국시간)</p>
+<p>회의와 통화를 녹음해 글로 바꿔 주는 AI 녹음기 플라우드의 클라우드 저장소에 외부인이 들어왔습니다. 일부 고객의 <strong>녹음 파일과 전사본, AI 요약본</strong>에 접근한 것이 확인됐습니다. 국내에서도 판매되는 제품이지만 한국 이용자가 포함됐는지는 공개되지 않았습니다.</p>
+<p>이름이나 전화번호가 아니라 대화 내용 자체가 새어 나갔다는 점이 다른 유출 사고와 다릅니다. 플라우드를 쓰지 않아도 상대방이 쓴 녹음에 내 목소리가 들어 있을 수 있습니다.</p>
+<h2 id="_1">지금까지 확인된 것</h2>
+<p>아래는 플라우드가 공지에서 밝힌 내용입니다.</p>
+<ul>
+<li><strong>12월 15일:</strong> 회사가 쓰는 아마존(AWS) 클라우드 저장소 일부에서 허가받지 않은 움직임을 발견했습니다.</li>
+<li><strong>12월 31일:</strong> 일부 고객 작업 공간의 파일이 영향을 받았다고 확정하고 이메일 안내를 시작했습니다.</li>
+<li><strong>회사 조치:</strong> 접근을 차단하고 수사기관에 신고했으며 외부 전문가를 투입했습니다.</li>
+<li><strong>악용 여부:</strong> 지금까지 악용됐다는 증거는 없다고 했습니다.</li>
+<li><strong>녹음기 기기:</strong> 기기와 서비스 운영에는 문제가 없다고 했습니다.</li>
+<li><strong>보상:</strong> 영향을 받은 계정에는 유료 멤버십 90일을 무료로 줍니다.</li>
+</ul>
+<h2 id="_2">아직 모르는 것</h2>
+<ul>
+<li>피해 고객 수와 나라별 현황</li>
+<li>어떤 파일이 열렸는지. 회사는 파일별 정보를 추후 안내하겠다고 했습니다.</li>
+<li>침입 방법과 침입이 시작된 날짜</li>
+<li>국내 기관에 신고했는지</li>
+</ul>
+<h2 id="_3">대상별 할 일</h2>
+<p><strong>플라우드 이용자</strong></p>
+<ol>
+<li>메일의 링크를 누르지 말고 주소창에 security.plaud.ai/notice 를 직접 입력해 공지를 확인합니다. 작업 공간에 로그인하면 안내 화면이 나온다고 합니다.</li>
+<li>no-reply@plaud.ai 에서 온 메일이 있는지 스팸함까지 봅니다. 보낸 주소는 꾸밀 수 있으니 메일은 참고만 하세요. <strong>메일은 차례로 발송되고 있어, 받지 않았다고 안전하다는 뜻은 아닙니다.</strong></li>
+<li>저장된 녹음 목록을 훑어보고 비밀번호, 계좌번호, 인증 정보를 말로 불러 준 녹음이 있으면 그 정보를 바꿉니다.</li>
+<li>계약, 상담, 진료처럼 민감한 녹음은 어떤 것이 있었는지 날짜와 함께 적어 둡니다. 나중에 파일별 안내가 나오면 대조할 수 있습니다.</li>
+<li>필요 없는 녹음은 따로 보관할 것을 내려받은 뒤 지우고 휴지통까지 비웁니다. 이미 열람된 파일을 되돌릴 수는 없지만 앞으로의 위험은 줄어듭니다.</li>
+<li>계정 설정에서 2단계 인증을 켭니다.</li>
+</ol>
+<p>클라우드 저장 기능(Private Cloud Sync)을 끄면 서버에 있던 사본이 지워지는 것으로 안내돼 있습니다. 끄기 전에 필요한 녹음을 먼저 저장하세요. 팀 작업 공간에서는 끌 수 없습니다.</p>
+<p><strong>녹음에 함께 담긴 사람</strong></p>
+<ul>
+<li>회사의 안내는 고객에게만 갑니다. 민감한 대화를 녹음한 이용자라면 상대방에게도 알려 주는 것이 좋습니다.</li>
+<li>회의 내용이나 상담 내용을 아는 사람이 연락해 와도 그것만으로 믿지 마세요. 돈이나 인증번호를 요구하면 끊고 원래 알던 번호로 확인합니다.</li>
+</ul>
+<p><strong>기업 담당자</strong></p>
+<ol>
+<li>직원이 개인적으로 산 AI 녹음기나 회의 기록 앱을 업무에 쓰는지 조사합니다.</li>
+<li>고객 상담이나 내부 회의 녹음이 포함됐다면 법무와 개인정보 담당자에게 바로 알리고, 고객 통지나 신고가 필요한지 검토합니다.</li>
+<li>팀 작업 공간을 쓴다면 관리자가 회사 공지를 확인하고 구성원에게 전달합니다.</li>
+<li>녹음이 허용되는 회의와 금지되는 회의를 정하고, 녹음을 언제 지울지 기한을 둡니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ul>
+<li>음성과 전사본은 고객마다 다른 키로 암호화하고, 저장소 전체를 읽을 수 있는 계정은 최소로 줄입니다.</li>
+<li>평소보다 많은 파일을 한꺼번에 읽는 움직임에 경보를 걸고, 어떤 파일이 읽혔는지 나중에 확인할 수 있도록 저장소의 객체 접근 기록을 켜 둡니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다. 이번 사고의 침입 방법은 공개되지 않았습니다.</p>
+<ul>
+<li>클라우드 저장소를 키나 계정으로 직접 읽으면 트래픽이 회사의 웹방화벽을 거치지 않습니다. 이런 접근은 클라우드 쪽 기록으로만 보입니다.</li>
+<li>회사망에서는 AI 녹음 서비스로 나가는 큰 업로드를 찾아보면 승인되지 않은 사용을 파악할 수 있습니다. 다만 스마트폰 통신망으로 올리면 보이지 않으므로 사용 규정이 함께 있어야 합니다.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>플라우드를 썼다면 메일을 기다리지 말고 공지를 직접 확인하고, 녹음에서 불러 준 비밀번호부터 바꾸세요.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>플라우드(Plaud): <a href="https://security.plaud.ai/notice" target="_blank" rel="noopener noreferrer">보안 사고 공지</a></li>
+<li>위키트리: <a href="https://www.wikitree.co.kr/articles/1188372" target="_blank" rel="noopener noreferrer">국내 보도(1월 2일)</a></li>
+<li>금융소비자뉴스: <a href="https://www.newsfc.co.kr/news/articleView.html?idxno=83580" target="_blank" rel="noopener noreferrer">클라우드 저장소 무단접근</a></li>
+<li>나인투파이브구글(9to5Google): <a href="https://9to5google.com/2027/01/01/plaud-says-data-breach-compromised-user-recordings-and-ai-transcripts/" target="_blank" rel="noopener noreferrer">이용자 안내 메일 내용(1월 1일)</a></li>
+<li>수랏(Sulat): <a href="https://news.sulat.com/2027/01/01/plaud-data-breach/" target="_blank" rel="noopener noreferrer">이용자가 할 일과 저장 설정</a></li>
+</ul>
+<p>클라우드 저장 기능과 삭제 방법은 수랏의 정리를 근거로 했습니다. 메뉴 이름은 앱 버전에 따라 다를 수 있습니다.</p>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#보안뉴스</span><span class="tag">#플라우드</span><span class="tag">#Plaud</span><span class="tag">#AI녹음기</span><span class="tag">#녹음유출</span><span class="tag">#개인정보유출</span><span class="tag">#회의록</span><span class="tag">#클라우드보안</span><span class="tag">#AWS</span><span class="tag">#보이스피싱</span><span class="tag">#2단계인증</span><span class="tag">#정보보안</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2027-01-02-us-5-states-cyber-emergency/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">미국 5개 주가 한 달 새 사이버 비상사태 선포, 실업급여 시스템이 집중 공격을 받았습니다</span></a>
+<span class="post-nav-link is-empty" aria-hidden="true"></span>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2027 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

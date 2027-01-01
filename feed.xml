@@ -6,8 +6,467 @@
   <atom:link href="https://daiskim.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <description>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</description>
   <language>ko</language>
-  <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 09:00:00 +0900</lastBuildDate>
   <generator>daiskim.github.io build.py</generator>
+  <item>
+    <title>플라우드(Plaud) AI 녹음기 해킹, 일부 고객의 녹음과 대화 요약이 외부인에게 열렸습니다</title>
+    <link>https://daiskim.github.io/posts/2027-01-02-plaud-ai-recorder-recording-leak/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-02-plaud-ai-recorder-recording-leak/</guid>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>플라우드</category><category>Plaud</category><category>AI녹음기</category><category>녹음유출</category><category>개인정보유출</category><category>회의록</category><category>클라우드보안</category><category>AWS</category><category>보이스피싱</category><category>2단계인증</category><category>정보보안</category>
+    <description>회의와 통화를 녹음해 글로 바꿔 주는 AI 녹음기 플라우드의 클라우드 저장소에 외부인이 들어왔습니다. 일부 고객의 녹음 파일과 전사본, AI 요약본에 접근한 것이 확인됐습니다. 국내에서도 판매되는 제품이지만 한국 이용자가 포함됐는지는 공개되지 않았습니다.</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 2일 오전 7시 21분 (한국시간)</p>
+<p>회의와 통화를 녹음해 글로 바꿔 주는 AI 녹음기 플라우드의 클라우드 저장소에 외부인이 들어왔습니다. 일부 고객의 <strong>녹음 파일과 전사본, AI 요약본</strong>에 접근한 것이 확인됐습니다. 국내에서도 판매되는 제품이지만 한국 이용자가 포함됐는지는 공개되지 않았습니다.</p>
+<p>이름이나 전화번호가 아니라 대화 내용 자체가 새어 나갔다는 점이 다른 유출 사고와 다릅니다. 플라우드를 쓰지 않아도 상대방이 쓴 녹음에 내 목소리가 들어 있을 수 있습니다.</p>
+<h2 id="_1">지금까지 확인된 것</h2>
+<p>아래는 플라우드가 공지에서 밝힌 내용입니다.</p>
+<ul>
+<li><strong>12월 15일:</strong> 회사가 쓰는 아마존(AWS) 클라우드 저장소 일부에서 허가받지 않은 움직임을 발견했습니다.</li>
+<li><strong>12월 31일:</strong> 일부 고객 작업 공간의 파일이 영향을 받았다고 확정하고 이메일 안내를 시작했습니다.</li>
+<li><strong>회사 조치:</strong> 접근을 차단하고 수사기관에 신고했으며 외부 전문가를 투입했습니다.</li>
+<li><strong>악용 여부:</strong> 지금까지 악용됐다는 증거는 없다고 했습니다.</li>
+<li><strong>녹음기 기기:</strong> 기기와 서비스 운영에는 문제가 없다고 했습니다.</li>
+<li><strong>보상:</strong> 영향을 받은 계정에는 유료 멤버십 90일을 무료로 줍니다.</li>
+</ul>
+<h2 id="_2">아직 모르는 것</h2>
+<ul>
+<li>피해 고객 수와 나라별 현황</li>
+<li>어떤 파일이 열렸는지. 회사는 파일별 정보를 추후 안내하겠다고 했습니다.</li>
+<li>침입 방법과 침입이 시작된 날짜</li>
+<li>국내 기관에 신고했는지</li>
+</ul>
+<h2 id="_3">대상별 할 일</h2>
+<p><strong>플라우드 이용자</strong></p>
+<ol>
+<li>메일의 링크를 누르지 말고 주소창에 security.plaud.ai/notice 를 직접 입력해 공지를 확인합니다. 작업 공간에 로그인하면 안내 화면이 나온다고 합니다.</li>
+<li>no-reply@plaud.ai 에서 온 메일이 있는지 스팸함까지 봅니다. 보낸 주소는 꾸밀 수 있으니 메일은 참고만 하세요. <strong>메일은 차례로 발송되고 있어, 받지 않았다고 안전하다는 뜻은 아닙니다.</strong></li>
+<li>저장된 녹음 목록을 훑어보고 비밀번호, 계좌번호, 인증 정보를 말로 불러 준 녹음이 있으면 그 정보를 바꿉니다.</li>
+<li>계약, 상담, 진료처럼 민감한 녹음은 어떤 것이 있었는지 날짜와 함께 적어 둡니다. 나중에 파일별 안내가 나오면 대조할 수 있습니다.</li>
+<li>필요 없는 녹음은 따로 보관할 것을 내려받은 뒤 지우고 휴지통까지 비웁니다. 이미 열람된 파일을 되돌릴 수는 없지만 앞으로의 위험은 줄어듭니다.</li>
+<li>계정 설정에서 2단계 인증을 켭니다.</li>
+</ol>
+<p>클라우드 저장 기능(Private Cloud Sync)을 끄면 서버에 있던 사본이 지워지는 것으로 안내돼 있습니다. 끄기 전에 필요한 녹음을 먼저 저장하세요. 팀 작업 공간에서는 끌 수 없습니다.</p>
+<p><strong>녹음에 함께 담긴 사람</strong></p>
+<ul>
+<li>회사의 안내는 고객에게만 갑니다. 민감한 대화를 녹음한 이용자라면 상대방에게도 알려 주는 것이 좋습니다.</li>
+<li>회의 내용이나 상담 내용을 아는 사람이 연락해 와도 그것만으로 믿지 마세요. 돈이나 인증번호를 요구하면 끊고 원래 알던 번호로 확인합니다.</li>
+</ul>
+<p><strong>기업 담당자</strong></p>
+<ol>
+<li>직원이 개인적으로 산 AI 녹음기나 회의 기록 앱을 업무에 쓰는지 조사합니다.</li>
+<li>고객 상담이나 내부 회의 녹음이 포함됐다면 법무와 개인정보 담당자에게 바로 알리고, 고객 통지나 신고가 필요한지 검토합니다.</li>
+<li>팀 작업 공간을 쓴다면 관리자가 회사 공지를 확인하고 구성원에게 전달합니다.</li>
+<li>녹음이 허용되는 회의와 금지되는 회의를 정하고, 녹음을 언제 지울지 기한을 둡니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ul>
+<li>음성과 전사본은 고객마다 다른 키로 암호화하고, 저장소 전체를 읽을 수 있는 계정은 최소로 줄입니다.</li>
+<li>평소보다 많은 파일을 한꺼번에 읽는 움직임에 경보를 걸고, 어떤 파일이 읽혔는지 나중에 확인할 수 있도록 저장소의 객체 접근 기록을 켜 둡니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다. 이번 사고의 침입 방법은 공개되지 않았습니다.</p>
+<ul>
+<li>클라우드 저장소를 키나 계정으로 직접 읽으면 트래픽이 회사의 웹방화벽을 거치지 않습니다. 이런 접근은 클라우드 쪽 기록으로만 보입니다.</li>
+<li>회사망에서는 AI 녹음 서비스로 나가는 큰 업로드를 찾아보면 승인되지 않은 사용을 파악할 수 있습니다. 다만 스마트폰 통신망으로 올리면 보이지 않으므로 사용 규정이 함께 있어야 합니다.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>플라우드를 썼다면 메일을 기다리지 말고 공지를 직접 확인하고, 녹음에서 불러 준 비밀번호부터 바꾸세요.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>플라우드(Plaud): <a href="https://security.plaud.ai/notice" target="_blank" rel="noopener noreferrer">보안 사고 공지</a></li>
+<li>위키트리: <a href="https://www.wikitree.co.kr/articles/1188372" target="_blank" rel="noopener noreferrer">국내 보도(1월 2일)</a></li>
+<li>금융소비자뉴스: <a href="https://www.newsfc.co.kr/news/articleView.html?idxno=83580" target="_blank" rel="noopener noreferrer">클라우드 저장소 무단접근</a></li>
+<li>나인투파이브구글(9to5Google): <a href="https://9to5google.com/2027/01/01/plaud-says-data-breach-compromised-user-recordings-and-ai-transcripts/" target="_blank" rel="noopener noreferrer">이용자 안내 메일 내용(1월 1일)</a></li>
+<li>수랏(Sulat): <a href="https://news.sulat.com/2027/01/01/plaud-data-breach/" target="_blank" rel="noopener noreferrer">이용자가 할 일과 저장 설정</a></li>
+</ul>
+<p>클라우드 저장 기능과 삭제 방법은 수랏의 정리를 근거로 했습니다. 메뉴 이름은 앱 버전에 따라 다를 수 있습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>미국 5개 주가 한 달 새 사이버 비상사태 선포, 실업급여 시스템이 집중 공격을 받았습니다</title>
+    <link>https://daiskim.github.io/posts/2027-01-02-us-5-states-cyber-emergency/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-02-us-5-states-cyber-emergency/</guid>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>미국</category><category>사이버비상사태</category><category>버지니아</category><category>와이오밍</category><category>실업급여</category><category>공공기관해킹</category><category>인공지능해킹</category><category>위탁업체보안</category><category>업무연속성</category><category>개인정보유출</category><category>정보보안</category>
+    <description>미국 버지니아주가 12월 31일(현지시간) 사이버 공격을 이유로 비상사태를 선포했습니다. 12월 들어 메릴랜드, 미주리, 캔자스, 와이오밍에 이어 다섯 번째입니다. 태풍이나 산불이 아니라 해킹 때문에 주 정부가 잇달아 비상 권한을 꺼낸 것입니다. 여러 주에서 실업급여…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 2일 오전 5시 21분 (한국시간)</p>
+<p>미국 버지니아주가 12월 31일(현지시간) 사이버 공격을 이유로 비상사태를 선포했습니다. 12월 들어 메릴랜드, 미주리, 캔자스, 와이오밍에 이어 다섯 번째입니다. 태풍이나 산불이 아니라 해킹 때문에 주 정부가 잇달아 비상 권한을 꺼낸 것입니다. 여러 주에서 실업급여 신청이 막히면서 시민이 직접 피해를 봤습니다.</p>
+<h2 id="_1">어느 주에서 무슨 일이 있었나</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>주</th>
+<th>선포일</th>
+<th>알려진 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>메릴랜드</td>
+<td>12월 11일</td>
+<td>실업급여 시스템이 12월 8일부터 중단, 새 신청을 받지 못함</td>
+</tr>
+<tr>
+<td>미주리</td>
+<td>12월 15일</td>
+<td>실업보험 시스템 주변에서 의심스러운 움직임 발견, 침해됐다는 발표는 없음</td>
+</tr>
+<tr>
+<td>캔자스</td>
+<td>12월 21일</td>
+<td>실업보험 시스템 공격, 2018년 7월 이후 신청자의 개인정보 노출 가능성</td>
+</tr>
+<tr>
+<td>와이오밍</td>
+<td>12월 28일</td>
+<td>12월 8일부터 25일까지 네 차례 사고, 일부 개인정보 유출 확인</td>
+</tr>
+<tr>
+<td>버지니아</td>
+<td>12월 31일</td>
+<td>사회복지부와 외부 업체 공격, 일부 주민의 개인정보에 접근</td>
+</tr>
+</tbody>
+</table></div>
+<p>AP통신은 12월에 최소 17개 주의 실업급여 시스템이 공격받았다고 보도했고, 캔자스주는 30곳이 넘는 주가 영향을 받았다고 밝혔습니다. 세는 기준이 달라 숫자가 엇갈립니다. 미국 노동부는 범죄 수사가 진행 중이라고 밝혔습니다.</p>
+<h2 id="_2">비상사태를 선포하면 무엇이 달라지나</h2>
+<p>버지니아주의 경우를 보면 이렇습니다.</p>
+<ul>
+<li>최대 1,200만 달러의 긴급 예산을 씁니다.</li>
+<li>주 방위군을 사이버 방어에 투입합니다.</li>
+<li>일반 입찰 절차를 거치지 않고 장비와 인력을 구할 수 있습니다.</li>
+<li>모든 주 기관은 사고와 위협을 한곳에 신고해야 합니다.</li>
+<li>기간은 45일입니다.</li>
+</ul>
+<h2 id="_3">정말 인공지능 때문인가</h2>
+<p>버지니아 주지사는 행정명령에서 인공지능이 공격의 속도와 규모, 효과를 키웠다고 했습니다. 미국 연방수사국(FBI)도 11월에 공격 과정을 자동화하는 도구가 세계적으로 악용된다고 경고했습니다.</p>
+<p>다만 <strong>이 판단은 주 정부와 수사기관의 설명입니다.</strong> 각 사고에 어떤 도구가 쓰였는지, 누가 공격했는지, 다섯 주의 사건이 한 집단의 소행인지는 공개되지 않았습니다.</p>
+<h2 id="_4">우리와 무슨 상관인가</h2>
+<p>한국에서도 12월에 대학과 공공기관, 위탁업체의 사고가 이어졌습니다. 미국 사례와 같은 공격이라는 근거는 없지만 닮은 점은 있습니다.</p>
+<ul>
+<li><strong>외부 업체를 거친 피해가 많습니다.</strong> 와이오밍은 재무 시스템 공급사 CGI의 서비스 중단이, 버지니아는 예약 사이트를 맡은 브랜트(Brandt Information Services)의 사고가 포함됐습니다.</li>
+<li><strong>연휴를 노렸습니다.</strong> 버지니아와 와이오밍 모두 성탄절 무렵에 공격을 받았습니다.</li>
+<li><strong>복구가 오래 걸렸습니다.</strong> 메릴랜드의 시스템은 4주 가까이 멈춰 있는 것으로 보도됐습니다.</li>
+</ul>
+<h2 id="_5">대상별 할 일</h2>
+<p><strong>일반인</strong></p>
+<ul>
+<li>미국에 살거나 일한 적이 있어 해당 주에서 실업급여나 복지 지원을 신청했다면 주 정부 공식 홈페이지에서 안내를 확인하세요.</li>
+<li>급여나 지원금 지급이 늦어졌다며 링크를 보내는 문자는 누르지 말고, 기관 홈페이지를 직접 열어 확인하세요.</li>
+</ul>
+<p><strong>공공기관과 기업</strong></p>
+<ol>
+<li>시스템이 몇 주 동안 멈춰도 접수를 받을 수 있는 전화나 서면 절차를 미리 정합니다.</li>
+<li>사고가 났을 때 긴급 예산과 외부 전문가 계약을 누가 승인하는지 정해 둡니다. 연휴에도 연락이 닿아야 합니다.</li>
+<li>주요 위탁업체가 멈췄을 때 우리 업무 중 무엇이 함께 멈추는지 목록을 만듭니다.</li>
+<li>백업으로 실제 복구해 보고 걸린 시간을 기록합니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ul>
+<li>신청과 조회 기능을 나누어, 한쪽이 멈춰도 다른 쪽은 쓸 수 있게 설계합니다.</li>
+<li>외부에 열린 서버의 프레임워크와 라이브러리 업데이트를 미루지 마세요. 버지니아에서는 닷넷(.NET)과 관련된 공격이 시스템 여덟 개에 영향을 줬습니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>자동화된 공격은 탐색과 침투 사이의 시간이 짧습니다. 경보를 사람이 하나씩 확인한 뒤 차단하는 방식으로는 늦을 수 있어, 확실한 공격은 자동으로 차단하도록 정책을 나눠 둘 필요가 있습니다.</li>
+<li>한 주소에서 많이 보내는 공격만 세지 말고, 여러 주소에서 같은 경로를 조금씩 두드리는 움직임도 묶어서 보세요.</li>
+<li>연휴 전에 시그니처를 최신으로 맞추고, 탐지만 하도록 바꿔 둔 정책이 남아 있는지 확인하세요.</li>
+</ul>
+<h2 id="_6">한 줄 정리</h2>
+<p>공공 시스템 해킹은 이제 시민의 생계를 멈추는 재난으로 다뤄지고 있습니다. 막는 준비만큼 멈췄을 때 버틸 준비가 필요합니다.</p>
+<h2 id="_7">출처</h2>
+<ul>
+<li>CBS 뉴스: <a href="https://www.cbsnews.com/news/virginia-cyberattack-emergency-ai-unemployment-systems/" target="_blank" rel="noopener noreferrer">버지니아, 이번 달 다섯 번째 비상사태(12월 31일)</a></li>
+<li>블리핑컴퓨터(BleepingComputer): <a href="https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/" target="_blank" rel="noopener noreferrer">버지니아 행정명령의 내용</a></li>
+<li>더테크백(The TechBag): <a href="https://www.thetechbag.com/blog/virginia-fifth-state-cyber-emergency-december" target="_blank" rel="noopener noreferrer">다섯 개 주의 선포일과 피해 비교</a></li>
+</ul>
+<p>각 주의 행정명령 원문은 직접 열지 않았고, 이를 인용한 보도를 비교해 정리했습니다. 주별 세부 피해는 더테크백의 정리를 주로 참고했습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>허깅페이스(Hugging Face) 모델 불러오기 취약점 CVE-2026-163887, 1.29.0 미만인지 확인하세요</title>
+    <link>https://daiskim.github.io/posts/2027-01-02-huggingface-hub-cve-2026-163887/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-02-huggingface-hub-cve-2026-163887/</guid>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>허깅페이스</category><category>HuggingFace</category><category>인공지능보안</category><category>AI모델</category><category>파이썬</category><category>CVE2026163887</category><category>취약점</category><category>세이프텐서스</category><category>공급망보안</category><category>개발자보안</category><category>GPU서버</category><category>정보보안</category>
+    <description>인공지능 모델을 내려받고 불러올 때 쓰는 파이썬 라이브러리 huggingface_hub에서, 악성 모델을 불러오면 공격자의 코드가 실행될 수 있는 취약점이 공개됐습니다. 고친 버전은 2026년 8월에 이미 나왔고 취약점 번호는 2027년 1월 1일(협정세계시)…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 2일 오전 3시 21분 (한국시간)</p>
+<p>인공지능 모델을 내려받고 불러올 때 쓰는 파이썬 라이브러리 huggingface_hub에서, 악성 모델을 불러오면 공격자의 코드가 실행될 수 있는 취약점이 공개됐습니다. 고친 버전은 2026년 8월에 이미 나왔고 취약점 번호는 2027년 1월 1일(협정세계시) 공개됐습니다. <strong>최근에 업데이트했다면 해당하지 않을 가능성이 높고, 버전을 고정해 둔 서버가 문제입니다.</strong></p>
+<h2 id="_1">한눈에 보기</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>영향받는 버전</td>
+<td>1.9.0 이상 1.29.0 미만</td>
+</tr>
+<tr>
+<td>고친 버전</td>
+<td>1.29.0 (2026년 8월 27일 배포)</td>
+</tr>
+<tr>
+<td>현재 최신 버전</td>
+<td>2.9.0 (2026년 12월 30일 배포)</td>
+</tr>
+<tr>
+<td>심각도</td>
+<td>높음, CVSS 3.1 기준 8.8점</td>
+</tr>
+<tr>
+<td>실제 악용</td>
+<td>확인된 보고를 찾지 못했습니다</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_2">무슨 문제인가</h2>
+<p>모델 파일에는 여러 형식이 있습니다. 오래된 방식은 파일을 여는 것만으로 코드가 실행될 수 있어서, 숫자 데이터만 담는 세이프텐서스(safetensors) 형식이 안전한 대안으로 쓰입니다.</p>
+<p>이 라이브러리는 큰 모델이 여러 조각으로 나뉘어 있을 때 각 조각이 안전한 형식인지 이름으로 확인했습니다. 그 확인에 빈틈이 있어, 안전한 형식으로 보이게 꾸민 파일이 오래된 방식으로 열릴 수 있었습니다. 이용자는 안전한 형식만 쓴다고 믿은 채로 공격자의 코드를 실행하게 됩니다.</p>
+<h2 id="_3">누가 해당되나</h2>
+<p>취약점은 <code>load_torch_model()</code> 함수로 <strong>남이 올린 모델을 불러올 때</strong> 생깁니다. 라이브러리가 설치돼 있다는 것만으로 공격받지는 않습니다.</p>
+<p>널리 쓰이는 transformers, diffusers, accelerate, peft, timm, sentence-transformers의 최신 배포 파일을 확인해 보니 이 함수를 부르는 코드는 없었습니다. 직접 만든 코드나 다른 도구에서 쓰는지 살펴보면 됩니다. 예전 버전까지 확인한 것은 아닙니다.</p>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>개발자와 연구자</strong></p>
+<ol>
+<li><code>pip show huggingface_hub</code>로 버전을 확인합니다. 가상환경마다 버전이 다를 수 있습니다.</li>
+<li>1.9.0 이상 1.29.0 미만이면 1.29.0 이상으로 올립니다. 2.x로 올리면 다른 라이브러리와 맞지 않을 수 있으니 시험 환경에서 먼저 확인하세요.</li>
+<li>코드에서 <code>load_torch_model</code>을 검색합니다. 1.29.0에서도 <code>weights_only</code>의 기본값은 False이므로 True로 직접 적어 주는 편이 안전합니다. 2.9.0은 기본값이 True입니다.</li>
+<li>처음 보는 계정이 올린 모델은 회사 자료나 클라우드 키가 없는 격리된 환경에서 먼저 엽니다.</li>
+</ol>
+<p><strong>기업 담당자</strong></p>
+<ol>
+<li>도커 이미지, 주피터 서버, GPU 서버처럼 버전을 고정해 둔 곳을 먼저 찾습니다.</li>
+<li>모델을 내려받는 서버에 클라우드 관리자 키를 두지 않습니다.</li>
+<li>쓸 수 있는 모델 목록을 정하고, 검토한 시점의 버전(커밋)으로 고정해 내려받게 합니다.</li>
+<li>취약한 버전으로 출처가 불분명한 모델을 연 기록이 있다면 서버를 격리해 기록을 보존하고, 그 서버에 있던 키를 바꿉니다.</li>
+</ol>
+<p><strong>일반 이용자</strong></p>
+<ul>
+<li>웹이나 앱으로 인공지능 서비스를 쓰기만 한다면 직접 할 일은 없습니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>모델은 정상 사이트에서 암호화된 통신으로 내려오므로 IPS와 웹방화벽이 악성 모델을 가려내기는 어렵습니다.</li>
+<li>모델을 불러온 뒤의 움직임을 보는 쪽이 현실적입니다. GPU 서버가 평소에 가지 않던 외부 주소로 접속하거나 파이썬이 셸을 실행하면 경보를 내도록 하세요.</li>
+<li>GPU 서버가 접속할 수 있는 외부 주소를 모델 저장소와 패키지 저장소로 제한하면 피해를 줄일 수 있습니다.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>안전한 형식의 모델이라도 불러오는 도구가 오래됐다면 안심할 수 없습니다. huggingface_hub가 1.29.0 이상인지 확인하세요.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>CVE 공식 기록: <a href="https://www.cve.org/CVERecord?id=CVE-2026-163887" target="_blank" rel="noopener noreferrer">CVE-2026-163887</a></li>
+<li>허깅페이스: <a href="https://github.com/huggingface/huggingface_hub/releases/tag/v1.29.0" target="_blank" rel="noopener noreferrer">1.29.0 배포 안내</a></li>
+<li>파이썬 패키지 저장소: <a href="https://pypi.org/project/huggingface_hub/#history" target="_blank" rel="noopener noreferrer">huggingface_hub 배포 기록</a></li>
+<li>스트릭스(Strix): <a href="https://www.strix.ai/cve/CVE-2026-163887" target="_blank" rel="noopener noreferrer">취약점 정리</a></li>
+</ul>
+<p>허깅페이스의 배포 안내 화면은 열지 못했습니다. 버전과 기본값은 공식 기록과 실제 배포 파일로 확인했습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>서울대 구글 메일 명단 유출, 자유전공학부 학생 정보도 2년 가까이 공개돼 있었습니다</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-snu-google-mail-vendor-hack/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-snu-google-mail-vendor-hack/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>서울대</category><category>구글메일</category><category>자유전공학부</category><category>깃허브</category><category>에쓰비씨테크놀러지</category><category>개인정보유출</category><category>대학해킹</category><category>피싱주의</category><category>2단계인증</category><category>위탁업체보안</category><category>구글워크스페이스</category><category>정보보안</category>
+    <description>서울대학교에서 구글 이메일을 쓰는 구성원의 이름과 이메일 주소, 소속이 유출됐습니다. 구글이 해킹된 것은 아닙니다. 이메일 서비스를 관리하는 외부 업체 에쓰비씨테크놀러지에서 침해 사고가 났습니다. 이와 별개로 자유전공학부 학생 1,974명의 정보가 외부 사이트에 약…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 2일 오전 5시 21분 (한국시간)</p>
+<p>보완(1월 2일): 메일 명단이 유출된 경로와 자유전공학부 학생 1,974명의 정보 노출을 추가했습니다.</p>
+<p>서울대학교에서 구글 이메일을 쓰는 구성원의 이름과 이메일 주소, 소속이 유출됐습니다. 구글이 해킹된 것은 아닙니다. 이메일 서비스를 관리하는 외부 업체 에쓰비씨테크놀러지에서 침해 사고가 났습니다. 이와 별개로 자유전공학부 학생 1,974명의 정보가 외부 사이트에 약 23개월 동안 공개돼 있던 사실도 알려졌습니다. <strong>메일 비밀번호는 유출되지 않은 것으로 알려졌습니다.</strong></p>
+<h2 id="1">사고 1. 구글 메일 이용자 명단 유출</h2>
+<ul>
+<li><strong>유출 시점:</strong> 2026년 12월 30일 오후. 오후 3시 11분께라는 보도와, 낮 12시 1분부터 오후 4시 44분까지 접근이 이어졌다는 보도가 있습니다.</li>
+<li><strong>경로:</strong> 공격자가 유지보수 업체의 관리 연동 정보를 악용해 서울대의 구글 워크스페이스 관리 시스템에 들어갔고, 전체 사용자 목록 파일을 빼냈습니다.</li>
+<li><strong>유출된 정보:</strong> 이름, 이메일 주소, 소속, 학생과 교직원 구분</li>
+<li><strong>학교의 조치:</strong> 업체의 연동 권한을 거두고 공격자 IP와 유출 경로를 막고, 업체 시스템의 보안을 점검했습니다.</li>
+</ul>
+<p>데일리시큐는 서울대가 12월 31일 오후 1시 33분에 긴급 공지를 냈다고 전했습니다. 메일 본문과 첨부파일은 공지된 유출 항목에 없습니다.</p>
+<h2 id="2">사고 2. 자유전공학부 학생 정보 노출</h2>
+<ul>
+<li><strong>기간:</strong> 2025년 1월 24일부터 2026년 12월 17일까지 약 23개월</li>
+<li><strong>대상:</strong> 학생 1,974명. 2009년부터 2022년 사이에 입학해 2023년 4월까지 전공을 고른 학생들로 보도됐습니다.</li>
+<li><strong>노출된 정보:</strong> 이름, 학번, 전공 선택 내역, 휴학 사유와 관련된 정보</li>
+<li><strong>원인:</strong> 해킹이 아니라 학생 지도를 맡았던 전 교수가 자료를 개발자용 공유 사이트 깃허브(GitHub)에 공개 상태로 올린 것으로 보도됐습니다.</li>
+<li><strong>먼저 있었던 경고:</strong> 2026년 3월에도 같은 사람의 다른 저장소에서 졸업생 1,200명 이상의 자료가 발견됐습니다. 학교가 비공개로 바꾸게 했지만 이번 자료는 그 뒤로도 9개월 동안 공개돼 있었습니다.</li>
+</ul>
+<p>두 사고는 원인이 다릅니다. 앞의 것은 외부 업체를 거친 침입이고, 뒤의 것은 내부 자료의 관리 실수입니다. 누가 이 자료를 내려받았는지는 알려지지 않았습니다.</p>
+<h2 id="_1">아직 모르는 것</h2>
+<ul>
+<li>메일 명단이 유출된 인원</li>
+<li>업체에 침입한 방법</li>
+<li>같은 업체에 맡긴 다른 학교나 기관도 영향을 받았는지</li>
+</ul>
+<h2 id="_2">최근 대학에서 이어진 사고</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>대학</th>
+<th>시점</th>
+<th>알려진 유출 정보</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>서울대 중앙도서관</td>
+<td>11월 20일</td>
+<td>아이디, 이름, 학번, 휴대전화, 주소 등</td>
+</tr>
+<tr>
+<td>경희대</td>
+<td>12월 11일</td>
+<td>주민등록번호, 암호화된 비밀번호 등</td>
+</tr>
+<tr>
+<td>연세대</td>
+<td>12월 24일</td>
+<td>주민등록번호, 계좌번호, 병역 정보 등</td>
+</tr>
+</tbody>
+</table></div>
+<p>서울대 구성원은 한 달여 사이에 두 번째입니다. 11월에 유출된 학번, 휴대전화와 이번의 소속, 이메일이 합쳐지면 더 그럴듯한 사칭이 가능해집니다. 교육부는 12월 25일 전국 380여 개 대학에 해외 IP의 시스템 접속을 제한하라고 권고했습니다.</p>
+<h2 id="_3">대상별 할 일</h2>
+<p><strong>서울대 학생과 교직원</strong></p>
+<ol>
+<li>구글 계정의 2단계 인증을 켭니다. 학교도 권고한 조치입니다.</li>
+<li>교수, 학회, 행정실, 금융기관을 내세운 메일을 조심하세요. 내 이름과 학과를 정확히 적었더라도 진짜라는 증거가 아닙니다.</li>
+<li>메일의 링크로 로그인하지 마세요. 주소를 직접 입력해 들어갑니다.</li>
+<li>장학금, 계정 확인, 논문 심사를 이유로 로그인이나 파일 실행을 요구하면 보낸 사람에게 다른 방법으로 확인합니다.</li>
+<li>2단계 인증 번호는 누구에게도 알려 주지 마세요.</li>
+<li>자유전공학부 학생과 졸업생은 학교가 보낸 통지가 있는지 확인합니다. 휴학 사유처럼 민감한 내용을 들먹이는 연락에는 답하지 말고 학교에 알리세요.</li>
+</ol>
+<p><strong>같은 방식으로 메일을 맡긴 학교와 기업</strong></p>
+<ol>
+<li>유지보수 업체에 우리 기관의 자료가 영향을 받았는지 확인합니다.</li>
+<li>업체가 가진 관리자 권한을 목록으로 만들고, 꼭 필요한 권한만 남깁니다. 사용자 명단을 내려받는 권한부터 보세요.</li>
+<li>구글 관리 화면의 감사 기록에서 명단 조회와 내려받기, 새로 연결된 앱을 확인합니다.</li>
+<li>업체 서버에 우리 구성원 명단이 저장돼 있다면 왜 필요한지 묻고, 필요 없으면 지우게 합니다.</li>
+</ol>
+<p><strong>자료를 다루는 교직원과 개발자</strong></p>
+<ul>
+<li>깃허브에 올린 저장소가 공개 상태인지 지금 확인하세요. 명단이나 엑셀 파일을 올린 적이 있다면 파일만 지워서는 안 됩니다. 변경 이력에 남으므로 저장소를 비공개로 돌리고 이력까지 정리한 뒤 기관에 알려야 합니다.</li>
+<li>퇴직하거나 보직이 바뀌면 개인 계정에 남은 업무 자료를 지우는 절차를 둡니다.</li>
+<li>구글 워크스페이스와 연동할 때는 읽기 전용이나 필요한 범위만 허용하세요. 연동용 키는 서버에 평문으로 두지 말고 주기적으로 바꿉니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>학교나 회사의 앞단 장비로는 외부 업체에서 난 침입을 볼 수 없습니다. 클라우드 서비스의 감사 기록을 모아 보는 것이 먼저입니다.</li>
+<li>업체의 관리 접속은 정해진 IP와 추가 인증을 거치게 하고, 그 밖의 위치에서 들어오면 경보를 내세요.</li>
+<li>공개된 깃허브 자료는 보안 장비로 막을 수 없습니다. 기관 이름과 내부 문서 양식으로 공개 저장소를 정기적으로 검색해 보는 편이 빠릅니다.</li>
+<li>해외 IP 차단은 쉽게 적용할 수 있지만 국내 서버를 거친 공격은 막지 못합니다. 유학생과 해외 연구자의 접속도 막힐 수 있으니 예외 절차를 함께 준비하세요.</li>
+<li>메일 보안 장비가 있다면 학교 이름을 흉내 낸 외부 도메인 메일을 당분간 더 엄격하게 거르도록 조정할 만합니다.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>서울대 구성원은 사칭 메일에 대비해 2단계 인증을 켜고, 자료를 다루는 사람은 깃허브 저장소가 공개 상태인지부터 확인하세요.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210646" target="_blank" rel="noopener noreferrer">유지보수 업체 해킹 여파</a></li>
+<li>헤럴드경제: <a href="https://biz.heraldcorp.com/article/10985945" target="_blank" rel="noopener noreferrer">서울대와 다른 대학의 사고</a></li>
+<li>서울신문: <a href="https://seoul.co.kr/news/society/2027/01/01/20270101500077" target="_blank" rel="noopener noreferrer">메일 명단 유출 경로와 학생 정보 노출(1월 1일)</a></li>
+<li>뉴스1: <a href="https://news1.kr/society/incident-accident/6405437" target="_blank" rel="noopener noreferrer">자유전공학부 1,974명 정보 노출(1월 1일)</a></li>
+<li>파이낸셜뉴스: <a href="https://www.fnnews.com/news/202701011952575166" target="_blank" rel="noopener noreferrer">3월의 경고와 이번 노출(1월 1일)</a></li>
+<li>센머니: <a href="https://www.senmoney.co.kr/news/100763" target="_blank" rel="noopener noreferrer">메일 사고의 접근 시간대(1월 1일)</a></li>
+<li>서울경제: <a href="https://m.sedaily.com/article/20133395" target="_blank" rel="noopener noreferrer">서울대 이메일 개인정보 유출</a></li>
+</ul>
+<p>서울대의 공지 원문은 직접 열지 못해 보도로 확인했습니다. 공지 날짜는 보도마다 12월 31일과 1월 1일로 다릅니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>취약점 스캐너 Nuclei 인증정보 탈취 코드 사고, 본체를 v3.12.0으로 올려야 합니다</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-nuclei-template-v10-5-6-credential-theft/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-nuclei-template-v10-5-6-credential-theft/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>Nuclei</category><category>뉴클리</category><category>ProjectDiscovery</category><category>취약점스캐너</category><category>공급망공격</category><category>깃허브액션</category><category>AI에이전트</category><category>모의해킹</category><category>인증정보</category><category>정보보안</category>
+    <description>공개 취약점 스캐너 뉴클리(Nuclei)의 공식 점검 규칙 모음(nuclei-templates)에 인증정보를 빼내는 코드가 들어간 채 배포됐습니다. 문제 버전은 v10.5.6이며 한국시간 1월 1일 오후 1시 44분에 나와 약 1시간 반 뒤 삭제됐습니다. 제작사…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 2일 오전 4시 21분 (한국시간)</p>
+<p>보완(1월 2일): 유출된 서명 키를 더는 믿지 않는 본체 v3.12.0과 새로 서명한 규칙 v10.5.7이 나왔습니다. 공격이 시작된 원인도 추가했습니다.</p>
+<p>공개 취약점 스캐너 뉴클리(Nuclei)의 공식 점검 규칙 모음(nuclei-templates)에 인증정보를 빼내는 코드가 들어간 채 배포됐습니다. 문제 버전은 <strong>v10.5.6</strong>이며 한국시간 1월 1일 오후 1시 44분에 나와 약 1시간 반 뒤 삭제됐습니다. 제작사 프로젝트디스커버리(ProjectDiscovery)는 자사 보안 AI 에이전트를 이용한 내부 모의해킹이 범위를 벗어난 결과라고 설명했습니다.</p>
+<h2 id="_1">무슨 일인가</h2>
+<ul>
+<li>새로 만든 계정이 보낸 변경 요청이 자동화 작업에서 실행됐고, 저장소에 쓸 수 있는 토큰이 공개 로그에 찍혔습니다.</li>
+<li>이 토큰으로 점검 규칙 7개가 추가됐고, 공식 서명까지 붙어 v10.5.6으로 배포됐습니다.</li>
+<li>깃허브 자동화에서 쓰는 nuclei-action의 v3 경로도 오후 2시 25분부터 3시 48분까지 변경된 상태였습니다.</li>
+<li>문제가 된 규칙과 버전은 삭제됐습니다. 규칙에 서명하는 키도 공개 로그에 노출됐습니다.</li>
+<li>원인은 밖에서 들어온 변경 요청을 처리하던 자동화 작업이었습니다. 파일 이름을 잘못 나누는 바람에, 요청에 담긴 스크립트가 회사의 것을 덮어쓰고 비밀값이 있는 환경에서 실행됐습니다. 제작사는 이 작업을 아예 없앴습니다.</li>
+</ul>
+<p>제작사의 설명을 외부에서 따로 확인한 자료는 아직 없습니다. 모의해킹이었더라도 사용자에게 필요한 조치는 같습니다.</p>
+<h2 id="_2">새로 나온 안전한 버전</h2>
+<ul>
+<li><strong>뉴클리 본체 v3.12.0:</strong> 유출된 옛 서명 키를 믿지 않습니다. 반대로 <strong>v3.11.1 이하는 옛 키로 서명된 규칙을 여전히 공식 규칙으로 받아들입니다.</strong> 규칙만 정리하고 본체를 그대로 두면 안 되는 이유입니다.</li>
+<li><strong>점검 규칙 v10.5.7:</strong> 새 키로 다시 서명한 배포본입니다. 이 버전에 문제의 code/probes 폴더가 없는 것을 저장소에서 확인했습니다.</li>
+<li>새 본체는 v10.5.5까지의 기존 공식 규칙도 목록으로 확인해 받아들이고, 사용자가 자기 키로 서명한 규칙은 전처럼 쓸 수 있습니다.</li>
+</ul>
+<h2 id="_3">나는 해당되나</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>사용 방식</th>
+<th>위험</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v10.5.6을 받아 코드 실행 옵션(-code)까지 켜고 점검함</td>
+<td>높음, 그 컴퓨터의 인증정보 교체</td>
+</tr>
+<tr>
+<td>v10.5.6을 받았지만 코드 실행 옵션은 쓰지 않음</td>
+<td>탈취 코드가 실행되지 않음, 규칙은 삭제</td>
+</tr>
+<tr>
+<td>깃허브에서 nuclei-action@v3을 위 시간대에 실행함</td>
+<td>높음, 그 작업이 읽을 수 있던 비밀값 교체</td>
+</tr>
+<tr>
+<td>v10.5.5 이하만 사용</td>
+<td>이번 배포본에는 해당 없음, 본체는 v3.12.0으로</td>
+</tr>
+</tbody>
+</table></div>
+<p>탈취 코드는 환경 변수, 구글 클라우드 로그인 파일, 쿠버네티스 토큰, 클라우드 서버의 임시 인증정보를 모으도록 만들어졌습니다. 모은 정보가 스캔 결과 파일에도 남을 수 있습니다.</p>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>보안 담당자와 점검 업체</strong></p>
+<ol>
+<li>nuclei -version과 nuclei -tv 명령으로 본체와 규칙 버전을 각각 확인합니다.</li>
+<li>nuclei -update로 본체를 v3.12.0 이상으로 먼저 올리고, 규칙을 v10.5.7 이상으로 받습니다. 설정과 저장 폴더 위치가 바뀌었다는 안내가 있으니 자동화 스크립트에 적힌 경로를 확인하세요.</li>
+<li>규칙 폴더에 code/probes 폴더가 남아 있으면 지웁니다. 도커 이미지와 빌드 캐시에 남은 사본도 함께 확인합니다.</li>
+<li>해당 버전을 코드 실행 옵션과 함께 돌렸다면 그 컴퓨터에서 읽을 수 있던 키와 토큰을 모두 교체합니다.</li>
+<li>그때 만든 결과 보고서에 인증정보가 들어 있을 수 있으니 고객에게 보내기 전에 확인합니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ol>
+<li>자동화 파일에서 nuclei-action을 @v3처럼 바뀔 수 있는 이름 대신 커밋 번호로 고정합니다.</li>
+<li>위 시간대에 실행된 작업이 있으면 실행 기록 번호와 시각을 적어 두고, 비밀값을 교체한 뒤 로그를 지웁니다.</li>
+<li>외부인이 보낸 변경 요청이 비밀값이나 쓰기 권한을 가진 작업에서 실행되지 않게 합니다.</li>
+</ol>
+<p><strong>기업</strong></p>
+<ul>
+<li>외부 점검 업체가 뉴클리를 쓰는지 묻고, 1월 1일 이후 우리 환경에서 점검한 기록이 있는지 확인합니다.</li>
+</ul>
+<p><strong>일반인</strong></p>
+<ul>
+<li>따로 할 일은 없습니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>스캐너는 내부망 깊숙한 곳까지 접근하도록 허용하는 경우가 많습니다. 웹방화벽과 IPS의 예외 목록에도 들어 있어 이상 행동을 놓치기 쉽습니다.</li>
+<li>스캐너 서버가 밖으로 나가는 통신은 점검 대상과 업데이트 주소로 제한하세요. 이번 코드가 사용한 oast.pro 계열 주소는 정상 점검에도 쓰이므로, 차단 전에 점검 일정과 맞춰 봐야 합니다.</li>
+<li>규칙이나 시그니처는 공식 서명이 있어도 바로 운영에 넣지 말고, 시험 환경에서 하루라도 돌려 본 뒤 반영하는 절차가 필요합니다.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>뉴클리 본체를 v3.12.0 이상으로 올리고 규칙은 v10.5.7 이상을 받으세요. v10.5.6을 코드 실행 옵션과 함께 썼다면 그 컴퓨터의 인증정보도 바꿔야 합니다.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>더해커뉴스(The Hacker News): <a href="https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html" target="_blank" rel="noopener noreferrer">제작사 설명과 사고 정리(1월 1일)</a></li>
+<li>프로젝트디스커버리(ProjectDiscovery): <a href="https://github.com/projectdiscovery/nuclei/releases/tag/v3.12.0" target="_blank" rel="noopener noreferrer">뉴클리 v3.12.0</a>, <a href="https://github.com/projectdiscovery/nuclei-templates/pull/19028" target="_blank" rel="noopener noreferrer">규칙 서명 키 교체</a></li>
+<li>수랏(Sulat): <a href="https://news.sulat.com/2027/01/02/nuclei-templates-incident/" target="_blank" rel="noopener noreferrer">원인과 복구 정리(1월 2일)</a></li>
+<li>스텝시큐리티(StepSecurity): <a href="https://stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing" target="_blank" rel="noopener noreferrer">시간대별 분석</a></li>
+<li>세이프뎁(SafeDep): <a href="https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates" target="_blank" rel="noopener noreferrer">영향 조건과 조치 방법</a></li>
+</ul>
+<p>새 버전과 서명 키 교체, 원인 설명은 제작사 저장소의 변경 기록에서 직접 확인했습니다. 외부인이 키를 손에 넣었는지와 제작사의 유료 클라우드 서비스에 영향이 있었는지는 아직 알려지지 않았습니다. 제작사의 소셜미디어 글은 열지 못해 보도를 근거로 했습니다.</p>]]></content:encoded>
+  </item>
   <item>
     <title>경기도 장애인기회소득 참여자 개인정보 유출, 통장 사본과 상담 내용도 포함</title>
     <link>https://daiskim.github.io/posts/2027-01-01-gyeonggi-disabled-opportunity-income-leak/</link>
@@ -270,90 +729,6 @@
 <li>Our Cloud Network: <a href="https://ourcloudnetwork.com/foxit-breach-exposed-microsoft-entra-id-client-secrets/" target="_blank" rel="noopener noreferrer">엔트라 점검 순서</a></li>
 </ul>
 <p>새 소식은 폭싯의 <a href="https://www.foxit.com/support/security-bulletins/" target="_blank" rel="noopener noreferrer">보안 게시판</a>에서 확인할 수 있습니다.</p>]]></content:encoded>
-  </item>
-  <item>
-    <title>취약점 스캐너 Nuclei 템플릿 v10.5.6에 인증정보 탈취 코드, 쓰고 있다면 버전부터 확인</title>
-    <link>https://daiskim.github.io/posts/2027-01-01-nuclei-template-v10-5-6-credential-theft/</link>
-    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-nuclei-template-v10-5-6-credential-theft/</guid>
-    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
-    <category>보안</category><category>보안뉴스</category><category>Nuclei</category><category>뉴클리</category><category>ProjectDiscovery</category><category>취약점스캐너</category><category>공급망공격</category><category>깃허브액션</category><category>AI에이전트</category><category>모의해킹</category><category>인증정보</category><category>정보보안</category>
-    <description>공개 취약점 스캐너 뉴클리(Nuclei)의 공식 점검 규칙 모음(nuclei-templates)에 인증정보를 빼내는 코드가 들어간 채 배포됐습니다. 문제 버전은 v10.5.6이며 한국시간 1월 1일 오후 1시 44분에 나와 약 1시간 반 뒤 삭제됐습니다. 제작사…</description>
-    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오후 9시 22분 (한국시간)</p>
-<p>공개 취약점 스캐너 뉴클리(Nuclei)의 공식 점검 규칙 모음(nuclei-templates)에 인증정보를 빼내는 코드가 들어간 채 배포됐습니다. 문제 버전은 <strong>v10.5.6</strong>이며 한국시간 1월 1일 오후 1시 44분에 나와 약 1시간 반 뒤 삭제됐습니다. 제작사 프로젝트디스커버리(ProjectDiscovery)는 자사 보안 AI 에이전트를 이용한 내부 모의해킹이 범위를 벗어난 결과라고 설명했습니다.</p>
-<h2 id="_1">무슨 일인가</h2>
-<ul>
-<li>새로 만든 계정이 보낸 변경 요청이 자동화 작업에서 실행됐고, 저장소에 쓸 수 있는 토큰이 공개 로그에 찍혔습니다.</li>
-<li>이 토큰으로 점검 규칙 7개가 추가됐고, 공식 서명까지 붙어 v10.5.6으로 배포됐습니다.</li>
-<li>깃허브 자동화에서 쓰는 nuclei-action의 v3 경로도 오후 2시 25분부터 3시 48분까지 변경된 상태였습니다.</li>
-<li>문제가 된 규칙과 버전은 삭제됐습니다. 분석 업체 스텝시큐리티(StepSecurity)는 규칙에 서명하는 키도 공개 로그에 노출됐다고 밝혔습니다.</li>
-</ul>
-<p>제작사의 설명을 외부에서 따로 확인한 자료는 아직 없습니다. 모의해킹이었더라도 사용자에게 필요한 조치는 같습니다.</p>
-<h2 id="_2">나는 해당되나</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>사용 방식</th>
-<th>위험</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>v10.5.6을 받아 코드 실행 옵션(-code)까지 켜고 점검함</td>
-<td>높음, 그 컴퓨터의 인증정보 교체</td>
-</tr>
-<tr>
-<td>v10.5.6을 받았지만 코드 실행 옵션은 쓰지 않음</td>
-<td>탈취 코드가 실행되지 않음, 규칙은 삭제</td>
-</tr>
-<tr>
-<td>깃허브에서 nuclei-action@v3을 위 시간대에 실행함</td>
-<td>높음, 그 작업이 읽을 수 있던 비밀값 교체</td>
-</tr>
-<tr>
-<td>v10.5.5 이하만 사용</td>
-<td>이번 배포본에는 해당 없음</td>
-</tr>
-</tbody>
-</table></div>
-<p>탈취 코드는 환경 변수, 구글 클라우드 로그인 파일, 쿠버네티스 토큰, 클라우드 서버의 임시 인증정보를 모으도록 만들어졌습니다. 모은 정보가 스캔 결과 파일에도 남을 수 있습니다.</p>
-<h2 id="_3">대상별 할 일</h2>
-<p><strong>보안 담당자와 점검 업체</strong></p>
-<ol>
-<li>nuclei -tv 명령으로 설치된 규칙 버전을 확인합니다.</li>
-<li>v10.5.6이면 규칙 폴더에서 code/probes 폴더를 지우거나 v10.5.5로 돌아갑니다. 정리가 끝날 때까지 자동 업데이트를 끄는 옵션(-duc)을 쓰고 코드 실행 옵션은 쓰지 않습니다.</li>
-<li>해당 버전을 코드 실행 옵션과 함께 돌렸다면 그 컴퓨터에서 읽을 수 있던 키와 토큰을 모두 교체합니다.</li>
-<li>그때 만든 결과 보고서에 인증정보가 들어 있을 수 있으니 고객에게 보내기 전에 확인합니다.</li>
-</ol>
-<p><strong>개발자</strong></p>
-<ol>
-<li>자동화 파일에서 nuclei-action을 @v3처럼 바뀔 수 있는 이름 대신 커밋 번호로 고정합니다.</li>
-<li>위 시간대에 실행된 작업이 있으면 실행 기록 번호와 시각을 적어 두고, 비밀값을 교체한 뒤 로그를 지웁니다.</li>
-<li>외부인이 보낸 변경 요청이 비밀값이나 쓰기 권한을 가진 작업에서 실행되지 않게 합니다.</li>
-</ol>
-<p><strong>기업</strong></p>
-<ul>
-<li>외부 점검 업체가 뉴클리를 쓰는지 묻고, 1월 1일 이후 우리 환경에서 점검한 기록이 있는지 확인합니다.</li>
-</ul>
-<p><strong>일반인</strong></p>
-<ul>
-<li>따로 할 일은 없습니다.</li>
-</ul>
-<h2 id="ips">IPS와 웹방화벽 관점</h2>
-<p>아래는 일반적인 의견입니다.</p>
-<ul>
-<li>스캐너는 내부망 깊숙한 곳까지 접근하도록 허용하는 경우가 많습니다. 웹방화벽과 IPS의 예외 목록에도 들어 있어 이상 행동을 놓치기 쉽습니다.</li>
-<li>스캐너 서버가 밖으로 나가는 통신은 점검 대상과 업데이트 주소로 제한하세요. 이번 코드가 사용한 oast.pro 계열 주소는 정상 점검에도 쓰이므로, 차단 전에 점검 일정과 맞춰 봐야 합니다.</li>
-<li>규칙이나 시그니처는 공식 서명이 있어도 바로 운영에 넣지 말고, 시험 환경에서 하루라도 돌려 본 뒤 반영하는 절차가 필요합니다.</li>
-</ul>
-<h2 id="_4">한 줄 정리</h2>
-<p>뉴클리를 쓴다면 규칙 버전이 v10.5.6인지 먼저 확인하고, 코드 실행 옵션까지 썼다면 그 컴퓨터의 인증정보를 바꾸세요.</p>
-<h2 id="_5">출처</h2>
-<ul>
-<li>더해커뉴스(The Hacker News): <a href="https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html" target="_blank" rel="noopener noreferrer">제작사 설명과 사고 정리(1월 1일)</a></li>
-<li>스텝시큐리티(StepSecurity): <a href="https://stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing" target="_blank" rel="noopener noreferrer">시간대별 분석</a></li>
-<li>세이프뎁(SafeDep): <a href="https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates" target="_blank" rel="noopener noreferrer">영향 조건과 조치 방법</a></li>
-</ul>
-<p>기준일 현재 진행 중인 사고입니다. 깃허브 저장소의 태그 목록에서 v10.5.6이 없고 v10.5.5가 최신인 것을 직접 확인했습니다. 제작사의 소셜미디어 글은 열지 못해 보도를 근거로 했습니다.</p>]]></content:encoded>
   </item>
   <item>
     <title>2027년 1월 1일부터 달라진 정보보호 제도, 우리 회사도 공시 대상일까</title>
@@ -964,95 +1339,6 @@
 <li>더해커뉴스(The Hacker News): <a href="https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html" target="_blank" rel="noopener noreferrer">주간 보안 소식 모음</a></li>
 <li>TecAdmin: <a href="https://tecadmin.net/openssh-10-7-released/" target="_blank" rel="noopener noreferrer">관리자가 확인할 변경</a></li>
 </ul>]]></content:encoded>
-  </item>
-  <item>
-    <title>서울대 구글 메일 이용자 정보 유출, 유지보수 업체 에쓰비씨테크놀러지가 해킹됐습니다</title>
-    <link>https://daiskim.github.io/posts/2027-01-01-snu-google-mail-vendor-hack/</link>
-    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-snu-google-mail-vendor-hack/</guid>
-    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
-    <category>보안</category><category>보안뉴스</category><category>서울대</category><category>구글메일</category><category>에쓰비씨테크놀러지</category><category>개인정보유출</category><category>대학해킹</category><category>피싱주의</category><category>2단계인증</category><category>위탁업체보안</category><category>구글워크스페이스</category><category>정보보안</category>
-    <description>서울대학교에서 구글 이메일을 쓰는 구성원의 이름과 이메일 주소, 소속이 유출됐습니다. 구글이 해킹된 것은 아닙니다. 이메일 서비스를 관리하는 외부 업체 에쓰비씨테크놀러지에서 침해 사고가 났습니다. 메일 비밀번호는 유출되지 않은 것으로 알려졌습니다.</description>
-    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오후 12시 21분 (한국시간)</p>
-<p>서울대학교에서 구글 이메일을 쓰는 구성원의 이름과 이메일 주소, 소속이 유출됐습니다. 구글이 해킹된 것은 아닙니다. 이메일 서비스를 관리하는 외부 업체 에쓰비씨테크놀러지에서 침해 사고가 났습니다. <strong>메일 비밀번호는 유출되지 않은 것으로 알려졌습니다.</strong></p>
-<h2 id="_1">무슨 일인가</h2>
-<ul>
-<li><strong>유출 시점:</strong> 2026년 12월 30일 오후 3시 11분께</li>
-<li><strong>원인:</strong> 이메일 서비스 유지보수 업체의 침해 사고</li>
-<li><strong>유출된 정보:</strong> 이름, 이메일 주소, 소속, 학생과 교직원 구분</li>
-<li><strong>학교의 조치:</strong> 공격자 IP와 유출 경로를 막고, 업체 시스템의 보안을 점검했습니다.</li>
-</ul>
-<p>데일리시큐는 서울대가 12월 31일 오후 1시 33분에 긴급 공지를 냈다고 전했습니다. 메일 본문과 첨부파일은 공지된 유출 항목에 없습니다.</p>
-<h2 id="_2">아직 모르는 것</h2>
-<ul>
-<li>유출된 인원</li>
-<li>업체에 침입한 방법</li>
-<li>같은 업체에 맡긴 다른 학교나 기관도 영향을 받았는지</li>
-</ul>
-<h2 id="_3">최근 대학에서 이어진 사고</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>대학</th>
-<th>시점</th>
-<th>알려진 유출 정보</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>서울대 중앙도서관</td>
-<td>11월 20일</td>
-<td>아이디, 이름, 학번, 휴대전화, 주소 등</td>
-</tr>
-<tr>
-<td>경희대</td>
-<td>12월 11일</td>
-<td>주민등록번호, 암호화된 비밀번호 등</td>
-</tr>
-<tr>
-<td>연세대</td>
-<td>12월 24일</td>
-<td>주민등록번호, 계좌번호, 병역 정보 등</td>
-</tr>
-</tbody>
-</table></div>
-<p>서울대 구성원은 한 달여 사이에 두 번째입니다. 11월에 유출된 학번, 휴대전화와 이번의 소속, 이메일이 합쳐지면 더 그럴듯한 사칭이 가능해집니다. 교육부는 12월 25일 전국 380여 개 대학에 해외 IP의 시스템 접속을 제한하라고 권고했습니다.</p>
-<h2 id="_4">대상별 할 일</h2>
-<p><strong>서울대 학생과 교직원</strong></p>
-<ol>
-<li>구글 계정의 2단계 인증을 켭니다. 학교도 권고한 조치입니다.</li>
-<li>교수, 학회, 행정실, 금융기관을 내세운 메일을 조심하세요. 내 이름과 학과를 정확히 적었더라도 진짜라는 증거가 아닙니다.</li>
-<li>메일의 링크로 로그인하지 마세요. 주소를 직접 입력해 들어갑니다.</li>
-<li>장학금, 계정 확인, 논문 심사를 이유로 로그인이나 파일 실행을 요구하면 보낸 사람에게 다른 방법으로 확인합니다.</li>
-<li>2단계 인증 번호는 누구에게도 알려 주지 마세요.</li>
-</ol>
-<p><strong>같은 방식으로 메일을 맡긴 학교와 기업</strong></p>
-<ol>
-<li>유지보수 업체에 우리 기관의 자료가 영향을 받았는지 확인합니다.</li>
-<li>업체가 가진 관리자 권한을 목록으로 만들고, 꼭 필요한 권한만 남깁니다. 사용자 명단을 내려받는 권한부터 보세요.</li>
-<li>구글 관리 화면의 감사 기록에서 명단 조회와 내려받기, 새로 연결된 앱을 확인합니다.</li>
-<li>업체 서버에 우리 구성원 명단이 저장돼 있다면 왜 필요한지 묻고, 필요 없으면 지우게 합니다.</li>
-</ol>
-<p><strong>개발자</strong></p>
-<ul>
-<li>구글 워크스페이스와 연동할 때는 읽기 전용이나 필요한 범위만 허용하세요. 연동용 키는 서버에 평문으로 두지 말고 주기적으로 바꿉니다.</li>
-</ul>
-<h2 id="ips">IPS와 웹방화벽 관점</h2>
-<p>아래는 일반적인 의견입니다.</p>
-<ul>
-<li>학교나 회사의 앞단 장비로는 외부 업체에서 난 침입을 볼 수 없습니다. 클라우드 서비스의 감사 기록을 모아 보는 것이 먼저입니다.</li>
-<li>업체의 관리 접속은 정해진 IP와 추가 인증을 거치게 하고, 그 밖의 위치에서 들어오면 경보를 내세요.</li>
-<li>해외 IP 차단은 쉽게 적용할 수 있지만 국내 서버를 거친 공격은 막지 못합니다. 유학생과 해외 연구자의 접속도 막힐 수 있으니 예외 절차를 함께 준비하세요.</li>
-<li>메일 보안 장비가 있다면 학교 이름을 흉내 낸 외부 도메인 메일을 당분간 더 엄격하게 거르도록 조정할 만합니다.</li>
-</ul>
-<h2 id="_5">한 줄 정리</h2>
-<p>메일 비밀번호는 유출되지 않았다고 알려졌지만, 이름과 소속을 아는 사칭 메일에 대비해 2단계 인증부터 켜세요.</p>
-<h2 id="_6">출처</h2>
-<ul>
-<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210646" target="_blank" rel="noopener noreferrer">유지보수 업체 해킹 여파</a></li>
-<li>헤럴드경제: <a href="https://biz.heraldcorp.com/article/10985945" target="_blank" rel="noopener noreferrer">서울대와 다른 대학의 사고</a></li>
-<li>서울경제: <a href="https://m.sedaily.com/article/20133395" target="_blank" rel="noopener noreferrer">서울대 이메일 개인정보 유출</a></li>
-</ul>
-<p>서울대의 공지 원문은 직접 열지 못해 보도로 확인했습니다. 공지 날짜는 보도마다 12월 31일과 1월 1일로 다릅니다.</p>]]></content:encoded>
   </item>
   <item>
     <title>파르나스호텔 유출 항목 확대, 객실 예약과 결제·환불 내역도 포함됐습니다</title>
