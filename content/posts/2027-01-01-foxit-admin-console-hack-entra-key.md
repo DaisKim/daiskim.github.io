@@ -20,7 +20,7 @@ tags:
 excerpt: PDF 프로그램으로 알려진 폭싯(Foxit)의 기업용 관리 콘솔(Admin Console)이 해킹됐습니다. 공격자는 고객사가 로그인과
   직원 목록 연동을 위해 등록해 둔 인증정보를 가져갔습니다. 이 정보로 여러 회사의 마이크로소프트 엔트라 ID(Microsoft…
 source:
-  drive_path: 02_발행 대기/2027-01-01_폭싯-Foxit-관리콘솔-해킹-Entra-비밀키.md
+  drive_path: 03_발행 완료/2027-01-01_폭싯-Foxit-관리콘솔-해킹-Entra-비밀키.md
   drive_id: 1o3NQOcnhWJGTV_PhwoXu0i9QsxFix6ls
   file: 2027-01-01_폭싯-Foxit-관리콘솔-해킹-Entra-비밀키.md
 ---

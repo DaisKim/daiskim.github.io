@@ -20,7 +20,7 @@ tags:
 excerpt: 공개 취약점 스캐너 뉴클리(Nuclei)의 공식 점검 규칙 모음(nuclei-templates)에 인증정보를 빼내는 코드가 들어간
   채 배포됐습니다. 문제 버전은 v10.5.6이며 한국시간 1월 1일 오후 1시 44분에 나와 약 1시간 반 뒤 삭제됐습니다. 제작사…
 source:
-  drive_path: 02_발행 대기/2027-01-01_Nuclei-템플릿-v10.5.6-인증정보-탈취-코드.md
+  drive_path: 03_발행 완료/2027-01-01_Nuclei-템플릿-v10.5.6-인증정보-탈취-코드.md
   drive_id: 1p1lQOfH_RcbxrqFjRAsaJGvL5JhaJUzX
   file: 2027-01-01_Nuclei-템플릿-v10.5.6-인증정보-탈취-코드.md
 ---
