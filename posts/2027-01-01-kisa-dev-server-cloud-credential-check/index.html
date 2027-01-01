@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-view="list">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EU8jTkCPPRSGf2YhHaOmTQ7UtXxF7EiMVSjIgNGC6q0">
+<title>개발 서버의 클라우드 키 하나로 운영 서버까지, KISA가 공개한 침해 점검 방법 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="한국인터넷진흥원(KISA)이 개발·배포 서버에서 클라우드 인증정보가 새어 나간 뒤 운영 서버까지 침해되는 과정을 다룬 보고서를 12월 30일 공개했습니다. 무료로 쓸 수 있는 해킹진단도구로 어떤 흔적을 찾을 수 있는지도 보여 줍니다. 최근 클라우드와 개발 도구를 노린…">
+<meta name="keywords" content="보안뉴스, KISA, 해킹진단도구, 클라우드보안, AWS, 깃허브, 인증정보, 개발자보안, DevSecOps, 리눅스, 정보보안">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2027-01-01-kisa-dev-server-cloud-credential-check/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="개발 서버의 클라우드 키 하나로 운영 서버까지, KISA가 공개한 침해 점검 방법">
+<meta property="og:description" content="한국인터넷진흥원(KISA)이 개발·배포 서버에서 클라우드 인증정보가 새어 나간 뒤 운영 서버까지 침해되는 과정을 다룬 보고서를 12월 30일 공개했습니다. 무료로 쓸 수 있는 해킹진단도구로 어떤 흔적을 찾을 수 있는지도 보여 줍니다. 최근 클라우드와 개발 도구를 노린…">
+<meta property="og:url" content="https://daiskim.github.io/posts/2027-01-01-kisa-dev-server-cloud-credential-check/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2027-01-01T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-01T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="보안뉴스">
+<meta property="article:tag" content="KISA">
+<meta property="article:tag" content="해킹진단도구">
+<meta property="article:tag" content="클라우드보안">
+<meta property="article:tag" content="AWS">
+<meta property="article:tag" content="깃허브">
+<meta property="article:tag" content="인증정보">
+<meta property="article:tag" content="개발자보안">
+<meta property="article:tag" content="DevSecOps">
+<meta property="article:tag" content="리눅스">
+<meta property="article:tag" content="정보보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="개발 서버의 클라우드 키 하나로 운영 서버까지, KISA가 공개한 침해 점검 방법">
+<meta name="twitter:description" content="한국인터넷진흥원(KISA)이 개발·배포 서버에서 클라우드 인증정보가 새어 나간 뒤 운영 서버까지 침해되는 과정을 다룬 보고서를 12월 30일 공개했습니다. 무료로 쓸 수 있는 해킹진단도구로 어떤 흔적을 찾을 수 있는지도 보여 줍니다. 최근 클라우드와 개발 도구를 노린…">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var v=localStorage.getItem('daiskim-view');document.documentElement.setAttribute('data-view',v==='card'?'card':'list');}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "개발 서버의 클라우드 키 하나로 운영 서버까지, KISA가 공개한 침해 점검 방법", "description": "한국인터넷진흥원(KISA)이 개발·배포 서버에서 클라우드 인증정보가 새어 나간 뒤 운영 서버까지 침해되는 과정을 다룬 보고서를 12월 30일 공개했습니다. 무료로 쓸 수 있는 해킹진단도구로 어떤 흔적을 찾을 수 있는지도 보여 줍니다. 최근 클라우드와 개발 도구를 노린…", "datePublished": "2027-01-01T09:00:00+09:00", "dateModified": "2027-01-01T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2027-01-01-kisa-dev-server-cloud-credential-check/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2027-01-01-kisa-dev-server-cloud-credential-check/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "KISA", "해킹진단도구", "클라우드보안", "AWS", "깃허브", "인증정보", "개발자보안", "DevSecOps", "리눅스", "정보보안"], "wordCount": 1432, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2027-01-01">2027년 1월 1일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 3분 읽기</span>
+      
+    </div>
+    <h1 class="post-title">개발 서버의 클라우드 키 하나로 운영 서버까지, KISA가 공개한 침해 점검 방법</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">보고서가 다룬 공격 흐름</a></li><li><a href="#7">확인할 흔적 7가지</a></li><li><a href="#_2">대상별 할 일</a></li><li><a href="#ips">IPS와 웹방화벽 관점</a></li><li><a href="#_3">한 줄 정리</a></li><li><a href="#_4">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>기준일: 2027년 1월 1일 오후 4시 21분 (한국시간)</p>
+<p>한국인터넷진흥원(KISA)이 개발·배포 서버에서 클라우드 인증정보가 새어 나간 뒤 운영 서버까지 침해되는 과정을 다룬 보고서를 12월 30일 공개했습니다. 무료로 쓸 수 있는 해킹진단도구로 어떤 흔적을 찾을 수 있는지도 보여 줍니다. 최근 클라우드와 개발 도구를 노린 사고가 잇따르고 있어, 개발팀이 있는 회사라면 연휴 뒤 첫 점검 목록으로 쓸 만합니다.</p>
+<h2 id="_1">보고서가 다룬 공격 흐름</h2>
+<ol>
+<li>공격자가 밖으로 유출된 배포용 계정으로 개발·배포 서버에 접속합니다.</li>
+<li>설정 파일에 그대로 적혀 있던 아마존웹서비스(AWS) 키와 깃허브(GitHub) 토큰을 가져갑니다.</li>
+<li>토큰으로 비공개 소스코드와 배포 설정을 봅니다.</li>
+<li>백도어를 설치하고, 서버를 다시 켜도 실행되도록 서비스로 등록합니다.</li>
+<li>운영 웹 서버로 옮겨 가 백도어를 설치합니다.</li>
+<li>로그 설정을 바꿔 기록이 덜 남게 하고, 개발 자료를 밖으로 보내려 합니다.</li>
+</ol>
+<p>특별한 취약점 없이 <strong>유출된 계정과 평문으로 저장한 키만으로</strong> 여기까지 이어질 수 있다는 점이 핵심입니다.</p>
+<h2 id="7">확인할 흔적 7가지</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>확인할 것</th>
+<th>함께 볼 기록</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>평문으로 저장된 AWS 키</td>
+<td>클라우드 사용 기록의 접속 위치와 작업</td>
+</tr>
+<tr>
+<td>평문으로 저장된 깃허브 토큰</td>
+<td>조직 감사 기록, 저장소 변경 이력</td>
+</tr>
+<tr>
+<td>출처를 모르는 파일 내려받기</td>
+<td>실행한 계정과 시각</td>
+</tr>
+<tr>
+<td>외부 파일에 준 실행 권한</td>
+<td>대상 파일의 위치</td>
+</tr>
+<tr>
+<td>외부로 자료를 보낸 명령</td>
+<td>방화벽과 네트워크 기록</td>
+</tr>
+<tr>
+<td>승인하지 않은 자동 실행 서비스</td>
+<td>서비스 등록 시각과 실행 파일</td>
+</tr>
+<tr>
+<td>로그 설정 변경이나 빈 시간대</td>
+<td>중앙 로그 서버의 같은 시간대 기록</td>
+</tr>
+</tbody>
+</table></div>
+<p>주의할 점도 있습니다. 키가 평문으로 남아 있다고 해서 바로 해킹됐다고 볼 수는 없습니다. 파일을 내려받는 명령도 평소 업무에 쓰입니다. 여러 기록을 맞춰 보고 판단해야 합니다.</p>
+<h2 id="_2">대상별 할 일</h2>
+<p><strong>개발자</strong></p>
+<ol>
+<li>소스코드, 설정 파일, 배포 스크립트에 키와 비밀번호가 적혀 있는지 찾습니다.</li>
+<li>저장소에 올린 적이 있다면 파일만 지워서는 안 됩니다. 변경 이력에 남으므로 키를 폐기하고 새로 발급합니다.</li>
+<li>오래 쓰는 키 대신 자동으로 만료되는 임시 키를 쓰고, 토큰에는 필요한 저장소 권한만 줍니다.</li>
+</ol>
+<p><strong>서버 운영자</strong></p>
+<ol>
+<li>개발·배포 서버의 SSH 접속을 VPN이나 정해진 IP로 제한하고 다중인증을 적용합니다.</li>
+<li>로그는 그 서버에만 두지 말고 다른 서버로도 바로 보냅니다.</li>
+<li>해킹진단도구로 개발 서버와 운영 서버를 모두 점검합니다.</li>
+</ol>
+<p><strong>기업 보안 담당자</strong></p>
+<ol>
+<li>이상 흔적을 찾으면 먼저 기록을 보존합니다. 그다음 키를 끄고 서비스를 멈춘 뒤 의심 파일을 격리합니다.</li>
+<li>개발 서버 한 대만 보고 끝내지 말고 클라우드, 소스코드 저장소, 운영 서버까지 조사 범위를 넓힙니다.</li>
+<li>침해가 의심되면 KISA(118)에 신고합니다.</li>
+</ol>
+<p><strong>일반인</strong></p>
+<ul>
+<li>따로 할 일은 없습니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>정상 계정으로 들어온 SSH 접속은 IPS가 공격으로 보지 않습니다. 평소 쓰지 않던 국가나 시간대의 접속에 알림을 거는 편이 현실적입니다.</li>
+<li>웹방화벽은 이 흐름에서 거의 보이는 것이 없습니다. 공격자가 웹이 아니라 개발 서버에서 운영 서버로 넘어오기 때문입니다.</li>
+<li>가장 효과가 큰 지점은 서버에서 밖으로 나가는 통신입니다. 개발·배포 서버가 접속할 주소를 미리 정해 두고 나머지를 막으면 백도어를 내려받고 자료를 내보내는 단계를 함께 끊을 수 있습니다.</li>
+</ul>
+<h2 id="_3">한 줄 정리</h2>
+<p>개발 서버에 적어 둔 키 하나가 운영 서버까지 여는 열쇠가 될 수 있으니, 평문으로 저장된 키를 찾아 바꾸는 일부터 시작하세요.</p>
+<h2 id="_4">출처</h2>
+<ul>
+<li>KISA 보호나라: <a href="https://www.krcert.or.kr/kr/bbs/view.do?menuNo=205021&amp;bbsId=B0000127&amp;nttId=73349" target="_blank" rel="noopener noreferrer">해킹진단도구 활용 방안 9편(12월 30일)</a></li>
+<li>KISA 보호나라: <a href="https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&amp;menuNo=205020&amp;nttId=72132" target="_blank" rel="noopener noreferrer">개발·운영 환경의 자격증명 노출 예방 권고(8월 31일)</a></li>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210645" target="_blank" rel="noopener noreferrer">보고서 내용 정리(1월 1일)</a></li>
+</ul>
+<p>보고서가 공개된 사실과 목차는 KISA 게시글에서 확인했습니다. 첨부된 PDF는 열지 못해 세부 내용은 데일리시큐 보도를 근거로 했습니다.</p>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#보안뉴스</span><span class="tag">#KISA</span><span class="tag">#해킹진단도구</span><span class="tag">#클라우드보안</span><span class="tag">#AWS</span><span class="tag">#깃허브</span><span class="tag">#인증정보</span><span class="tag">#개발자보안</span><span class="tag">#DevSecOps</span><span class="tag">#리눅스</span><span class="tag">#정보보안</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2027-01-01-yonsei-mirae-campus-hack/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">연세대 미래캠퍼스도 해킹, 주민등록번호와 학적정보 유출</span></a>
+<a class="post-nav-link next" href="/posts/2027-01-01-2027-infosec-disclosure-ci-separation/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">2027년 1월 1일부터 달라진 정보보호 제도, 우리 회사도 공시 대상일까</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2027 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

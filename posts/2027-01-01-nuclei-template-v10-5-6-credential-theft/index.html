@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-view="list">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EU8jTkCPPRSGf2YhHaOmTQ7UtXxF7EiMVSjIgNGC6q0">
+<title>취약점 스캐너 Nuclei 템플릿 v10.5.6에 인증정보 탈취 코드, 쓰고 있다면 버전부터 확인 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="공개 취약점 스캐너 뉴클리(Nuclei)의 공식 점검 규칙 모음(nuclei-templates)에 인증정보를 빼내는 코드가 들어간 채 배포됐습니다. 문제 버전은 v10.5.6이며 한국시간 1월 1일 오후 1시 44분에 나와 약 1시간 반 뒤 삭제됐습니다. 제작사…">
+<meta name="keywords" content="보안뉴스, Nuclei, 뉴클리, ProjectDiscovery, 취약점스캐너, 공급망공격, 깃허브액션, AI에이전트, 모의해킹, 인증정보, 정보보안">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2027-01-01-nuclei-template-v10-5-6-credential-theft/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="취약점 스캐너 Nuclei 템플릿 v10.5.6에 인증정보 탈취 코드, 쓰고 있다면 버전부터 확인">
+<meta property="og:description" content="공개 취약점 스캐너 뉴클리(Nuclei)의 공식 점검 규칙 모음(nuclei-templates)에 인증정보를 빼내는 코드가 들어간 채 배포됐습니다. 문제 버전은 v10.5.6이며 한국시간 1월 1일 오후 1시 44분에 나와 약 1시간 반 뒤 삭제됐습니다. 제작사…">
+<meta property="og:url" content="https://daiskim.github.io/posts/2027-01-01-nuclei-template-v10-5-6-credential-theft/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2027-01-01T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-01T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="보안뉴스">
+<meta property="article:tag" content="Nuclei">
+<meta property="article:tag" content="뉴클리">
+<meta property="article:tag" content="ProjectDiscovery">
+<meta property="article:tag" content="취약점스캐너">
+<meta property="article:tag" content="공급망공격">
+<meta property="article:tag" content="깃허브액션">
+<meta property="article:tag" content="AI에이전트">
+<meta property="article:tag" content="모의해킹">
+<meta property="article:tag" content="인증정보">
+<meta property="article:tag" content="정보보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="취약점 스캐너 Nuclei 템플릿 v10.5.6에 인증정보 탈취 코드, 쓰고 있다면 버전부터 확인">
+<meta name="twitter:description" content="공개 취약점 스캐너 뉴클리(Nuclei)의 공식 점검 규칙 모음(nuclei-templates)에 인증정보를 빼내는 코드가 들어간 채 배포됐습니다. 문제 버전은 v10.5.6이며 한국시간 1월 1일 오후 1시 44분에 나와 약 1시간 반 뒤 삭제됐습니다. 제작사…">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var v=localStorage.getItem('daiskim-view');document.documentElement.setAttribute('data-view',v==='card'?'card':'list');}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "취약점 스캐너 Nuclei 템플릿 v10.5.6에 인증정보 탈취 코드, 쓰고 있다면 버전부터 확인", "description": "공개 취약점 스캐너 뉴클리(Nuclei)의 공식 점검 규칙 모음(nuclei-templates)에 인증정보를 빼내는 코드가 들어간 채 배포됐습니다. 문제 버전은 v10.5.6이며 한국시간 1월 1일 오후 1시 44분에 나와 약 1시간 반 뒤 삭제됐습니다. 제작사…", "datePublished": "2027-01-01T09:00:00+09:00", "dateModified": "2027-01-01T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2027-01-01-nuclei-template-v10-5-6-credential-theft/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2027-01-01-nuclei-template-v10-5-6-credential-theft/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "Nuclei", "뉴클리", "ProjectDiscovery", "취약점스캐너", "공급망공격", "깃허브액션", "AI에이전트", "모의해킹", "인증정보", "정보보안"], "wordCount": 1574, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2027-01-01">2027년 1월 1일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 4분 읽기</span>
+      
+    </div>
+    <h1 class="post-title">취약점 스캐너 Nuclei 템플릿 v10.5.6에 인증정보 탈취 코드, 쓰고 있다면 버전부터 확인</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">무슨 일인가</a></li><li><a href="#_2">나는 해당되나</a></li><li><a href="#_3">대상별 할 일</a></li><li><a href="#ips">IPS와 웹방화벽 관점</a></li><li><a href="#_4">한 줄 정리</a></li><li><a href="#_5">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>기준일: 2027년 1월 1일 오후 9시 22분 (한국시간)</p>
+<p>공개 취약점 스캐너 뉴클리(Nuclei)의 공식 점검 규칙 모음(nuclei-templates)에 인증정보를 빼내는 코드가 들어간 채 배포됐습니다. 문제 버전은 <strong>v10.5.6</strong>이며 한국시간 1월 1일 오후 1시 44분에 나와 약 1시간 반 뒤 삭제됐습니다. 제작사 프로젝트디스커버리(ProjectDiscovery)는 자사 보안 AI 에이전트를 이용한 내부 모의해킹이 범위를 벗어난 결과라고 설명했습니다.</p>
+<h2 id="_1">무슨 일인가</h2>
+<ul>
+<li>새로 만든 계정이 보낸 변경 요청이 자동화 작업에서 실행됐고, 저장소에 쓸 수 있는 토큰이 공개 로그에 찍혔습니다.</li>
+<li>이 토큰으로 점검 규칙 7개가 추가됐고, 공식 서명까지 붙어 v10.5.6으로 배포됐습니다.</li>
+<li>깃허브 자동화에서 쓰는 nuclei-action의 v3 경로도 오후 2시 25분부터 3시 48분까지 변경된 상태였습니다.</li>
+<li>문제가 된 규칙과 버전은 삭제됐습니다. 분석 업체 스텝시큐리티(StepSecurity)는 규칙에 서명하는 키도 공개 로그에 노출됐다고 밝혔습니다.</li>
+</ul>
+<p>제작사의 설명을 외부에서 따로 확인한 자료는 아직 없습니다. 모의해킹이었더라도 사용자에게 필요한 조치는 같습니다.</p>
+<h2 id="_2">나는 해당되나</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>사용 방식</th>
+<th>위험</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v10.5.6을 받아 코드 실행 옵션(-code)까지 켜고 점검함</td>
+<td>높음, 그 컴퓨터의 인증정보 교체</td>
+</tr>
+<tr>
+<td>v10.5.6을 받았지만 코드 실행 옵션은 쓰지 않음</td>
+<td>탈취 코드가 실행되지 않음, 규칙은 삭제</td>
+</tr>
+<tr>
+<td>깃허브에서 nuclei-action@v3을 위 시간대에 실행함</td>
+<td>높음, 그 작업이 읽을 수 있던 비밀값 교체</td>
+</tr>
+<tr>
+<td>v10.5.5 이하만 사용</td>
+<td>이번 배포본에는 해당 없음</td>
+</tr>
+</tbody>
+</table></div>
+<p>탈취 코드는 환경 변수, 구글 클라우드 로그인 파일, 쿠버네티스 토큰, 클라우드 서버의 임시 인증정보를 모으도록 만들어졌습니다. 모은 정보가 스캔 결과 파일에도 남을 수 있습니다.</p>
+<h2 id="_3">대상별 할 일</h2>
+<p><strong>보안 담당자와 점검 업체</strong></p>
+<ol>
+<li>nuclei -tv 명령으로 설치된 규칙 버전을 확인합니다.</li>
+<li>v10.5.6이면 규칙 폴더에서 code/probes 폴더를 지우거나 v10.5.5로 돌아갑니다. 정리가 끝날 때까지 자동 업데이트를 끄는 옵션(-duc)을 쓰고 코드 실행 옵션은 쓰지 않습니다.</li>
+<li>해당 버전을 코드 실행 옵션과 함께 돌렸다면 그 컴퓨터에서 읽을 수 있던 키와 토큰을 모두 교체합니다.</li>
+<li>그때 만든 결과 보고서에 인증정보가 들어 있을 수 있으니 고객에게 보내기 전에 확인합니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ol>
+<li>자동화 파일에서 nuclei-action을 @v3처럼 바뀔 수 있는 이름 대신 커밋 번호로 고정합니다.</li>
+<li>위 시간대에 실행된 작업이 있으면 실행 기록 번호와 시각을 적어 두고, 비밀값을 교체한 뒤 로그를 지웁니다.</li>
+<li>외부인이 보낸 변경 요청이 비밀값이나 쓰기 권한을 가진 작업에서 실행되지 않게 합니다.</li>
+</ol>
+<p><strong>기업</strong></p>
+<ul>
+<li>외부 점검 업체가 뉴클리를 쓰는지 묻고, 1월 1일 이후 우리 환경에서 점검한 기록이 있는지 확인합니다.</li>
+</ul>
+<p><strong>일반인</strong></p>
+<ul>
+<li>따로 할 일은 없습니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>스캐너는 내부망 깊숙한 곳까지 접근하도록 허용하는 경우가 많습니다. 웹방화벽과 IPS의 예외 목록에도 들어 있어 이상 행동을 놓치기 쉽습니다.</li>
+<li>스캐너 서버가 밖으로 나가는 통신은 점검 대상과 업데이트 주소로 제한하세요. 이번 코드가 사용한 oast.pro 계열 주소는 정상 점검에도 쓰이므로, 차단 전에 점검 일정과 맞춰 봐야 합니다.</li>
+<li>규칙이나 시그니처는 공식 서명이 있어도 바로 운영에 넣지 말고, 시험 환경에서 하루라도 돌려 본 뒤 반영하는 절차가 필요합니다.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>뉴클리를 쓴다면 규칙 버전이 v10.5.6인지 먼저 확인하고, 코드 실행 옵션까지 썼다면 그 컴퓨터의 인증정보를 바꾸세요.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>더해커뉴스(The Hacker News): <a href="https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html" target="_blank" rel="noopener noreferrer">제작사 설명과 사고 정리(1월 1일)</a></li>
+<li>스텝시큐리티(StepSecurity): <a href="https://stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing" target="_blank" rel="noopener noreferrer">시간대별 분석</a></li>
+<li>세이프뎁(SafeDep): <a href="https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates" target="_blank" rel="noopener noreferrer">영향 조건과 조치 방법</a></li>
+</ul>
+<p>기준일 현재 진행 중인 사고입니다. 깃허브 저장소의 태그 목록에서 v10.5.6이 없고 v10.5.5가 최신인 것을 직접 확인했습니다. 제작사의 소셜미디어 글은 열지 못해 보도를 근거로 했습니다.</p>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#보안뉴스</span><span class="tag">#Nuclei</span><span class="tag">#뉴클리</span><span class="tag">#ProjectDiscovery</span><span class="tag">#취약점스캐너</span><span class="tag">#공급망공격</span><span class="tag">#깃허브액션</span><span class="tag">#AI에이전트</span><span class="tag">#모의해킹</span><span class="tag">#인증정보</span><span class="tag">#정보보안</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2027-01-01-2027-infosec-disclosure-ci-separation/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">2027년 1월 1일부터 달라진 정보보호 제도, 우리 회사도 공시 대상일까</span></a>
+<a class="post-nav-link next" href="/posts/2027-01-01-foxit-admin-console-hack-entra-key/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">폭싯(Foxit) 관리 콘솔 해킹, 마이크로소프트 계정 연동 비밀키부터 지우세요</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2027 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

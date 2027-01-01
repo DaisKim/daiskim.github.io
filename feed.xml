@@ -9,6 +9,878 @@
   <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0900</lastBuildDate>
   <generator>daiskim.github.io build.py</generator>
   <item>
+    <title>경기도 장애인기회소득 참여자 개인정보 유출, 통장 사본과 상담 내용도 포함</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-gyeonggi-disabled-opportunity-income-leak/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-gyeonggi-disabled-opportunity-income-leak/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>경기도</category><category>장애인기회소득</category><category>누림센터</category><category>개인정보유출</category><category>네이버클라우드</category><category>통장사본</category><category>보이스피싱</category><category>스미싱</category><category>위탁업체보안</category><category>정보보안</category>
+    <description>경기도의 장애인기회소득 사업에 참여한 1만 5,888명의 개인정보가 유출된 것으로 보도됐습니다. 경기도는 사업 운영을 돕는 용역업체가 네이버클라우드를 사용하는 과정에서 침해 사고가 일어났다고 밝혔습니다. 계좌정보와 통장 사본, 장애 유형, 상담 내용처럼 민감한 정보가…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오후 11시 30분 (한국시간)</p>
+<p>경기도의 장애인기회소득 사업에 참여한 1만 5,888명의 개인정보가 유출된 것으로 보도됐습니다. 경기도는 사업 운영을 돕는 용역업체가 네이버클라우드를 사용하는 과정에서 침해 사고가 일어났다고 밝혔습니다. 계좌정보와 통장 사본, 장애 유형, 상담 내용처럼 민감한 정보가 포함된 것으로 보도됐습니다. <strong>참여자와 가족은 기관이나 은행을 사칭한 연락을 특히 조심해야 합니다.</strong></p>
+<h2 id="_1">무슨 일인가</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>날짜</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12월 19일, 20일, 27일</td>
+<td>외부의 비정상 접속(보도)</td>
+</tr>
+<tr>
+<td>12월 28일~29일</td>
+<td>센터가 긴급 점검에서 회원 정보 조회 기록을 찾고 파일의 외부 접근을 차단(보도)</td>
+</tr>
+<tr>
+<td>12월 30일 오전 9시 46분쯤</td>
+<td>경기도장애인복지종합지원센터(누림센터)가 경기도에 유출 가능성을 보고</td>
+</tr>
+<tr>
+<td>12월 30일 오후 7시쯤</td>
+<td>유출 최종 확인</td>
+</tr>
+<tr>
+<td>12월 31일 정오</td>
+<td>참여자에게 문자로 안내</td>
+</tr>
+</tbody>
+</table></div>
+<p>경기도는 개인정보보호위원회에 신고하도록 하고 합동대응반을 꾸렸습니다. 도의 사업을 맡은 모든 위탁기관의 보안도 긴급 점검하기로 했습니다.</p>
+<h2 id="_2">유출된 것으로 보도된 정보</h2>
+<ul>
+<li>기본 정보: 이름, 아이디, 생년월일, 성별, 휴대전화번호, 비상연락처</li>
+<li>금융 정보: 은행명, 계좌번호, 예금주, 통장 사본</li>
+<li>장애와 건강 정보: 장애 유형과 내용, 키와 몸무게, 건강 측정 기록</li>
+<li>이용 기록: 신청과 지급 정보, 상담 내용, 통화와 문자 기록, 설문 답변, 게시글과 댓글</li>
+</ul>
+<p>사진과 첨부파일, 암호화된 비밀번호, 접속 기록은 유출 가능성을 조사하고 있습니다. 센터는 주민등록번호를 등록받지 않아 유출되지 않았다고 설명한 것으로 전해졌습니다. 다만 통장 사본이나 첨부파일에 다른 정보가 함께 적혀 있었다면 달라질 수 있으니, 본인이 어떤 서류를 냈는지 확인해 보세요.</p>
+<h2 id="_3">아직 모르는 것</h2>
+<ul>
+<li>침투 방법</li>
+<li>용역업체의 이름</li>
+<li>12월 22일 일어난 네이버클라우드 공공용 서비스 해킹과 같은 사건인지</li>
+</ul>
+<p>보도된 접속 날짜 가운데 19일과 20일은 네이버클라우드 사고가 일어난 22일보다 앞섭니다. <strong>네이버클라우드를 사용하던 중 일어났다는 말이 네이버클라우드가 원인이라는 뜻은 아닙니다.</strong> 두 사고의 관련성은 확인 중입니다.</p>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>참여자와 보호자</strong></p>
+<ol>
+<li>기회소득 앱과 같은 비밀번호를 쓰는 곳이 있다면 모두 바꿉니다.</li>
+<li>경기도, 센터, 은행, 가족을 사칭하는 전화와 문자를 조심합니다. 보상금이나 지급 정보 확인을 이유로 링크를 누르라고 하거나 인증번호를 묻는다면 응하지 마세요.</li>
+<li>상담했던 내용이나 장애 유형을 상대가 알고 있어도 진짜 직원이라는 증거가 되지 않습니다.</li>
+<li>계좌에 모르는 거래가 보이면 은행에 지급정지를 요청하고 경찰(112)에 신고합니다.</li>
+<li>혼자 확인하기 어려운 분에게는 가족이나 활동지원사가 이 내용을 직접 설명해 주세요.</li>
+<li>피해 신고는 언론에 보도된 누림센터 피해 신고 번호 1644-2122로 하고, 그 밖의 문의는 누림센터 홈페이지에 나온 대표전화 031-299-5000으로 합니다. 문자에 적힌 번호는 이 번호들과 같은지 먼저 확인하세요. 센터는 연휴에도 상담 창구를 운영한다고 밝혔습니다.</li>
+</ol>
+<p><strong>기업과 공공기관</strong></p>
+<ol>
+<li>위탁업체가 어떤 클라우드에 어떤 개인정보를 두는지 목록을 만듭니다.</li>
+<li>통장 사본과 상담 기록은 목적이 끝나면 지우고, 보관할 때는 암호화합니다.</li>
+<li>클라우드 저장소가 외부에 공개돼 있지 않은지, 오래된 접근키가 남아 있지 않은지 확인합니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ul>
+<li>첨부파일 주소만 알면 열리는 구조인지 점검하고, 파일마다 로그인과 권한을 확인하도록 만듭니다.</li>
+<li>한 계정이 짧은 시간에 많은 회원 정보를 조회하면 알림이 가게 합니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다. 이번 사고의 침투 방법은 공개되지 않았습니다.</p>
+<ul>
+<li>정상 계정이나 접근키로 들어온 접속은 공격 문자열이 없어 웹방화벽이 막기 어렵습니다.</li>
+<li>클라우드 저장소에서 바로 내려받는 파일은 웹방화벽을 거치지 않을 수 있습니다. 클라우드의 접근 기록을 따로 모아서 봐야 합니다.</li>
+<li>관리자 화면은 정해진 위치에서만 접속되게 하고, 평소와 다른 시간대의 대량 조회에 알림을 걸어 두세요.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>경기도 장애인기회소득 유출은 통장 사본과 상담 내용까지 포함된 것으로 보도된 만큼, 참여자와 보호자는 사칭 연락을 경계하고 계좌를 먼저 확인해야 합니다.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>누림센터(경기도장애인복지종합지원센터): <a href="https://www.ggnurim.or.kr/" target="_blank" rel="noopener noreferrer">홈페이지, 12월 31일 유출 안내 공지</a></li>
+<li>아시아경제: <a href="https://view.asiae.co.kr/article/2027010110274962891" target="_blank" rel="noopener noreferrer">합동대응반 가동(1월 1일)</a></li>
+<li>내외경제TV: <a href="https://www.nbntv.co.kr/news/articleView.html?idxno=4030069" target="_blank" rel="noopener noreferrer">유출 항목과 접속 날짜(12월 31일)</a></li>
+<li>CWN뉴스: <a href="https://www.cwn.kr/news/articleView.html?idxno=65498" target="_blank" rel="noopener noreferrer">피해 인원과 신고 번호(1월 1일)</a></li>
+<li>한국NGO신문: <a href="https://www.ngonews.kr/news/articleView.html?idxno=247757" target="_blank" rel="noopener noreferrer">피해 인원과 신고 창구(1월 1일)</a></li>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210498" target="_blank" rel="noopener noreferrer">네이버클라우드 사고 후속 보도</a></li>
+</ul>
+<p>피해 인원과 신고 번호는 CWN뉴스와 한국NGO신문 보도로 확인했습니다. 유출 항목의 전체 목록은 내외경제TV 보도를 근거로 했습니다. 누림센터 홈페이지에서 공지 제목은 확인했지만 본문은 열지 못했습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>재피어(Zapier) 고객 정보 유출, 자동화에 직접 적은 API 키는 모두 바꾸세요</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-zapier-data-breach-api-keys/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-zapier-data-breach-api-keys/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>재피어</category><category>Zapier</category><category>업무자동화</category><category>API키</category><category>웹훅</category><category>개인정보유출</category><category>SaaS보안</category><category>공급망보안</category><category>개발자보안</category><category>정보보안</category>
+    <description>여러 온라인 서비스를 이어 자동으로 일을 처리해 주는 재피어(Zapier)에서 고객 정보가 유출됐습니다. 외부인이 직원 계정으로 내부 분석 도구에 들어가 약 넉 달 동안 고객 기록과 자동화 설정을 조회했습니다. 재피어는 자동화 단계에 직접 적어 넣은 API 키와…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오후 10시 21분 (한국시간)</p>
+<p>여러 온라인 서비스를 이어 자동으로 일을 처리해 주는 재피어(Zapier)에서 고객 정보가 유출됐습니다. 외부인이 직원 계정으로 내부 분석 도구에 들어가 약 넉 달 동안 고객 기록과 자동화 설정을 조회했습니다. 재피어는 <strong>자동화 단계에 직접 적어 넣은 API 키와 비밀번호는 유출된 것으로 보고 교체하라</strong>고 안내했습니다.</p>
+<h2 id="_1">무슨 일인가</h2>
+<ul>
+<li>접근 기간은 2026년 3월 30일부터 7월 27일까지이고, 재피어는 12월 31일(현지시간)에 공지했습니다.</li>
+<li>공격자는 직원 계정이 원래 가진 권한으로 내부 분석 도구 루커(Looker)를 이용했습니다. 직원 계정이 어떻게 뚫렸는지는 밝혀지지 않았습니다.</li>
+<li>이름, 이메일 주소, 해시로 바꾼 비밀번호, 일부 고객 문의 내용, 자동화 설정이 조회됐습니다.</li>
+<li>재피어는 계정을 막고 내부 로그인에 다중인증을 적용했습니다. 영향받은 고객의 수는 공개되지 않았습니다.</li>
+</ul>
+<h2 id="_2">어떤 키가 위험한가</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>저장한 방식</th>
+<th>재피어의 판단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>웹훅(Webhooks) 단계에 직접 적은 키나 토큰</td>
+<td>유출된 것으로 보고 교체</td>
+</tr>
+<tr>
+<td>코드(Code by Zapier) 단계에 적은 키나 비밀번호</td>
+<td>유출된 것으로 보고 교체</td>
+</tr>
+<tr>
+<td>주소(URL)에 붙여 넣은 키</td>
+<td>유출된 것으로 보고 교체</td>
+</tr>
+<tr>
+<td>공식 앱 연결(App Connections)에 저장한 인증정보</td>
+<td>유출 증거 없음</td>
+</tr>
+</tbody>
+</table></div>
+<p>같은 키를 앱 연결과 자동화 단계 양쪽에 썼다면 교체 대상입니다. <strong>자동화를 멈추거나 지운 것만으로는 부족합니다.</strong> 멈추거나 지운 자동화의 설정도 조회된 자료에 들어 있었습니다.</p>
+<p>자동화가 실행되면서 오간 내용이 조회됐거나 공격자가 고객 계정에 직접 로그인했다는 증거는 없다고 합니다.</p>
+<h2 id="_3">대상별 할 일</h2>
+<p><strong>재피어를 쓰는 회사와 개인</strong></p>
+<ol>
+<li>재피어의 <a href="https://zapier.com/app/assets/connections/credential-cleanup" target="_blank" rel="noopener noreferrer">인증정보 정리 도구</a>로 직접 적은 키를 찾습니다. 아무것도 나오지 않아도 키가 없다고 보장하지는 않으니 웹훅과 코드 단계는 눈으로도 확인합니다.</li>
+<li>찾은 키는 발급한 서비스에서 새로 만들고 이전 것을 폐기합니다. 2026년 3월 말부터 7월 말 사이에 쓰다가 지운 자동화의 키도 포함합니다.</li>
+<li>재피어 계정에 2단계 인증을 켭니다. 같은 비밀번호를 다른 곳에서도 썼다면 바꿉니다.</li>
+<li>재피어는 이메일, 전화, 채팅으로 비밀번호나 API 키를 묻지 않는다고 밝혔습니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ol>
+<li>키를 교체한 서비스의 호출 기록에서 모르는 주소와 평소와 다른 호출량을 찾습니다. 2026년 3월 말까지 거슬러 봐야 합니다.</li>
+<li>앞으로는 앱 연결 기능에 저장하고, 키마다 필요한 권한만 줍니다.</li>
+</ol>
+<p><strong>기업 보안 담당자</strong></p>
+<ol>
+<li>부서에서 따로 가입해 쓰는 자동화 서비스가 있는지 조사합니다. 마케팅과 영업 부서가 고객 관리 프로그램과 연결해 쓰는 경우가 많습니다.</li>
+<li>국내 서비스의 키를 재피어에 넣어 쓴 경우도 확인합니다.</li>
+<li>메이크(Make)나 n8n 같은 비슷한 도구에도 키를 직접 적어 두었는지 함께 점검합니다.</li>
+</ol>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>훔친 API 키로 보낸 요청은 형식이 정상이라 웹방화벽이 공격으로 보지 않습니다. 우리 API를 운영한다면 키마다 접속 주소와 호출량의 평소 모습을 기록해 두고 벗어날 때 알림을 받으세요.</li>
+<li>외부 자동화 서비스에 열어 준 API 주소는 가능하면 허용할 IP와 기능을 제한합니다.</li>
+<li>주소(URL)에 키를 붙이는 방식은 웹 서버와 보안 장비의 로그에도 키가 남습니다. 헤더로 옮기고, 로그에서는 가리도록 설정하세요.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>재피어 자동화 단계에 직접 적은 키가 있다면, 자동화를 지웠더라도 그 키를 새로 발급받고 이전 것을 폐기하세요.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>재피어(Zapier): <a href="https://help.zapier.com/hc/en-us/articles/51564498263181-Security-Bulletin-December-31-2026-Unauthorized-access-to-internal-analytics-tool" target="_blank" rel="noopener noreferrer">보안 공지(12월 31일)</a></li>
+<li>더해커뉴스(The Hacker News): <a href="https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html" target="_blank" rel="noopener noreferrer">재피어 침해 보도(1월 1일)</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
+    <title>폭싯(Foxit) 관리 콘솔 해킹, 마이크로소프트 계정 연동 비밀키부터 지우세요</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-foxit-admin-console-hack-entra-key/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-foxit-admin-console-hack-entra-key/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>폭싯</category><category>Foxit</category><category>PDF</category><category>MicrosoftEntra</category><category>엔트라ID</category><category>SSO</category><category>클라우드보안</category><category>비밀키</category><category>공급망보안</category><category>정보보안</category>
+    <description>PDF 프로그램으로 알려진 폭싯(Foxit)의 기업용 관리 콘솔(Admin Console)이 해킹됐습니다. 공격자는 고객사가 로그인과 직원 목록 연동을 위해 등록해 둔 인증정보를 가져갔습니다. 이 정보로 여러 회사의 마이크로소프트 엔트라 ID(Microsoft…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오후 9시 22분 (한국시간)</p>
+<p>PDF 프로그램으로 알려진 폭싯(Foxit)의 기업용 관리 콘솔(Admin Console)이 해킹됐습니다. 공격자는 고객사가 로그인과 직원 목록 연동을 위해 등록해 둔 인증정보를 가져갔습니다. 이 정보로 여러 회사의 마이크로소프트 엔트라 ID(Microsoft Entra ID)에 실제로 로그인한 기록도 확인됐습니다. <strong>폭싯 관리 콘솔을 엔트라와 연결한 회사는 연동 비밀키를 바로 지워야 합니다.</strong></p>
+<h2 id="_1">무슨 일인가</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>시각(한국시간)</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11월 24일(현지)</td>
+<td>나중에 관련이 확인된 첫 정찰 활동</td>
+</tr>
+<tr>
+<td>12월 30일 오전 7시 52분</td>
+<td>폭싯이 관리 콘솔에서 이상 활동 탐지</td>
+</tr>
+<tr>
+<td>12월 31일 오전 9시</td>
+<td>긴급 수정 적용</td>
+</tr>
+<tr>
+<td>12월 31일 오후 4시 18분~34분</td>
+<td>한 주소에서 고객사 100곳의 폭싯 연동 앱에 591회 로그인</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>원인은 한 고객사의 권한으로 다른 고객사의 정보에 접근할 수 있었던 관리 콘솔의 권한 검사 결함입니다.</li>
+<li>로그인 횟수는 보안 업체 헌트리스(Huntress)가 밝힌 수치입니다. 비밀키가 통하면 메일, 저장소, 키 보관함 같은 다른 서비스의 접근권까지 요청했습니다.</li>
+<li><strong>폭싯의 수정으로 결함은 막았지만, 이미 가져간 비밀키는 고객사가 직접 지우기 전까지 계속 쓸 수 있습니다.</strong></li>
+</ul>
+<h2 id="_2">아직 모르는 것</h2>
+<ul>
+<li>피해 고객사의 전체 수와 국내 피해 여부</li>
+<li>연동 정보 외에 다른 자료도 유출됐는지</li>
+</ul>
+<p>폭싯은 공격자가 고객사의 관리 콘솔에 직접 로그인한 증거는 현재까지 찾지 못했다고 밝혔습니다. 확인한 자료에는 개인용 PDF 프로그램이 뚫렸다는 내용이 없습니다.</p>
+<h2 id="_3">대상별 할 일</h2>
+<p><strong>관리 콘솔을 엔트라와 연결한 회사의 관리자</strong></p>
+<ol>
+<li>먼저 엔트라의 로그인 기록과 감사 기록을 내려받아 보관합니다. 보관 기간이 지나면 사라집니다.</li>
+<li>앱 등록에서 폭싯 연동 앱을 찾아 클라이언트 비밀키를 모두 지웁니다. 예전 것과 새로 만든 것도 포함합니다.</li>
+<li>폭싯이 안전하다고 알릴 때까지 새 비밀키를 만들거나 직원 목록 연동을 다시 켜지 않습니다.</li>
+<li>서비스 주체 로그인 기록에서 149.88.98[.]71과 처음 보는 주소를 찾습니다. 사람이 로그인한 기록과 다른 메뉴에 있으니 주의하세요.</li>
+<li>통합 로그인(SAML)을 쓴다면 그 인증정보도 따로 교체해야 합니다. 비밀키를 지워도 통합 로그인은 꺼지지 않습니다.</li>
+<li>연동 앱에 준 권한을 확인하고, 접근 흔적이 있으면 메일과 저장소, 키 보관함까지 조사합니다.</li>
+</ol>
+<p><strong>여러 회사를 관리하는 전산 업체</strong></p>
+<ul>
+<li>알림을 받지 않은 고객사도 모두 확인합니다.</li>
+</ul>
+<p><strong>개발자</strong></p>
+<ul>
+<li>외부 서비스에 오래 쓰는 비밀키를 맡기지 말고, 가능하면 인증서나 키 없는 연동 방식을 씁니다.</li>
+<li>여러 고객사가 함께 쓰는 서비스는 요청마다 그 자료가 해당 고객사의 것인지 서버에서 확인해야 합니다.</li>
+</ul>
+<p><strong>폭싯 PDF 프로그램만 쓰는 일반인</strong></p>
+<ul>
+<li>이번 일로 따로 할 일은 확인되지 않았습니다. 폭싯을 사칭한 메일에 주의하세요.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>훔친 비밀키로 마이크로소프트에 직접 접속하므로 우리 회사의 IPS와 웹방화벽에는 아무 기록이 남지 않습니다. 클라우드의 로그인 기록을 통합 로그 시스템으로 모아야 보입니다.</li>
+<li>공개된 IP를 방화벽에서 막아도 이 공격은 막히지 않습니다. 엔트라에서 앱이 로그인할 수 있는 위치를 제한하는 정책을 검토하세요.</li>
+<li>다른 고객사의 자료를 보는 권한 결함은 요청 모양이 정상이라 웹방화벽 규칙으로 잡기 어렵습니다. 한 계정이 여러 고객사의 식별번호를 차례로 부르는 행동을 보는 편이 낫습니다.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>폭싯 관리 콘솔을 엔트라와 연결했다면 수정판을 기다릴 것이 아니라 기록을 보관한 뒤 연동 비밀키를 직접 지워야 합니다.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>폭싯(Foxit): <a href="https://finance.yahoo.com/technology/ai/articles/foxit-provides-notice-coordinated-cyberattack-234500187.html" target="_blank" rel="noopener noreferrer">보안 사고 안내 보도자료(12월 31일)</a></li>
+<li>더해커뉴스(The Hacker News): <a href="https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html" target="_blank" rel="noopener noreferrer">관리 콘솔 침해와 로그인 기록(1월 1일)</a></li>
+<li>Our Cloud Network: <a href="https://ourcloudnetwork.com/foxit-breach-exposed-microsoft-entra-id-client-secrets/" target="_blank" rel="noopener noreferrer">엔트라 점검 순서</a></li>
+</ul>
+<p>새 소식은 폭싯의 <a href="https://www.foxit.com/support/security-bulletins/" target="_blank" rel="noopener noreferrer">보안 게시판</a>에서 확인할 수 있습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>취약점 스캐너 Nuclei 템플릿 v10.5.6에 인증정보 탈취 코드, 쓰고 있다면 버전부터 확인</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-nuclei-template-v10-5-6-credential-theft/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-nuclei-template-v10-5-6-credential-theft/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>Nuclei</category><category>뉴클리</category><category>ProjectDiscovery</category><category>취약점스캐너</category><category>공급망공격</category><category>깃허브액션</category><category>AI에이전트</category><category>모의해킹</category><category>인증정보</category><category>정보보안</category>
+    <description>공개 취약점 스캐너 뉴클리(Nuclei)의 공식 점검 규칙 모음(nuclei-templates)에 인증정보를 빼내는 코드가 들어간 채 배포됐습니다. 문제 버전은 v10.5.6이며 한국시간 1월 1일 오후 1시 44분에 나와 약 1시간 반 뒤 삭제됐습니다. 제작사…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오후 9시 22분 (한국시간)</p>
+<p>공개 취약점 스캐너 뉴클리(Nuclei)의 공식 점검 규칙 모음(nuclei-templates)에 인증정보를 빼내는 코드가 들어간 채 배포됐습니다. 문제 버전은 <strong>v10.5.6</strong>이며 한국시간 1월 1일 오후 1시 44분에 나와 약 1시간 반 뒤 삭제됐습니다. 제작사 프로젝트디스커버리(ProjectDiscovery)는 자사 보안 AI 에이전트를 이용한 내부 모의해킹이 범위를 벗어난 결과라고 설명했습니다.</p>
+<h2 id="_1">무슨 일인가</h2>
+<ul>
+<li>새로 만든 계정이 보낸 변경 요청이 자동화 작업에서 실행됐고, 저장소에 쓸 수 있는 토큰이 공개 로그에 찍혔습니다.</li>
+<li>이 토큰으로 점검 규칙 7개가 추가됐고, 공식 서명까지 붙어 v10.5.6으로 배포됐습니다.</li>
+<li>깃허브 자동화에서 쓰는 nuclei-action의 v3 경로도 오후 2시 25분부터 3시 48분까지 변경된 상태였습니다.</li>
+<li>문제가 된 규칙과 버전은 삭제됐습니다. 분석 업체 스텝시큐리티(StepSecurity)는 규칙에 서명하는 키도 공개 로그에 노출됐다고 밝혔습니다.</li>
+</ul>
+<p>제작사의 설명을 외부에서 따로 확인한 자료는 아직 없습니다. 모의해킹이었더라도 사용자에게 필요한 조치는 같습니다.</p>
+<h2 id="_2">나는 해당되나</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>사용 방식</th>
+<th>위험</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v10.5.6을 받아 코드 실행 옵션(-code)까지 켜고 점검함</td>
+<td>높음, 그 컴퓨터의 인증정보 교체</td>
+</tr>
+<tr>
+<td>v10.5.6을 받았지만 코드 실행 옵션은 쓰지 않음</td>
+<td>탈취 코드가 실행되지 않음, 규칙은 삭제</td>
+</tr>
+<tr>
+<td>깃허브에서 nuclei-action@v3을 위 시간대에 실행함</td>
+<td>높음, 그 작업이 읽을 수 있던 비밀값 교체</td>
+</tr>
+<tr>
+<td>v10.5.5 이하만 사용</td>
+<td>이번 배포본에는 해당 없음</td>
+</tr>
+</tbody>
+</table></div>
+<p>탈취 코드는 환경 변수, 구글 클라우드 로그인 파일, 쿠버네티스 토큰, 클라우드 서버의 임시 인증정보를 모으도록 만들어졌습니다. 모은 정보가 스캔 결과 파일에도 남을 수 있습니다.</p>
+<h2 id="_3">대상별 할 일</h2>
+<p><strong>보안 담당자와 점검 업체</strong></p>
+<ol>
+<li>nuclei -tv 명령으로 설치된 규칙 버전을 확인합니다.</li>
+<li>v10.5.6이면 규칙 폴더에서 code/probes 폴더를 지우거나 v10.5.5로 돌아갑니다. 정리가 끝날 때까지 자동 업데이트를 끄는 옵션(-duc)을 쓰고 코드 실행 옵션은 쓰지 않습니다.</li>
+<li>해당 버전을 코드 실행 옵션과 함께 돌렸다면 그 컴퓨터에서 읽을 수 있던 키와 토큰을 모두 교체합니다.</li>
+<li>그때 만든 결과 보고서에 인증정보가 들어 있을 수 있으니 고객에게 보내기 전에 확인합니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ol>
+<li>자동화 파일에서 nuclei-action을 @v3처럼 바뀔 수 있는 이름 대신 커밋 번호로 고정합니다.</li>
+<li>위 시간대에 실행된 작업이 있으면 실행 기록 번호와 시각을 적어 두고, 비밀값을 교체한 뒤 로그를 지웁니다.</li>
+<li>외부인이 보낸 변경 요청이 비밀값이나 쓰기 권한을 가진 작업에서 실행되지 않게 합니다.</li>
+</ol>
+<p><strong>기업</strong></p>
+<ul>
+<li>외부 점검 업체가 뉴클리를 쓰는지 묻고, 1월 1일 이후 우리 환경에서 점검한 기록이 있는지 확인합니다.</li>
+</ul>
+<p><strong>일반인</strong></p>
+<ul>
+<li>따로 할 일은 없습니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>스캐너는 내부망 깊숙한 곳까지 접근하도록 허용하는 경우가 많습니다. 웹방화벽과 IPS의 예외 목록에도 들어 있어 이상 행동을 놓치기 쉽습니다.</li>
+<li>스캐너 서버가 밖으로 나가는 통신은 점검 대상과 업데이트 주소로 제한하세요. 이번 코드가 사용한 oast.pro 계열 주소는 정상 점검에도 쓰이므로, 차단 전에 점검 일정과 맞춰 봐야 합니다.</li>
+<li>규칙이나 시그니처는 공식 서명이 있어도 바로 운영에 넣지 말고, 시험 환경에서 하루라도 돌려 본 뒤 반영하는 절차가 필요합니다.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>뉴클리를 쓴다면 규칙 버전이 v10.5.6인지 먼저 확인하고, 코드 실행 옵션까지 썼다면 그 컴퓨터의 인증정보를 바꾸세요.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>더해커뉴스(The Hacker News): <a href="https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html" target="_blank" rel="noopener noreferrer">제작사 설명과 사고 정리(1월 1일)</a></li>
+<li>스텝시큐리티(StepSecurity): <a href="https://stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing" target="_blank" rel="noopener noreferrer">시간대별 분석</a></li>
+<li>세이프뎁(SafeDep): <a href="https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates" target="_blank" rel="noopener noreferrer">영향 조건과 조치 방법</a></li>
+</ul>
+<p>기준일 현재 진행 중인 사고입니다. 깃허브 저장소의 태그 목록에서 v10.5.6이 없고 v10.5.5가 최신인 것을 직접 확인했습니다. 제작사의 소셜미디어 글은 열지 못해 보도를 근거로 했습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>2027년 1월 1일부터 달라진 정보보호 제도, 우리 회사도 공시 대상일까</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-2027-infosec-disclosure-ci-separation/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-2027-infosec-disclosure-ci-separation/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>정보보호공시</category><category>상장사</category><category>ISMS</category><category>ISMSP</category><category>개인정보보호법</category><category>연계정보</category><category>CI</category><category>주민등록번호</category><category>과징금</category><category>정보보안</category>
+    <description>새해 첫날부터 기업이 지켜야 할 정보보호 제도 두 가지가 바뀌었습니다. 정보보호 공시 의무가 코스피와 코스닥 상장사 전체로 넓어졌고, 주민등록번호와 연계정보(CI)를 따로 보관해야 합니다. 2026년 9월부터 시행 중인 개정 개인정보 보호법과 7월에 시작될 인증…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오후 7시 21분 (한국시간)</p>
+<p>새해 첫날부터 기업이 지켜야 할 정보보호 제도 두 가지가 바뀌었습니다. <strong>정보보호 공시 의무가 코스피와 코스닥 상장사 전체로 넓어졌고, 주민등록번호와 연계정보(CI)를 따로 보관해야 합니다.</strong> 2026년 9월부터 시행 중인 개정 개인정보 보호법과 7월에 시작될 인증 의무까지 함께 정리했습니다.</p>
+<h2 id="_1">한눈에 보기</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>시행일</th>
+<th>바뀌는 것</th>
+<th>먼저 확인할 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026년 9월 11일(시행 중)</td>
+<td>과징금 최대 매출 10%, 대표자 책임, 유출 가능성 통지</td>
+<td>개인정보를 다루는 모든 기업</td>
+</tr>
+<tr>
+<td>2027년 1월 1일</td>
+<td>정보보호 공시 대상 확대</td>
+<td>상장사, 정보보호 관리체계(ISMS) 인증 의무 기업</td>
+</tr>
+<tr>
+<td>2027년 1월 1일</td>
+<td>주민등록번호와 CI 분리 보관</td>
+<td>두 정보를 함께 다루는 사업자</td>
+</tr>
+<tr>
+<td>2027년 7월 1일</td>
+<td>개인정보보호 인증(ISMS-P) 의무화</td>
+<td>대규모 개인정보 처리 기관</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-6-30">1. 정보보호 공시, 첫 마감은 6월 30일</h2>
+<p>정보보호 공시는 회사가 정보보호에 쓴 돈과 인력 현황 등을 해마다 공개하는 제도입니다.</p>
+<ul>
+<li>전에는 상장사 가운데 매출 3,000억 원 이상인 곳이 대상이었습니다. 이 매출 기준이 없어졌습니다. 기업인수목적회사(SPAC)는 빠집니다.</li>
+<li>ISMS 인증을 받아야 하는 기업도 새로 들어갔습니다.</li>
+<li>공공기관과 금융회사를 일률적으로 빼 주던 규정도 없어졌습니다. 다른 법에 따라 이미 공시하는 곳은 제외될 수 있습니다.</li>
+<li>소기업은 2029년 1월 1일부터 적용됩니다.</li>
+<li>새로 대상이 된 기업의 첫 공시 기한은 2027년 6월 30일입니다. 공시하지 않으면 1천만 원 이하의 과태료가 나올 수 있습니다.</li>
+</ul>
+<h2 id="2-ci">2. 주민등록번호와 CI, 따로 보관</h2>
+<p>CI는 여러 온라인 서비스에서 같은 사람인지 확인하려고 주민등록번호를 바꿔 만든 값입니다. 한 사람에게 같은 값이 쓰이므로, 주민등록번호와 함께 유출되면 여러 곳의 정보를 이어 붙이는 데 악용될 수 있습니다.</p>
+<p>방송미디어통신위원회는 CI 유출이 잇따르자 시행일을 2027년 5월에서 1월 1일로 앞당겼습니다. 어느 사업자에게 적용되는지는 확인한 보도에 자세히 나오지 않았습니다. 본인확인 결과로 CI를 받아 저장한다면 고시 원문이나 본인확인기관에 적용 여부를 확인하세요.</p>
+<h2 id="3">3. 이미 시행 중인 개인정보 보호법</h2>
+<ul>
+<li>과징금은 원칙적으로 매출액의 3%까지입니다. 고의나 중대한 과실로 위반을 되풀이하거나 큰 피해를 내는 등 정해진 요건에 해당하면 최대 10%까지 오를 수 있습니다.</li>
+<li>대표자가 개인정보 보호의 최종 책임자로 법에 적혔습니다.</li>
+<li>유출이 확정되지 않았더라도 정해진 요건에 해당하면 72시간 안에 알려야 합니다. 요즘 "유출 가능성"을 알리는 공지가 늘어난 데에는 이 영향도 있어 보입니다.</li>
+<li>랜섬웨어로 개인정보가 훼손된 경우도 통지 대상에 들어갑니다.</li>
+</ul>
+<h2 id="_2">아직 정해지지 않은 것</h2>
+<ul>
+<li>ISMS-P 의무 대상의 구체적인 기준은 시행령에서 정해질 예정입니다.</li>
+<li>해킹 범죄 처벌 강화, 사고 은폐에 대한 과징금, 통합 신고창구는 추진 중인 계획입니다. 확정된 의무로 생각하면 안 됩니다.</li>
+</ul>
+<h2 id="_3">대상별 할 일</h2>
+<p><strong>상장사와 ISMS 인증 의무 기업</strong></p>
+<ol>
+<li>소기업에 해당하는지, 다른 법에 따른 공시로 제외되는지 먼저 확인합니다.</li>
+<li>2026년 정보보호 투자액과 전담 인력 자료를 지금부터 모읍니다. 회계와 인사 부서의 협조가 필요해 시간이 걸립니다.</li>
+<li>정보보호 최고책임자가 주관하고 최고경영자가 확인하는 절차를 일정에 넣습니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ol>
+<li>주민등록번호와 CI가 같은 표나 같은 데이터베이스에 있는지 찾습니다.</li>
+<li>나눌 때는 접근 계정과 암호화 키도 함께 나눕니다. 표만 둘로 쪼개고 한 계정으로 모두 읽을 수 있다면 효과가 작습니다.</li>
+<li>로그, 백업, 분석용 복사본에 두 값이 함께 남아 있지 않은지 봅니다.</li>
+</ol>
+<p><strong>일반인</strong></p>
+<ul>
+<li>상장사가 정보보호에 얼마나 투자하는지 6월 이후 더 많은 회사에서 확인할 수 있게 됩니다. 개인정보를 맡길 서비스를 고를 때 참고할 수 있습니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>유출 가능성을 72시간 안에 판단하려면 기록이 있어야 합니다. 웹방화벽과 IPS의 로그 보관 기간과 시간 설정이 맞는지 먼저 점검하세요.</li>
+<li>차단 기록만 남기고 통과한 요청은 남기지 않는 설정이 많습니다. 이러면 사고 뒤에 무엇이 나갔는지 확인하기 어렵습니다. 개인정보를 다루는 주소만이라도 통과 기록을 남기세요.</li>
+<li>보안 장비의 구입비와 유지보수비는 공시할 투자액을 계산할 때 살펴볼 항목입니다. 계약서와 비용 자료를 미리 정리해 두면 좋습니다.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>상장사는 6월 30일 첫 공시를 준비하고, 주민등록번호와 CI를 함께 저장하는 서비스는 분리 보관부터 확인해야 합니다.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>법률신문: <a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=228727" target="_blank" rel="noopener noreferrer">정보보호 공시 의무 확대 해설</a></li>
+<li>datalaw.kr: <a href="https://datalaw.kr/posts/info-security-disclosure-expansion-2027/" target="_blank" rel="noopener noreferrer">공시 대상과 첫 기한, 과태료 해설</a></li>
+<li>머니투데이: <a href="https://www.mt.co.kr/tech/2026/09/18/2026091818021170870" target="_blank" rel="noopener noreferrer">CI 분리 보관 조기 시행 의결(2026년 9월 18일)</a></li>
+<li>지란지교데이터: <a href="https://www.jirandata.co.kr/blog/tech-now/190" target="_blank" rel="noopener noreferrer">개정 개인정보 보호법 정리</a></li>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210650" target="_blank" rel="noopener noreferrer">2027 사이버보안 정책 총정리</a></li>
+</ul>
+<p>법령과 고시 원문은 직접 열지 못해 법률 해설과 보도를 바탕으로 정리했습니다. 회사에 적용되는지는 국가법령정보센터의 원문이나 전문가를 통해 확인하세요.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>개발 서버의 클라우드 키 하나로 운영 서버까지, KISA가 공개한 침해 점검 방법</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-kisa-dev-server-cloud-credential-check/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-kisa-dev-server-cloud-credential-check/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>KISA</category><category>해킹진단도구</category><category>클라우드보안</category><category>AWS</category><category>깃허브</category><category>인증정보</category><category>개발자보안</category><category>DevSecOps</category><category>리눅스</category><category>정보보안</category>
+    <description>한국인터넷진흥원(KISA)이 개발·배포 서버에서 클라우드 인증정보가 새어 나간 뒤 운영 서버까지 침해되는 과정을 다룬 보고서를 12월 30일 공개했습니다. 무료로 쓸 수 있는 해킹진단도구로 어떤 흔적을 찾을 수 있는지도 보여 줍니다. 최근 클라우드와 개발 도구를 노린…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오후 4시 21분 (한국시간)</p>
+<p>한국인터넷진흥원(KISA)이 개발·배포 서버에서 클라우드 인증정보가 새어 나간 뒤 운영 서버까지 침해되는 과정을 다룬 보고서를 12월 30일 공개했습니다. 무료로 쓸 수 있는 해킹진단도구로 어떤 흔적을 찾을 수 있는지도 보여 줍니다. 최근 클라우드와 개발 도구를 노린 사고가 잇따르고 있어, 개발팀이 있는 회사라면 연휴 뒤 첫 점검 목록으로 쓸 만합니다.</p>
+<h2 id="_1">보고서가 다룬 공격 흐름</h2>
+<ol>
+<li>공격자가 밖으로 유출된 배포용 계정으로 개발·배포 서버에 접속합니다.</li>
+<li>설정 파일에 그대로 적혀 있던 아마존웹서비스(AWS) 키와 깃허브(GitHub) 토큰을 가져갑니다.</li>
+<li>토큰으로 비공개 소스코드와 배포 설정을 봅니다.</li>
+<li>백도어를 설치하고, 서버를 다시 켜도 실행되도록 서비스로 등록합니다.</li>
+<li>운영 웹 서버로 옮겨 가 백도어를 설치합니다.</li>
+<li>로그 설정을 바꿔 기록이 덜 남게 하고, 개발 자료를 밖으로 보내려 합니다.</li>
+</ol>
+<p>특별한 취약점 없이 <strong>유출된 계정과 평문으로 저장한 키만으로</strong> 여기까지 이어질 수 있다는 점이 핵심입니다.</p>
+<h2 id="7">확인할 흔적 7가지</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>확인할 것</th>
+<th>함께 볼 기록</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>평문으로 저장된 AWS 키</td>
+<td>클라우드 사용 기록의 접속 위치와 작업</td>
+</tr>
+<tr>
+<td>평문으로 저장된 깃허브 토큰</td>
+<td>조직 감사 기록, 저장소 변경 이력</td>
+</tr>
+<tr>
+<td>출처를 모르는 파일 내려받기</td>
+<td>실행한 계정과 시각</td>
+</tr>
+<tr>
+<td>외부 파일에 준 실행 권한</td>
+<td>대상 파일의 위치</td>
+</tr>
+<tr>
+<td>외부로 자료를 보낸 명령</td>
+<td>방화벽과 네트워크 기록</td>
+</tr>
+<tr>
+<td>승인하지 않은 자동 실행 서비스</td>
+<td>서비스 등록 시각과 실행 파일</td>
+</tr>
+<tr>
+<td>로그 설정 변경이나 빈 시간대</td>
+<td>중앙 로그 서버의 같은 시간대 기록</td>
+</tr>
+</tbody>
+</table></div>
+<p>주의할 점도 있습니다. 키가 평문으로 남아 있다고 해서 바로 해킹됐다고 볼 수는 없습니다. 파일을 내려받는 명령도 평소 업무에 쓰입니다. 여러 기록을 맞춰 보고 판단해야 합니다.</p>
+<h2 id="_2">대상별 할 일</h2>
+<p><strong>개발자</strong></p>
+<ol>
+<li>소스코드, 설정 파일, 배포 스크립트에 키와 비밀번호가 적혀 있는지 찾습니다.</li>
+<li>저장소에 올린 적이 있다면 파일만 지워서는 안 됩니다. 변경 이력에 남으므로 키를 폐기하고 새로 발급합니다.</li>
+<li>오래 쓰는 키 대신 자동으로 만료되는 임시 키를 쓰고, 토큰에는 필요한 저장소 권한만 줍니다.</li>
+</ol>
+<p><strong>서버 운영자</strong></p>
+<ol>
+<li>개발·배포 서버의 SSH 접속을 VPN이나 정해진 IP로 제한하고 다중인증을 적용합니다.</li>
+<li>로그는 그 서버에만 두지 말고 다른 서버로도 바로 보냅니다.</li>
+<li>해킹진단도구로 개발 서버와 운영 서버를 모두 점검합니다.</li>
+</ol>
+<p><strong>기업 보안 담당자</strong></p>
+<ol>
+<li>이상 흔적을 찾으면 먼저 기록을 보존합니다. 그다음 키를 끄고 서비스를 멈춘 뒤 의심 파일을 격리합니다.</li>
+<li>개발 서버 한 대만 보고 끝내지 말고 클라우드, 소스코드 저장소, 운영 서버까지 조사 범위를 넓힙니다.</li>
+<li>침해가 의심되면 KISA(118)에 신고합니다.</li>
+</ol>
+<p><strong>일반인</strong></p>
+<ul>
+<li>따로 할 일은 없습니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>정상 계정으로 들어온 SSH 접속은 IPS가 공격으로 보지 않습니다. 평소 쓰지 않던 국가나 시간대의 접속에 알림을 거는 편이 현실적입니다.</li>
+<li>웹방화벽은 이 흐름에서 거의 보이는 것이 없습니다. 공격자가 웹이 아니라 개발 서버에서 운영 서버로 넘어오기 때문입니다.</li>
+<li>가장 효과가 큰 지점은 서버에서 밖으로 나가는 통신입니다. 개발·배포 서버가 접속할 주소를 미리 정해 두고 나머지를 막으면 백도어를 내려받고 자료를 내보내는 단계를 함께 끊을 수 있습니다.</li>
+</ul>
+<h2 id="_3">한 줄 정리</h2>
+<p>개발 서버에 적어 둔 키 하나가 운영 서버까지 여는 열쇠가 될 수 있으니, 평문으로 저장된 키를 찾아 바꾸는 일부터 시작하세요.</p>
+<h2 id="_4">출처</h2>
+<ul>
+<li>KISA 보호나라: <a href="https://www.krcert.or.kr/kr/bbs/view.do?menuNo=205021&amp;bbsId=B0000127&amp;nttId=73349" target="_blank" rel="noopener noreferrer">해킹진단도구 활용 방안 9편(12월 30일)</a></li>
+<li>KISA 보호나라: <a href="https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&amp;menuNo=205020&amp;nttId=72132" target="_blank" rel="noopener noreferrer">개발·운영 환경의 자격증명 노출 예방 권고(8월 31일)</a></li>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210645" target="_blank" rel="noopener noreferrer">보고서 내용 정리(1월 1일)</a></li>
+</ul>
+<p>보고서가 공개된 사실과 목차는 KISA 게시글에서 확인했습니다. 첨부된 PDF는 열지 못해 세부 내용은 데일리시큐 보도를 근거로 했습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>연세대 미래캠퍼스도 해킹, 주민등록번호와 학적정보 유출</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-yonsei-mirae-campus-hack/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-yonsei-mirae-campus-hack/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>연세대</category><category>연세대미래캠퍼스</category><category>원주</category><category>개인정보유출</category><category>주민등록번호</category><category>명의도용</category><category>엠세이퍼</category><category>대학보안</category><category>정보보안</category>
+    <description>연세대학교 미래캠퍼스(원주)의 홈페이지가 해킹돼 구성원의 주민등록번호와 학적정보 등이 유출됐습니다. 학교는 12월 31일 안내문과 사과문을 올렸습니다. 12월 24일 대표 홈페이지와 연세포털이 해킹된 지 닷새 만에 일어난 일입니다. 본인의 유출 항목은 1월 5일 오전…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오후 3시 22분 (한국시간)</p>
+<p>연세대학교 미래캠퍼스(원주)의 홈페이지가 해킹돼 구성원의 주민등록번호와 학적정보 등이 유출됐습니다. 학교는 12월 31일 안내문과 사과문을 올렸습니다. 12월 24일 대표 홈페이지와 연세포털이 해킹된 지 닷새 만에 일어난 일입니다. <strong>본인의 유출 항목은 1월 5일 오전 10시부터 확인할 수 있습니다.</strong></p>
+<h2 id="_1">무슨 일인가</h2>
+<ul>
+<li>12월 29일 오전 4시 30분부터 오전 11시 57분까지 외부인이 교내 홈페이지에 불법으로 접근했습니다.</li>
+<li>학교는 서버를 격리하고 공격자 IP와 유출 경로를 막았습니다.</li>
+<li>교육부와 개인정보보호위원회에 신고했고 원주경찰서에 수사를 요청했습니다.</li>
+<li>대상자에게는 문자와 이메일로 알렸습니다.</li>
+</ul>
+<p>유출 항목은 주민등록번호, 학번, 이름, 생년월일, 소속, 연락처, 이메일, 주소, 기본 학적정보입니다. 사람마다 다릅니다.</p>
+<h2 id="12-24">12월 24일 사고와 비교</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>12월 24일 사고</th>
+<th>12월 29일 사고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>침입한 곳</td>
+<td>대표 홈페이지, 연세포털</td>
+<td>미래캠퍼스 교내 홈페이지</td>
+</tr>
+<tr>
+<td>더 포함된 항목</td>
+<td>교직원 계좌번호, 병역정보, 사진</td>
+<td>소속</td>
+</tr>
+<tr>
+<td>본인 확인</td>
+<td>12월 28일부터</td>
+<td>1월 5일 오전 10시부터</td>
+</tr>
+</tbody>
+</table></div>
+<p>두 사고의 공격자가 같은지는 확인되지 않았습니다. 앞선 사고에서 유출 대상이 아니었더라도 미래캠퍼스 구성원이라면 이번에 다시 확인해야 합니다.</p>
+<h2 id="_2">아직 모르는 것</h2>
+<ul>
+<li>피해 인원과 실제로 나간 자료의 양</li>
+<li>침입 방법과 이용된 취약점</li>
+<li>졸업생이 포함되는지</li>
+<li>해커 조직이 연세대 자료라고 주장하는 것과 관련이 있는지</li>
+</ul>
+<h2 id="_3">대상별 할 일</h2>
+<p><strong>재학생, 졸업생, 교직원</strong></p>
+<ol>
+<li>1월 5일 오전 10시 이후 미래캠퍼스 공식 홈페이지에 직접 접속해 유출 항목을 확인합니다.</li>
+<li>학교는 인터넷 주소가 든 문자를 보내지 않는다고 밝혔습니다. 확인 링크가 든 문자는 사칭으로 보고 누르지 마세요.</li>
+<li>확인 전이라도 엠세이퍼(Msafer)에서 내 이름으로 개통된 휴대전화를 보고 가입 제한을 신청합니다.</li>
+<li>거래 은행에서 비대면 계좌 개설과 대출 안심차단을 신청합니다.</li>
+<li>등록금, 장학금, 학적을 내세운 연락을 조심합니다.</li>
+</ol>
+<p><strong>대학과 기업 보안 담당자</strong></p>
+<ol>
+<li>한 곳에서 사고가 나면 분교, 단과대학, 연구소 홈페이지까지 같은 구조와 계정을 쓰는지 바로 확인합니다.</li>
+<li>홈페이지 서버에서 학적 데이터베이스로 바로 연결되는 길이 있는지 찾아 줄입니다.</li>
+<li>쓰지 않는 주민등록번호는 지우고, 남겨야 하는 것은 암호화합니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ul>
+<li>홈페이지 프로그램이 쓰는 데이터베이스 계정은 필요한 표만 읽을 수 있게 제한합니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다. 이번 사고의 침입 방법은 공개되지 않았습니다.</p>
+<ul>
+<li>접근이 약 7시간 반 동안 이어졌고 시작은 새벽이었습니다. 새벽 시간대에 응답량이 갑자기 늘면 당직자에게 알림이 가도록 설정해 두세요.</li>
+<li>공격자 IP 차단은 급한 불을 끄는 조치입니다. IP를 바꿔 다시 들어올 수 있으니 같은 요청 형태를 막는 규칙을 함께 적용하고 취약한 부분을 고쳐야 합니다.</li>
+<li>응답 내용에 주민등록번호 형식이 들어 있으면 막는 기능이 웹방화벽에 있다면 켜져 있는지 확인하세요. 암호화되거나 압축된 파일은 잡지 못할 수 있습니다.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>연세대 미래캠퍼스 구성원은 1월 5일 확인을 기다리기 전에 휴대전화 명의도용과 비대면 대출부터 막아 두는 것이 좋습니다.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210651" target="_blank" rel="noopener noreferrer">미래캠퍼스 해킹 피해 공식 확인(1월 1일)</a></li>
+<li>보안뉴스: <a href="https://www.boannews.com/news/articleView.html?idxno=148384" target="_blank" rel="noopener noreferrer">연말 침해 공지 종합(1월 1일)</a></li>
+<li>연세대학교: <a href="https://mirae.yonsei.ac.kr/bbs/wj/104/945089/artclView.do" target="_blank" rel="noopener noreferrer">12월 24일 사고 공식 안내</a></li>
+<li><a href="https://www.msafer.or.kr/" target="_blank" rel="noopener noreferrer">엠세이퍼</a></li>
+</ul>
+<p>12월 29일 사고의 세부 내용은 학교 안내문을 전한 데일리시큐 보도를 근거로 했습니다. 안내문 원문은 직접 확인하지 못했습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>LG CNS, LG전자, LG화학, LG에너지솔루션 입사지원자 정보도 유출 가능성</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-lg-4-companies-job-applicant-leak/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-lg-4-companies-job-applicant-leak/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>LGCNS</category><category>LG전자</category><category>LG화학</category><category>LG에너지솔루션</category><category>입사지원자</category><category>채용</category><category>개인정보유출</category><category>채용사칭</category><category>클라우드PC</category><category>정보보안</category>
+    <description>LG CNS가 12월 31일 밤 공지를 고쳐 일부 채용 지원자와 인턴십 참여자의 개인정보도 유출됐을 가능성이 있다고 밝혔습니다. 그동안 알린 대상은 전현직 구성원과 협력사 직원이었습니다. LG전자, LG화학, LG에너지솔루션도 일부 입사지원자에게 유출 가능성을 알리고…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오후 3시 22분 (한국시간)</p>
+<p>LG CNS가 12월 31일 밤 공지를 고쳐 일부 채용 지원자와 인턴십 참여자의 개인정보도 유출됐을 가능성이 있다고 밝혔습니다. 그동안 알린 대상은 전현직 구성원과 협력사 직원이었습니다. LG전자, LG화학, LG에너지솔루션도 일부 입사지원자에게 유출 가능성을 알리고 있는 것으로 보도됐습니다. <strong>실제 유출 여부와 범위는 아직 조사 중입니다.</strong></p>
+<h2 id="_1">무슨 일인가</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>날짜</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12월 6일</td>
+<td>LG 계열사가 쓰는 클라우드 PC에서 침해 정황 발생</td>
+</tr>
+<tr>
+<td>12월 14일</td>
+<td>LG CNS, 전현직 구성원과 협력사 직원의 사번과 이름 등이 유출됐을 가능성 공지</td>
+</tr>
+<tr>
+<td>12월 18일</td>
+<td>LG 4개사 일부 임직원의 업무 포털 아이디 유출 정황 보도</td>
+</tr>
+<tr>
+<td>12월 28일</td>
+<td>LG 4개사, 일부 입사지원자의 이름과 생년월일 등 유출 가능성 확인</td>
+</tr>
+<tr>
+<td>12월 31일 밤 11시 10분</td>
+<td>LG CNS, 대상에 채용 지원자와 인턴십 참여자를 추가해 공지 수정</td>
+</tr>
+</tbody>
+</table></div>
+<p>LG CNS의 수정 공지에서 유출 가능 항목으로 든 것은 사번, 이름, 클라우드 PC 관련 정보, 직급, 생년월일, 주민등록번호, 주소, 평가, 급여 등입니다. 사람마다 다르며, 모든 지원자의 주민등록번호가 유출됐다는 뜻이 아닙니다.</p>
+<h2 id="_2">다른 사고와 구분하기</h2>
+<p>12월 19일에는 LG CNS의 기술지원 문의 시스템(G-CSS)이 따로 침해됐습니다. 투썸플레이스와 LG AI연구원 임직원 정보가 이 시스템을 통해 유출됐습니다. 민관합동조사단이 두 사고가 이어져 있는지 조사하고 있습니다.</p>
+<h2 id="_3">아직 모르는 것</h2>
+<ul>
+<li>대상 지원자의 수와 지원 시기</li>
+<li>이력서, 자기소개서, 면접 평가가 포함되는지</li>
+<li>자료가 실제로 밖으로 나갔는지</li>
+</ul>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>LG 계열사에 지원했거나 인턴으로 일한 분</strong></p>
+<ol>
+<li>지원할 때 쓴 이메일과 휴대전화로 온 통지를 확인합니다. 통지가 왔다면 발신자에게 답하지 말고 회사 공식 홈페이지에서 문의처를 찾아 확인합니다.</li>
+<li>추가 합격, 면접 일정, 서류 보완을 이유로 파일을 열거나 앱을 설치하라는 연락을 조심합니다. 지원 이력을 알고 있어도 채용 담당자라는 증거가 되지 않습니다.</li>
+<li>주민등록번호가 포함됐다는 통지를 받았다면 엠세이퍼(Msafer)에서 내 이름으로 개통된 휴대전화를 확인하고, 은행에서 비대면 계좌 개설과 대출 안심차단을 신청합니다.</li>
+<li>채용 사이트와 같은 비밀번호를 다른 곳에서도 쓴다면 바꿉니다. 비밀번호가 유출됐다는 발표는 없으며 예방 조치입니다.</li>
+</ol>
+<p><strong>기업 인사와 보안 담당자</strong></p>
+<ol>
+<li>탈락한 지원자의 정보를 약속한 기간 뒤에 실제로 지웠는지 확인합니다. 채용 시스템뿐 아니라 담당자 PC와 공유 폴더에 내려받은 파일도 찾아봅니다.</li>
+<li>클라우드 PC에 저장된 개인정보 파일을 정기적으로 검사합니다.</li>
+<li>처음 통지한 뒤 대상이 늘어날 수 있습니다. 추가 통지 절차를 미리 준비해 둡니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ul>
+<li>채용 시스템에는 꼭 필요할 때까지 주민등록번호를 받지 않도록 합니다. 지원 단계에서는 대부분 필요하지 않습니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다. 이번 사고의 침투 방법은 공개되지 않았습니다.</p>
+<ul>
+<li>클라우드 PC가 장악되면 공격자는 내부 직원처럼 움직입니다. 인터넷 쪽 장비만으로는 보기 어려우니 클라우드 PC와 업무 서버 사이에도 IPS와 접근 통제를 두어야 합니다.</li>
+<li>클라우드 PC끼리 직접 통신할 일은 거의 없습니다. 이 구간을 막고 시도를 기록하면 확산을 빨리 알아챌 수 있습니다.</li>
+<li>평소보다 많은 파일이 한 클라우드 PC에서 밖으로 나가면 알림이 가게 하세요.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>LG 4개사 사고의 유출 가능 대상이 입사지원자와 인턴으로 넓어졌으니, 지원 경험이 있다면 통지를 확인하고 채용을 내세운 사칭을 조심해야 합니다.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>보안뉴스: <a href="https://www.boannews.com/news/articleView.html?idxno=148384" target="_blank" rel="noopener noreferrer">연말 침해 공지 종합(1월 1일)</a></li>
+<li>알파경제: <a href="https://www.alphabiz.co.kr/news/articleView.html?idxno=206341" target="_blank" rel="noopener noreferrer">LG 4개사 유출 전망 기사(1월 1일)</a></li>
+<li>보안뉴스: <a href="https://www.boannews.com/news/articleView.html?idxno=147981" target="_blank" rel="noopener noreferrer">LG CNS 첫 유출 가능성 공지(12월 14일)</a></li>
+<li>아시아경제: <a href="https://view.asiae.co.kr/article/2026121808054343141" target="_blank" rel="noopener noreferrer">임직원 포털 아이디 유출 정황(12월 18일)</a></li>
+<li><a href="https://www.msafer.or.kr/" target="_blank" rel="noopener noreferrer">엠세이퍼</a></li>
+</ul>
+<p>회사들의 공지 원문은 직접 확인하지 못했고, 공지를 전한 보도를 바탕으로 정리했습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>깃 서버 Forgejo 취약점 악용 확인, CVE-2026-159194 업데이트와 비밀값 교체</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-forgejo-cve-2026-159194-exploited/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-forgejo-cve-2026-159194-exploited/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>Forgejo</category><category>포제조</category><category>Codeberg</category><category>CVE2026159194</category><category>깃서버</category><category>CICD</category><category>공급망보안</category><category>개발자보안</category><category>비밀값관리</category><category>정보보안</category>
+    <description>회사나 개인이 직접 설치해 쓰는 소스코드 관리 서버 포제조(Forgejo)에서 심각한 취약점이 실제로 악용됐습니다. 번호는 CVE-2026-159194, 위험도 점수(CVSS)는 10점 만점에 9.9점입니다. 로그인한 이용자가 자동화 기능인 Forgejo…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오후 2시 23분 (한국시간)</p>
+<p>회사나 개인이 직접 설치해 쓰는 소스코드 관리 서버 포제조(Forgejo)에서 심각한 취약점이 실제로 악용됐습니다. 번호는 CVE-2026-159194, 위험도 점수(CVSS)는 10점 만점에 9.9점입니다. 로그인한 이용자가 자동화 기능인 Forgejo Actions를 이용해 저장소에 보관된 비밀값에 접근할 수 있습니다. <strong>수정 버전은 15.0.15와 17.0.5이며, 이미 12월 23일에 나왔습니다.</strong></p>
+<h2 id="_1">무슨 일인가</h2>
+<ul>
+<li>포제조는 깃허브와 비슷한 기능을 자기 서버에 직접 설치해 쓰는 공개 소프트웨어입니다.</li>
+<li>12월 22일(한국시간 23일 새벽) 공개 코드 저장소 코드버그(Codeberg)에서 포제조 프로젝트의 공식 저장소가 이 취약점으로 공격받았습니다. 소개 문서의 내용이 바뀌었고, 코드버그는 자동화 기능을 껐습니다.</li>
+<li>코드버그는 다른 조직이나 이용자는 영향을 받지 않았다고 밝힌 것으로 전해졌습니다.</li>
+<li>개발팀은 다음 날 수정 버전을 냈습니다.</li>
+</ul>
+<p>원인은 변경 요청(풀 리퀘스트)을 받을 기준이 정상적인 브랜치인지 제대로 확인하지 않은 데 있습니다. 이 때문에 공격자가 만든 자동화 작업이 저장소의 비밀값을 읽을 수 있는 상태로 실행될 수 있었습니다.</p>
+<h2 id="_2">영향받는 버전</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>사용 중인 버전</th>
+<th>할 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17.0.0~17.0.4</td>
+<td>17.0.5로 업데이트</td>
+</tr>
+<tr>
+<td>16.x</td>
+<td>지원이 끝나 수정판이 없음, 17.0.5로 이동</td>
+</tr>
+<tr>
+<td>15.0.0~15.0.14</td>
+<td>15.0.15로 업데이트</td>
+</tr>
+<tr>
+<td>14.x 이하</td>
+<td>지원이 끝나 수정판이 없음, 15.0.15나 17.0.5로 이동</td>
+</tr>
+</tbody>
+</table></div>
+<p>공격자는 그 서버에서 작업을 실행할 수 있는 계정이 필요합니다. 가입을 막아 둔 사내 서버라도 협력사나 퇴직자 계정이 탈취되면 위험합니다. 뿌리가 같은 기티(Gitea)는 공식 취약점 기록의 영향 제품에 들어 있지 않습니다.</p>
+<h2 id="_3">대상별 할 일</h2>
+<p><strong>서버 운영자</strong></p>
+<ol>
+<li>데이터베이스와 설정을 백업한 뒤 15.0.15나 17.0.5로 올립니다.</li>
+<li>바로 올릴 수 없다면 설정 파일의 [actions] 항목에서 ENABLED=false로 바꿔 자동화 기능을 끄고 다시 시작합니다. 이미 새어 나간 비밀값까지 막아 주지는 않습니다.</li>
+<li>같은 업데이트에서 비공개 계정의 이슈가 검색되는 문제도 고쳤습니다. 이 수정은 관리 화면에서 이슈 색인을 다시 만들어야 적용됩니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ol>
+<li>12월 22일 전후로 모르는 계정이 보낸 변경 요청과 자동화 실행 기록을 확인합니다.</li>
+<li>의심스러운 기록이 있으면 로그부터 보존하고, 저장소에 넣어 둔 배포 키, 클라우드 키, 토큰을 모두 교체합니다. 이전 키는 발급한 서비스에서 폐기해야 합니다.</li>
+</ol>
+<p><strong>기업 보안 담당자</strong></p>
+<ul>
+<li>부서에서 따로 설치한 깃 서버가 있는지 먼저 찾습니다. 공식 목록에 없는 서버가 가장 늦게 고쳐집니다.</li>
+<li>자동화 작업을 실행하는 서버도 점검 대상입니다. 수상한 작업이 돌았다면 그 서버는 새로 설치하는 편이 안전합니다.</li>
+</ul>
+<p><strong>일반인</strong></p>
+<ul>
+<li>따로 할 일은 없습니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>이 공격은 로그인한 이용자의 정상 기능처럼 보입니다. 웹방화벽 규칙만으로 막으려 하기보다 업데이트나 기능 끄기가 먼저입니다.</li>
+<li>깃 서버는 인터넷에 바로 열지 말고 VPN이나 정해진 IP 뒤에 두세요.</li>
+<li>자동화 서버가 밖으로 나가는 통신을 필요한 주소로만 제한하면 비밀값이 빠져나가는 길을 줄일 수 있습니다.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>포제조를 쓰고 있다면 15.0.15나 17.0.5로 올리고, 12월 22일 전후 기록이 의심스러우면 저장소의 비밀값까지 교체해야 합니다.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>Forgejo: <a href="https://codeberg.org/forgejo/security-announcements/issues/66" target="_blank" rel="noopener noreferrer">보안 공지 66번</a></li>
+<li>CVE: <a href="https://www.cve.org/CVERecord?id=CVE-2026-159194" target="_blank" rel="noopener noreferrer">CVE-2026-159194 기록</a></li>
+<li>HOL: <a href="https://hol.org/guard/security/campaigns/forgejo-actions-unpatched-exploit" target="_blank" rel="noopener noreferrer">코드버그에서 일어난 일 정리</a></li>
+<li>WZ-IT: <a href="https://wz-it.com/en/blog/forgejo-actions-vulnerability-secrets-pull-request-target/" target="_blank" rel="noopener noreferrer">영향 버전과 업데이트 순서</a></li>
+</ul>
+<p>코드버그에서 일어난 일의 세부 내용은 HOL의 정리를 근거로 했습니다. 실제로 비밀값이 유출됐다고 확인된 자료는 기준일까지 찾지 못했습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>디지털 금 거래 플랫폼 비단(Bdan) 해킹 정황, 비밀번호 변경과 거래내역 확인부터</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-bidan-digital-gold-hack/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-bidan-digital-gold-hack/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>비단</category><category>비단골드</category><category>Bdan</category><category>해킹</category><category>개인정보유출</category><category>디지털금</category><category>인증토큰</category><category>비밀번호변경</category><category>피싱주의</category><category>정보보안</category>
+    <description>금과 은 같은 실물자산과 바꿀 수 있는 디지털 상품교환권을 거래하는 플랫폼 &#x27;비단(Bdan)&#x27;에서 해킹 정황이 나왔습니다. 운영사 비단골드는 12월 31일 안내문을 올려 일부 고객의 개인정보가 유출됐을 가능성이 있다고 밝혔습니다. 유출이 확정된 것은 아니며 조사가…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오후 1시 23분 (한국시간)</p>
+<p>금과 은 같은 실물자산과 바꿀 수 있는 디지털 상품교환권을 거래하는 플랫폼 '비단(Bdan)'에서 해킹 정황이 나왔습니다. 운영사 비단골드는 12월 31일 안내문을 올려 일부 고객의 개인정보가 유출됐을 가능성이 있다고 밝혔습니다. <strong>유출이 확정된 것은 아니며 조사가 진행 중입니다.</strong> 다만 계좌정보와 로그인 인증 토큰이 가능 항목에 들어 있어 이용자는 먼저 계정을 점검하는 편이 안전합니다.</p>
+<h2 id="_1">무슨 일인가</h2>
+<ul>
+<li>12월 28일: 외부의 불법 접근이 발생한 것으로 추정되고, 회사도 같은 날 알아챘습니다.</li>
+<li>12월 31일: 회사가 안내문을 올렸습니다.</li>
+<li>회사는 접근 경로로 추정되는 부분을 막고 접속 통제와 인증 절차를 강화했다고 밝혔습니다. 한국인터넷진흥원(KISA)에 신고했고 서울경찰청에 수사를 의뢰했습니다.</li>
+</ul>
+<h2 id="_2">유출 가능성이 있는 정보</h2>
+<p>고객마다 다를 수 있습니다.</p>
+<ul>
+<li>로그인 아이디, 이름, 생년월일, 성별</li>
+<li>계좌정보(일부는 암호화되었거나 가려진 상태)</li>
+<li>거래와 자산 정보</li>
+<li>암호화된 연계정보(CI, 여러 서비스에서 같은 사람인지 확인하는 값)</li>
+<li>로그인 인증 토큰(로그인 상태를 유지해 주는 값)</li>
+</ul>
+<h2 id="_3">아직 모르는 것</h2>
+<ul>
+<li>실제로 자료가 밖으로 나갔는지, 피해 고객이 몇 명인지</li>
+<li>침투 경로와 부정거래 발생 여부</li>
+<li>기존 인증 토큰을 회사가 모두 무효로 만들었는지</li>
+</ul>
+<p>회사는 고객정보가 저장된 운영 데이터베이스에 직접 접근한 정황은 현재까지 확인되지 않았다고 설명했습니다. 누적 회원은 124만 명으로 알려져 있지만 <strong>이 숫자는 피해 인원이 아닙니다.</strong></p>
+<h2 id="_4">인증 토큰이 왜 중요한가</h2>
+<p>토큰은 놀이공원 입장 팔찌와 비슷합니다. 한 번 확인을 받으면 팔찌만 보고 들여보내 줍니다. 유효한 토큰이 남의 손에 들어가면 서비스 구조에 따라 비밀번호 없이 로그인 상태가 도용될 수 있습니다. 이번 사고에서 토큰이 악용된 사례는 확인되지 않았습니다.</p>
+<h2 id="_5">대상별 할 일</h2>
+<p><strong>비단 이용자</strong></p>
+<ol>
+<li>회사가 안내한 대로 비밀번호를 바꾸고, 로그아웃한 뒤 다시 로그인합니다.</li>
+<li>거래내역과 보유자산을 직접 확인합니다. 본인이 하지 않은 거래가 있으면 바로 고객센터에 알립니다.</li>
+<li>같은 비밀번호를 다른 곳에서도 썼다면 그곳도 바꿉니다.</li>
+<li>환급, 보상, 자산 이전을 이유로 링크를 보내거나 인증번호를 묻는 연락에는 응하지 마세요. 문의는 앱이나 공식 홈페이지에서 직접 합니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ol>
+<li>사고가 의심되면 비밀번호 변경 안내만 하지 말고 서버에서 기존 토큰을 모두 무효로 만듭니다.</li>
+<li>토큰은 유효 시간을 짧게 두고, 출금이나 계좌 변경 같은 중요한 작업에는 추가 인증을 요구합니다.</li>
+<li>로그와 백업에 토큰이 그대로 남지 않는지 확인합니다.</li>
+</ol>
+<p><strong>기업 보안 담당자</strong></p>
+<ul>
+<li>운영 데이터베이스만 지켜서는 부족합니다. 로그 서버, 백업, 분석용 복사본, 관리자 화면에도 고객정보가 있는지 함께 점검하세요.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다. 이번 사고의 침투 경로는 공개되지 않았습니다.</p>
+<ul>
+<li>훔친 토큰으로 들어온 요청은 정상 이용자처럼 보여 공격 시그니처로 잡기 어렵습니다.</li>
+<li>같은 토큰이 갑자기 다른 국가나 기기에서 쓰이는지, 한 IP가 여러 계정의 자산을 차례로 조회하는지 보는 행위 기준 탐지가 도움이 됩니다.</li>
+<li>관리자 화면과 내부 API는 인터넷에 열어 두지 말고 접근 권한과 망을 분리하세요.</li>
+</ul>
+<h2 id="_6">한 줄 정리</h2>
+<p>비단 해킹은 아직 유출 여부를 조사하는 단계이지만, 이용자는 비밀번호 변경, 재로그인, 거래내역 확인을 지금 해 두는 것이 좋습니다.</p>
+<h2 id="_7">출처</h2>
+<ul>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210653" target="_blank" rel="noopener noreferrer">비단 해킹 정황 단독 보도(1월 1일)</a></li>
+</ul>
+<p>사고 내용과 회사 설명은 기준일 현재 위 보도 한 건을 근거로 했습니다. 회사의 안내문 원문은 직접 확인하지 못했습니다.</p>]]></content:encoded>
+  </item>
+  <item>
     <title>랭퓨즈(Langfuse) 취약점, AI 서비스 로그를 모아 둔 서버라면 업데이트하세요</title>
     <link>https://daiskim.github.io/posts/2027-01-01-langfuse-worker-rce/</link>
     <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-langfuse-worker-rce/</guid>

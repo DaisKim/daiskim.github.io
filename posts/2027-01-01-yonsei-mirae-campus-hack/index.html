@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-view="list">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EU8jTkCPPRSGf2YhHaOmTQ7UtXxF7EiMVSjIgNGC6q0">
+<title>연세대 미래캠퍼스도 해킹, 주민등록번호와 학적정보 유출 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="연세대학교 미래캠퍼스(원주)의 홈페이지가 해킹돼 구성원의 주민등록번호와 학적정보 등이 유출됐습니다. 학교는 12월 31일 안내문과 사과문을 올렸습니다. 12월 24일 대표 홈페이지와 연세포털이 해킹된 지 닷새 만에 일어난 일입니다. 본인의 유출 항목은 1월 5일 오전…">
+<meta name="keywords" content="보안뉴스, 연세대, 연세대미래캠퍼스, 원주, 개인정보유출, 주민등록번호, 명의도용, 엠세이퍼, 대학보안, 정보보안">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2027-01-01-yonsei-mirae-campus-hack/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="연세대 미래캠퍼스도 해킹, 주민등록번호와 학적정보 유출">
+<meta property="og:description" content="연세대학교 미래캠퍼스(원주)의 홈페이지가 해킹돼 구성원의 주민등록번호와 학적정보 등이 유출됐습니다. 학교는 12월 31일 안내문과 사과문을 올렸습니다. 12월 24일 대표 홈페이지와 연세포털이 해킹된 지 닷새 만에 일어난 일입니다. 본인의 유출 항목은 1월 5일 오전…">
+<meta property="og:url" content="https://daiskim.github.io/posts/2027-01-01-yonsei-mirae-campus-hack/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2027-01-01T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-01T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="보안뉴스">
+<meta property="article:tag" content="연세대">
+<meta property="article:tag" content="연세대미래캠퍼스">
+<meta property="article:tag" content="원주">
+<meta property="article:tag" content="개인정보유출">
+<meta property="article:tag" content="주민등록번호">
+<meta property="article:tag" content="명의도용">
+<meta property="article:tag" content="엠세이퍼">
+<meta property="article:tag" content="대학보안">
+<meta property="article:tag" content="정보보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="연세대 미래캠퍼스도 해킹, 주민등록번호와 학적정보 유출">
+<meta name="twitter:description" content="연세대학교 미래캠퍼스(원주)의 홈페이지가 해킹돼 구성원의 주민등록번호와 학적정보 등이 유출됐습니다. 학교는 12월 31일 안내문과 사과문을 올렸습니다. 12월 24일 대표 홈페이지와 연세포털이 해킹된 지 닷새 만에 일어난 일입니다. 본인의 유출 항목은 1월 5일 오전…">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var v=localStorage.getItem('daiskim-view');document.documentElement.setAttribute('data-view',v==='card'?'card':'list');}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "연세대 미래캠퍼스도 해킹, 주민등록번호와 학적정보 유출", "description": "연세대학교 미래캠퍼스(원주)의 홈페이지가 해킹돼 구성원의 주민등록번호와 학적정보 등이 유출됐습니다. 학교는 12월 31일 안내문과 사과문을 올렸습니다. 12월 24일 대표 홈페이지와 연세포털이 해킹된 지 닷새 만에 일어난 일입니다. 본인의 유출 항목은 1월 5일 오전…", "datePublished": "2027-01-01T09:00:00+09:00", "dateModified": "2027-01-01T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2027-01-01-yonsei-mirae-campus-hack/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2027-01-01-yonsei-mirae-campus-hack/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "연세대", "연세대미래캠퍼스", "원주", "개인정보유출", "주민등록번호", "명의도용", "엠세이퍼", "대학보안", "정보보안"], "wordCount": 1342, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2027-01-01">2027년 1월 1일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 3분 읽기</span>
+      
+    </div>
+    <h1 class="post-title">연세대 미래캠퍼스도 해킹, 주민등록번호와 학적정보 유출</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">무슨 일인가</a></li><li><a href="#12-24">12월 24일 사고와 비교</a></li><li><a href="#_2">아직 모르는 것</a></li><li><a href="#_3">대상별 할 일</a></li><li><a href="#ips">IPS와 웹방화벽 관점</a></li><li><a href="#_4">한 줄 정리</a></li><li><a href="#_5">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>기준일: 2027년 1월 1일 오후 3시 22분 (한국시간)</p>
+<p>연세대학교 미래캠퍼스(원주)의 홈페이지가 해킹돼 구성원의 주민등록번호와 학적정보 등이 유출됐습니다. 학교는 12월 31일 안내문과 사과문을 올렸습니다. 12월 24일 대표 홈페이지와 연세포털이 해킹된 지 닷새 만에 일어난 일입니다. <strong>본인의 유출 항목은 1월 5일 오전 10시부터 확인할 수 있습니다.</strong></p>
+<h2 id="_1">무슨 일인가</h2>
+<ul>
+<li>12월 29일 오전 4시 30분부터 오전 11시 57분까지 외부인이 교내 홈페이지에 불법으로 접근했습니다.</li>
+<li>학교는 서버를 격리하고 공격자 IP와 유출 경로를 막았습니다.</li>
+<li>교육부와 개인정보보호위원회에 신고했고 원주경찰서에 수사를 요청했습니다.</li>
+<li>대상자에게는 문자와 이메일로 알렸습니다.</li>
+</ul>
+<p>유출 항목은 주민등록번호, 학번, 이름, 생년월일, 소속, 연락처, 이메일, 주소, 기본 학적정보입니다. 사람마다 다릅니다.</p>
+<h2 id="12-24">12월 24일 사고와 비교</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>12월 24일 사고</th>
+<th>12월 29일 사고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>침입한 곳</td>
+<td>대표 홈페이지, 연세포털</td>
+<td>미래캠퍼스 교내 홈페이지</td>
+</tr>
+<tr>
+<td>더 포함된 항목</td>
+<td>교직원 계좌번호, 병역정보, 사진</td>
+<td>소속</td>
+</tr>
+<tr>
+<td>본인 확인</td>
+<td>12월 28일부터</td>
+<td>1월 5일 오전 10시부터</td>
+</tr>
+</tbody>
+</table></div>
+<p>두 사고의 공격자가 같은지는 확인되지 않았습니다. 앞선 사고에서 유출 대상이 아니었더라도 미래캠퍼스 구성원이라면 이번에 다시 확인해야 합니다.</p>
+<h2 id="_2">아직 모르는 것</h2>
+<ul>
+<li>피해 인원과 실제로 나간 자료의 양</li>
+<li>침입 방법과 이용된 취약점</li>
+<li>졸업생이 포함되는지</li>
+<li>해커 조직이 연세대 자료라고 주장하는 것과 관련이 있는지</li>
+</ul>
+<h2 id="_3">대상별 할 일</h2>
+<p><strong>재학생, 졸업생, 교직원</strong></p>
+<ol>
+<li>1월 5일 오전 10시 이후 미래캠퍼스 공식 홈페이지에 직접 접속해 유출 항목을 확인합니다.</li>
+<li>학교는 인터넷 주소가 든 문자를 보내지 않는다고 밝혔습니다. 확인 링크가 든 문자는 사칭으로 보고 누르지 마세요.</li>
+<li>확인 전이라도 엠세이퍼(Msafer)에서 내 이름으로 개통된 휴대전화를 보고 가입 제한을 신청합니다.</li>
+<li>거래 은행에서 비대면 계좌 개설과 대출 안심차단을 신청합니다.</li>
+<li>등록금, 장학금, 학적을 내세운 연락을 조심합니다.</li>
+</ol>
+<p><strong>대학과 기업 보안 담당자</strong></p>
+<ol>
+<li>한 곳에서 사고가 나면 분교, 단과대학, 연구소 홈페이지까지 같은 구조와 계정을 쓰는지 바로 확인합니다.</li>
+<li>홈페이지 서버에서 학적 데이터베이스로 바로 연결되는 길이 있는지 찾아 줄입니다.</li>
+<li>쓰지 않는 주민등록번호는 지우고, 남겨야 하는 것은 암호화합니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ul>
+<li>홈페이지 프로그램이 쓰는 데이터베이스 계정은 필요한 표만 읽을 수 있게 제한합니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다. 이번 사고의 침입 방법은 공개되지 않았습니다.</p>
+<ul>
+<li>접근이 약 7시간 반 동안 이어졌고 시작은 새벽이었습니다. 새벽 시간대에 응답량이 갑자기 늘면 당직자에게 알림이 가도록 설정해 두세요.</li>
+<li>공격자 IP 차단은 급한 불을 끄는 조치입니다. IP를 바꿔 다시 들어올 수 있으니 같은 요청 형태를 막는 규칙을 함께 적용하고 취약한 부분을 고쳐야 합니다.</li>
+<li>응답 내용에 주민등록번호 형식이 들어 있으면 막는 기능이 웹방화벽에 있다면 켜져 있는지 확인하세요. 암호화되거나 압축된 파일은 잡지 못할 수 있습니다.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>연세대 미래캠퍼스 구성원은 1월 5일 확인을 기다리기 전에 휴대전화 명의도용과 비대면 대출부터 막아 두는 것이 좋습니다.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210651" target="_blank" rel="noopener noreferrer">미래캠퍼스 해킹 피해 공식 확인(1월 1일)</a></li>
+<li>보안뉴스: <a href="https://www.boannews.com/news/articleView.html?idxno=148384" target="_blank" rel="noopener noreferrer">연말 침해 공지 종합(1월 1일)</a></li>
+<li>연세대학교: <a href="https://mirae.yonsei.ac.kr/bbs/wj/104/945089/artclView.do" target="_blank" rel="noopener noreferrer">12월 24일 사고 공식 안내</a></li>
+<li><a href="https://www.msafer.or.kr/" target="_blank" rel="noopener noreferrer">엠세이퍼</a></li>
+</ul>
+<p>12월 29일 사고의 세부 내용은 학교 안내문을 전한 데일리시큐 보도를 근거로 했습니다. 안내문 원문은 직접 확인하지 못했습니다.</p>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#보안뉴스</span><span class="tag">#연세대</span><span class="tag">#연세대미래캠퍼스</span><span class="tag">#원주</span><span class="tag">#개인정보유출</span><span class="tag">#주민등록번호</span><span class="tag">#명의도용</span><span class="tag">#엠세이퍼</span><span class="tag">#대학보안</span><span class="tag">#정보보안</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2027-01-01-lg-4-companies-job-applicant-leak/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">LG CNS, LG전자, LG화학, LG에너지솔루션 입사지원자 정보도 유출 가능성</span></a>
+<a class="post-nav-link next" href="/posts/2027-01-01-kisa-dev-server-cloud-credential-check/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">개발 서버의 클라우드 키 하나로 운영 서버까지, KISA가 공개한 침해 점검 방법</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2027 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
