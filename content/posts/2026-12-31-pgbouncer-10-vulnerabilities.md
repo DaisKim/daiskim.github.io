@@ -19,7 +19,7 @@ tags:
 excerpt: PostgreSQL 데이터베이스 앞에서 접속을 모아 주는 프로그램 PgBouncer에서 취약점 10건이 한꺼번에 고쳐졌습니다. 가장
   심각한 CVE-2026-145683은 CVSS 9.9점입니다. 한국인터넷진흥원(KISA)도 12월 30일 업데이트를 권고했습니다…
 source:
-  drive_path: 02_발행 대기/2026-12-31_PgBouncer-취약점-10건.md
+  drive_path: 03_발행 완료/2026-12-31_PgBouncer-취약점-10건.md
   drive_id: 1EUmHUlE-SMRUFS-YSxlljOdQmIPxzhK-
   file: 2026-12-31_PgBouncer-취약점-10건.md
 ---

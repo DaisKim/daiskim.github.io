@@ -19,7 +19,7 @@ tags:
 excerpt: 회사 전산팀을 사칭해 직원에게 말을 걸고, 원격 지원 프로그램을 켜게 한 뒤 자료를 빼 가는 공격이 확인됐습니다. 보안업체 팔로알토
   네트웍스(Palo Alto Networks)의 연구팀 유닛42(Unit 42)가 12월 29일 분석 결과를 공개했습니다. 취약점을 뚫은…
 source:
-  drive_path: 02_발행 대기/2026-12-31_가짜-IT지원-SynkLoader.md
+  drive_path: 03_발행 완료/2026-12-31_가짜-IT지원-SynkLoader.md
   drive_id: 1_29er8rxihsV517za7R-yOibJp4EzUPy
   file: 2026-12-31_가짜-IT지원-SynkLoader.md
 ---
