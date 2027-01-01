@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-view="list">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EU8jTkCPPRSGf2YhHaOmTQ7UtXxF7EiMVSjIgNGC6q0">
+<title>파르나스호텔 유출 항목 확대, 객실 예약과 결제·환불 내역도 포함됐습니다 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="파르나스호텔이 지난 12월 초 해킹 사고에서 새로 확인된 유출 항목을 12월 31일 홈페이지에 공지했습니다. 처음에는 식당 예약 정보가 중심이었는데, 객실 예약과 이용 정보, 결제와 환불 내역까지 늘었습니다. 호텔은 새로운 해킹이 아니라 기존 사고를 정밀 조사한…">
+<meta name="keywords" content="보안뉴스, 파르나스호텔, 개인정보유출, 호텔해킹, 객실예약, 환불사기, 피싱주의, 계정관리, 관리자계정, 웹방화벽, 정보보안">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2027-01-01-parnas-hotel-booking-payment-leak/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="파르나스호텔 유출 항목 확대, 객실 예약과 결제·환불 내역도 포함됐습니다">
+<meta property="og:description" content="파르나스호텔이 지난 12월 초 해킹 사고에서 새로 확인된 유출 항목을 12월 31일 홈페이지에 공지했습니다. 처음에는 식당 예약 정보가 중심이었는데, 객실 예약과 이용 정보, 결제와 환불 내역까지 늘었습니다. 호텔은 새로운 해킹이 아니라 기존 사고를 정밀 조사한…">
+<meta property="og:url" content="https://daiskim.github.io/posts/2027-01-01-parnas-hotel-booking-payment-leak/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2027-01-01T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-01T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="보안뉴스">
+<meta property="article:tag" content="파르나스호텔">
+<meta property="article:tag" content="개인정보유출">
+<meta property="article:tag" content="호텔해킹">
+<meta property="article:tag" content="객실예약">
+<meta property="article:tag" content="환불사기">
+<meta property="article:tag" content="피싱주의">
+<meta property="article:tag" content="계정관리">
+<meta property="article:tag" content="관리자계정">
+<meta property="article:tag" content="웹방화벽">
+<meta property="article:tag" content="정보보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="파르나스호텔 유출 항목 확대, 객실 예약과 결제·환불 내역도 포함됐습니다">
+<meta name="twitter:description" content="파르나스호텔이 지난 12월 초 해킹 사고에서 새로 확인된 유출 항목을 12월 31일 홈페이지에 공지했습니다. 처음에는 식당 예약 정보가 중심이었는데, 객실 예약과 이용 정보, 결제와 환불 내역까지 늘었습니다. 호텔은 새로운 해킹이 아니라 기존 사고를 정밀 조사한…">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var v=localStorage.getItem('daiskim-view');document.documentElement.setAttribute('data-view',v==='card'?'card':'list');}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "파르나스호텔 유출 항목 확대, 객실 예약과 결제·환불 내역도 포함됐습니다", "description": "파르나스호텔이 지난 12월 초 해킹 사고에서 새로 확인된 유출 항목을 12월 31일 홈페이지에 공지했습니다. 처음에는 식당 예약 정보가 중심이었는데, 객실 예약과 이용 정보, 결제와 환불 내역까지 늘었습니다. 호텔은 새로운 해킹이 아니라 기존 사고를 정밀 조사한…", "datePublished": "2027-01-01T09:00:00+09:00", "dateModified": "2027-01-01T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2027-01-01-parnas-hotel-booking-payment-leak/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2027-01-01-parnas-hotel-booking-payment-leak/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "파르나스호텔", "개인정보유출", "호텔해킹", "객실예약", "환불사기", "피싱주의", "계정관리", "관리자계정", "웹방화벽", "정보보안"], "wordCount": 1451, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2027-01-01">2027년 1월 1일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 3분 읽기</span>
+      
+    </div>
+    <h1 class="post-title">파르나스호텔 유출 항목 확대, 객실 예약과 결제·환불 내역도 포함됐습니다</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">무엇이 늘었나</a></li><li><a href="#_2">지금까지의 경과</a></li><li><a href="#_3">아직 모르는 것</a></li><li><a href="#_4">대상별 할 일</a></li><li><a href="#ips">IPS와 웹방화벽 관점</a></li><li><a href="#_5">한 줄 정리</a></li><li><a href="#_6">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>기준일: 2027년 1월 1일 오전 10시 21분 (한국시간)</p>
+<p>파르나스호텔이 지난 12월 초 해킹 사고에서 새로 확인된 유출 항목을 12월 31일 홈페이지에 공지했습니다. 처음에는 식당 예약 정보가 중심이었는데, 객실 예약과 이용 정보, 결제와 환불 내역까지 늘었습니다. 호텔은 <strong>새로운 해킹이 아니라 기존 사고를 정밀 조사한 결과</strong>라고 설명했습니다.</p>
+<h2 id="_1">무엇이 늘었나</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>유출 항목</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12월 7일 공지</td>
+<td>이름, 전화번호, 이메일, 성별, 식음료 업장 예약 정보, 객실 내 식사 이용 정보</td>
+</tr>
+<tr>
+<td>12월 31일 추가</td>
+<td>객실 예약·이용 정보, 결제·환불 내역, 회원 여부와 등급</td>
+</tr>
+</tbody>
+</table></div>
+<p>항목은 고객마다 다릅니다. 결제 내역이 포함됐다고 해서 카드번호가 유출됐다는 뜻은 아닙니다. 보도에 나온 유출 항목에 카드번호는 없지만, 결제 내역에 무엇이 담겼는지는 자세히 나오지 않았습니다.</p>
+<h2 id="_2">지금까지의 경과</h2>
+<ul>
+<li><strong>9월 24~25일:</strong> 멤버십 '파르나스 리워즈' 회원정보에 무단 접근이 있었습니다.</li>
+<li><strong>12월 4일:</strong> 식음 예약 시스템에서 외부인이 고객정보를 조회한 정황을 발견하고 접근을 막았습니다.</li>
+<li><strong>12월 7일:</strong> 홈페이지에 사과문을 올리고 고객에게 개별 통지했습니다.</li>
+<li><strong>12월 31일:</strong> 정밀 조사에서 확인된 항목을 추가로 공지했습니다.</li>
+</ul>
+<p>약 두 달 반 사이에 사고가 두 번 있었습니다. 두 사고가 서로 관련이 있는지는 확인되지 않았습니다.</p>
+<p>12월 사고의 원인으로는 <strong>외부 개발사가 만든 임시 관리자 계정</strong>이 지목됐습니다. 지이코노미 보도에 따르면 인수인계 때 이 계정이 빠져 회사의 계정 관리 대상에 들어 있지 않았습니다. 호텔은 해당 계정을 막고 시스템의 기존 인증정보를 모두 새로 발급했습니다.</p>
+<h2 id="_3">아직 모르는 것</h2>
+<ul>
+<li>피해 고객 수</li>
+<li>어느 호텔과 식당이 해당되는지</li>
+<li>결제 내역에 담긴 구체적인 정보</li>
+</ul>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>호텔을 이용했거나 예약한 고객</strong></p>
+<ol>
+<li>호텔 홈페이지의 공지와 개별 안내를 확인합니다. 검색 결과나 문자 링크가 아니라 주소를 직접 입력해 들어가세요.</li>
+<li>환불, 예약 확인, 추가 결제를 이유로 보낸 링크는 누르지 마세요. 숙박 날짜나 결제 금액을 정확히 알고 있어도 진짜라는 증거가 되지 않습니다.</li>
+<li>호텔은 예약 확정을 위해 추가 예약금을 요구하지 않는다고 안내했습니다. 그런 연락을 받으면 호텔 대표번호로 직접 물어보세요.</li>
+<li>의심스러운 곳에 카드 정보를 입력했다면 바로 카드사에 연락해 정지하거나 재발급받습니다.</li>
+</ol>
+<p><strong>예약 시스템을 운영하는 기업</strong></p>
+<ol>
+<li>외부 개발사가 만든 계정을 모두 찾습니다. 시험용, 임시, 점검용 계정도 포함합니다.</li>
+<li>개발사에서 인수할 때 계정 목록을 문서로 받고, 쓰지 않는 계정은 그날 끕니다.</li>
+<li>직원 명단과 시스템의 실제 계정을 정기적으로 맞춰 봅니다. 주인이 없는 계정이 나오면 막고 기록을 확인합니다.</li>
+<li>사고 직후 공지에는 조사 중인 항목이 있다고 함께 적으세요. 나중에 항목이 늘어도 고객이 미리 대비할 수 있습니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ul>
+<li>임시 계정에는 만료일을 넣으세요. 기한이 지나면 저절로 꺼지도록 만들면 인수인계에서 빠져도 위험이 줄어듭니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>살아 있는 관리자 계정으로 정상 로그인하면 IPS나 웹방화벽은 공격으로 보지 않습니다. 계정 관리와 접속 위치 제한이 먼저입니다.</li>
+<li>관리자 화면은 인터넷에서 분리하고, 외부 개발사도 VPN과 추가 인증을 거쳐 들어오게 하세요.</li>
+<li>한 계정이 짧은 시간에 고객정보를 많이 조회하면 경보가 울리도록 기준을 정해 두세요. 로그인은 정상이어도 조회량은 평소와 다르게 나타납니다.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>파르나스호텔 이용 고객은 숙박과 결제 내역까지 아는 환불 사기에 대비하고, 기업은 개발사가 남긴 임시 관리자 계정부터 찾아 끄세요.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210640" target="_blank" rel="noopener noreferrer">유출 항목 확대, 1월 1일</a></li>
+<li>데일리팝: <a href="http://www.dailypop.kr/news/articleView.html?idxno=105577" target="_blank" rel="noopener noreferrer">9월과 12월 사고 비교</a></li>
+<li>지이코노미: <a href="https://www.geconomy.co.kr/news/article.html?no=326677" target="_blank" rel="noopener noreferrer">임시 관리자 계정과 12월 사고</a></li>
+</ul>
+<p>호텔 공지 원문은 직접 확인하지 못했습니다. 추가된 항목은 데일리시큐, 임시 관리자 계정은 지이코노미의 보도로 확인했습니다.</p>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#보안뉴스</span><span class="tag">#파르나스호텔</span><span class="tag">#개인정보유출</span><span class="tag">#호텔해킹</span><span class="tag">#객실예약</span><span class="tag">#환불사기</span><span class="tag">#피싱주의</span><span class="tag">#계정관리</span><span class="tag">#관리자계정</span><span class="tag">#웹방화벽</span><span class="tag">#정보보안</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2027-01-01-langfuse-worker-rce/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">랭퓨즈(Langfuse) 취약점, AI 서비스 로그를 모아 둔 서버라면 업데이트하세요</span></a>
+<a class="post-nav-link next" href="/posts/2027-01-01-snu-google-mail-vendor-hack/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">서울대 구글 메일 이용자 정보 유출, 유지보수 업체 에쓰비씨테크놀러지가 해킹됐습니다</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2027 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

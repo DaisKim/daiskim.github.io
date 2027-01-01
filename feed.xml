@@ -881,6 +881,260 @@
 <p>사고 내용과 회사 설명은 기준일 현재 위 보도 한 건을 근거로 했습니다. 회사의 안내문 원문은 직접 확인하지 못했습니다.</p>]]></content:encoded>
   </item>
   <item>
+    <title>OpenSSH 10.7, 보안 수정이 대거 들어갔지만 먼저 확인할 것이 있습니다</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-openssh-10-7-security-update/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-openssh-10-7-security-update/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>OpenSSH</category><category>SSH</category><category>리눅스</category><category>서버보안</category><category>서버관리</category><category>SSH키</category><category>Ed25519</category><category>AI보안</category><category>취약점</category><category>정보보안</category>
+    <description>서버 원격 접속에 가장 널리 쓰이는 프로그램 OpenSSH의 10.7 버전이 12월 28일 나왔습니다. 개발팀은 10.6 이후 반영한 변경이 2025년 한 해 전체보다 많다고 밝혔습니다. 보안 수정도 많지만 기본 설정의 서버가 바로 뚫리는 결함이 공개된 것은…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오후 1시 22분 (한국시간)</p>
+<p>서버 원격 접속에 가장 널리 쓰이는 프로그램 OpenSSH의 10.7 버전이 12월 28일 나왔습니다. 개발팀은 10.6 이후 반영한 변경이 2025년 한 해 전체보다 많다고 밝혔습니다. 보안 수정도 많지만 <strong>기본 설정의 서버가 바로 뚫리는 결함이 공개된 것은 아닙니다.</strong> 급히 직접 설치하기보다 배포판의 업데이트를 받고, 바뀐 동작을 미리 점검하는 편이 안전합니다.</p>
+<h2 id="_1">눈여겨볼 보안 수정 세 가지</h2>
+<p>개발팀은 아래 세 가지를 뺀 나머지 보안 결함은 영향이 작거나, 실제로 도달하기 어렵거나, 드문 설정이 필요하다고 설명했습니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>대상</th>
+<th>내용</th>
+<th>해당하는 경우</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>접속하는 PC(클라이언트)</td>
+<td>악성 서버에 접속하면 메모리 결함이 생김</td>
+<td>연결 공유를 기본이 아닌 프록시 방식으로 쓸 때</td>
+</tr>
+<tr>
+<td>커버로스 인증 서버</td>
+<td>중간에 있는 공격자가 인증표를 바꿔치기함</td>
+<td>공격자도 그 서버의 정상 계정이 있고, 인증 서버 설정이 특정 조건일 때</td>
+</tr>
+<tr>
+<td>LDNS 기능을 넣은 빌드</td>
+<td>가짜 서버를 진짜로 믿을 수 있음</td>
+<td>DNS로 서버를 확인하는 선택 기능을 잘못 설정했을 때</td>
+</tr>
+</tbody>
+</table></div>
+<p>세 가지 모두 특정한 설정에서만 문제가 됩니다. 기준일까지 확인한 자료에서 실제 공격 사례는 찾지 못했습니다.</p>
+<h2 id="_2">올리기 전에 확인할 변경</h2>
+<ul>
+<li><strong>새 키의 기본 종류가 바뀝니다.</strong> 종류를 지정하지 않고 키를 만들면 Ed25519 대신 ECDSA P-384 키가 나옵니다. 파일 이름도 달라져 자동화 스크립트가 멈출 수 있습니다. 쓰던 Ed25519 키는 계속 쓸 수 있습니다.</li>
+<li><strong>비활성 계정 정책을 지킵니다.</strong> 리눅스에서 비밀번호 만료 뒤 비활성 기간이 지난 계정은 로그인이 막힙니다.</li>
+<li><strong>커버로스 확인이 엄격해집니다.</strong> MIT 커버로스 비밀번호 인증을 쓰는데 서버의 키 파일(keytab)이 없거나 서버 이름이 빠져 있으면 로그인이 실패할 수 있습니다.</li>
+<li><strong>명령에 적는 서버와 사용자 이름에 별표나 물음표 같은 문자를 쓸 수 없습니다.</strong></li>
+<li><strong>파일 전송 서버는 리눅스의 /proc 경로를 기본으로 거부합니다.</strong></li>
+</ul>
+<p>다음 버전에서는 오래된 키 교환 방식 일부가 기본으로 꺼질 예정입니다. 오래된 장비에 SSH로 접속한다면 지금부터 지원 여부를 확인해 두세요.</p>
+<h2 id="_3">왜 이렇게 많이 고쳤나</h2>
+<p>개발팀은 이번에 들어온 제보 가운데 상당수가 AI 모델이 찾았거나 AI의 도움을 받은 것이라고 밝혔습니다. 변경 기록에는 AI 업체 앤트로픽(Anthropic)의 점검 도구가 제보했다는 항목이 여럿 있습니다. 개발팀은 당분간 수정판을 더 자주 내겠다고 했습니다. 운영하는 쪽에서는 SSH 업데이트 주기가 짧아진다고 보고 준비해야 합니다.</p>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>서버 운영자</strong></p>
+<ol>
+<li>우분투, 데비안, 레드햇 같은 배포판을 쓴다면 배포판이 내는 보안 업데이트를 적용합니다. 번호가 10.7이 아니어도 필요한 수정만 넣어 배포하는 경우가 많습니다.</li>
+<li>직접 빌드해 쓰는 서버는 시험 서버에서 로그인, 파일 전송, 자동화 작업을 확인한 뒤 올립니다.</li>
+<li>업데이트할 때는 기존 접속을 끊지 말고, 새 창으로 접속이 되는지 먼저 확인합니다. 콘솔 같은 다른 접속 경로도 준비해 두세요.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ol>
+<li>키를 자동으로 만드는 스크립트에는 키 종류를 직접 적습니다.</li>
+<li>연결 공유를 프록시 방식으로 쓰고 있다면 믿을 수 있는 서버에만 접속합니다.</li>
+</ol>
+<p><strong>기업 보안 담당자</strong></p>
+<ul>
+<li>네트워크 장비와 보안 장비에도 OpenSSH가 들어 있습니다. 제조사의 업데이트 계획을 확인하고, 관리용 SSH는 정해진 IP에서만 열어 두세요.</li>
+</ul>
+<p><strong>일반인</strong></p>
+<ul>
+<li>따로 할 일은 없습니다. 운영체제 업데이트를 켜 두면 됩니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>SSH 통신은 암호화되어 있어 IPS가 명령 내용을 볼 수 없습니다. 접속 위치 제한과 반복 로그인 시도 탐지가 현실적인 역할입니다.</li>
+<li>IPS나 취약점 스캐너가 SSH 버전 문구만 보고 취약하다고 알릴 수 있습니다. 배포판이 수정만 따로 넣었다면 오탐이므로 설치된 패키지 버전으로 확인하세요.</li>
+<li>새 키 교환 방식이 늘면서 처음 주고받는 데이터가 커집니다. 오래된 장비가 이런 접속을 비정상으로 막지 않는지 시험해 보세요.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>OpenSSH 10.7은 서둘러 직접 설치할 일이 아니라, 배포판 업데이트를 꾸준히 받으면서 키 종류와 로그인 정책이 바뀌는 점을 미리 점검할 일입니다.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>OpenSSH: <a href="https://www.openssh.org/txt/release-10.7" target="_blank" rel="noopener noreferrer">10.7 변경 기록</a></li>
+<li>더해커뉴스(The Hacker News): <a href="https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html" target="_blank" rel="noopener noreferrer">주간 보안 소식 모음</a></li>
+<li>TecAdmin: <a href="https://tecadmin.net/openssh-10-7-released/" target="_blank" rel="noopener noreferrer">관리자가 확인할 변경</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
+    <title>서울대 구글 메일 이용자 정보 유출, 유지보수 업체 에쓰비씨테크놀러지가 해킹됐습니다</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-snu-google-mail-vendor-hack/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-snu-google-mail-vendor-hack/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>서울대</category><category>구글메일</category><category>에쓰비씨테크놀러지</category><category>개인정보유출</category><category>대학해킹</category><category>피싱주의</category><category>2단계인증</category><category>위탁업체보안</category><category>구글워크스페이스</category><category>정보보안</category>
+    <description>서울대학교에서 구글 이메일을 쓰는 구성원의 이름과 이메일 주소, 소속이 유출됐습니다. 구글이 해킹된 것은 아닙니다. 이메일 서비스를 관리하는 외부 업체 에쓰비씨테크놀러지에서 침해 사고가 났습니다. 메일 비밀번호는 유출되지 않은 것으로 알려졌습니다.</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오후 12시 21분 (한국시간)</p>
+<p>서울대학교에서 구글 이메일을 쓰는 구성원의 이름과 이메일 주소, 소속이 유출됐습니다. 구글이 해킹된 것은 아닙니다. 이메일 서비스를 관리하는 외부 업체 에쓰비씨테크놀러지에서 침해 사고가 났습니다. <strong>메일 비밀번호는 유출되지 않은 것으로 알려졌습니다.</strong></p>
+<h2 id="_1">무슨 일인가</h2>
+<ul>
+<li><strong>유출 시점:</strong> 2026년 12월 30일 오후 3시 11분께</li>
+<li><strong>원인:</strong> 이메일 서비스 유지보수 업체의 침해 사고</li>
+<li><strong>유출된 정보:</strong> 이름, 이메일 주소, 소속, 학생과 교직원 구분</li>
+<li><strong>학교의 조치:</strong> 공격자 IP와 유출 경로를 막고, 업체 시스템의 보안을 점검했습니다.</li>
+</ul>
+<p>데일리시큐는 서울대가 12월 31일 오후 1시 33분에 긴급 공지를 냈다고 전했습니다. 메일 본문과 첨부파일은 공지된 유출 항목에 없습니다.</p>
+<h2 id="_2">아직 모르는 것</h2>
+<ul>
+<li>유출된 인원</li>
+<li>업체에 침입한 방법</li>
+<li>같은 업체에 맡긴 다른 학교나 기관도 영향을 받았는지</li>
+</ul>
+<h2 id="_3">최근 대학에서 이어진 사고</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>대학</th>
+<th>시점</th>
+<th>알려진 유출 정보</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>서울대 중앙도서관</td>
+<td>11월 20일</td>
+<td>아이디, 이름, 학번, 휴대전화, 주소 등</td>
+</tr>
+<tr>
+<td>경희대</td>
+<td>12월 11일</td>
+<td>주민등록번호, 암호화된 비밀번호 등</td>
+</tr>
+<tr>
+<td>연세대</td>
+<td>12월 24일</td>
+<td>주민등록번호, 계좌번호, 병역 정보 등</td>
+</tr>
+</tbody>
+</table></div>
+<p>서울대 구성원은 한 달여 사이에 두 번째입니다. 11월에 유출된 학번, 휴대전화와 이번의 소속, 이메일이 합쳐지면 더 그럴듯한 사칭이 가능해집니다. 교육부는 12월 25일 전국 380여 개 대학에 해외 IP의 시스템 접속을 제한하라고 권고했습니다.</p>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>서울대 학생과 교직원</strong></p>
+<ol>
+<li>구글 계정의 2단계 인증을 켭니다. 학교도 권고한 조치입니다.</li>
+<li>교수, 학회, 행정실, 금융기관을 내세운 메일을 조심하세요. 내 이름과 학과를 정확히 적었더라도 진짜라는 증거가 아닙니다.</li>
+<li>메일의 링크로 로그인하지 마세요. 주소를 직접 입력해 들어갑니다.</li>
+<li>장학금, 계정 확인, 논문 심사를 이유로 로그인이나 파일 실행을 요구하면 보낸 사람에게 다른 방법으로 확인합니다.</li>
+<li>2단계 인증 번호는 누구에게도 알려 주지 마세요.</li>
+</ol>
+<p><strong>같은 방식으로 메일을 맡긴 학교와 기업</strong></p>
+<ol>
+<li>유지보수 업체에 우리 기관의 자료가 영향을 받았는지 확인합니다.</li>
+<li>업체가 가진 관리자 권한을 목록으로 만들고, 꼭 필요한 권한만 남깁니다. 사용자 명단을 내려받는 권한부터 보세요.</li>
+<li>구글 관리 화면의 감사 기록에서 명단 조회와 내려받기, 새로 연결된 앱을 확인합니다.</li>
+<li>업체 서버에 우리 구성원 명단이 저장돼 있다면 왜 필요한지 묻고, 필요 없으면 지우게 합니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ul>
+<li>구글 워크스페이스와 연동할 때는 읽기 전용이나 필요한 범위만 허용하세요. 연동용 키는 서버에 평문으로 두지 말고 주기적으로 바꿉니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>학교나 회사의 앞단 장비로는 외부 업체에서 난 침입을 볼 수 없습니다. 클라우드 서비스의 감사 기록을 모아 보는 것이 먼저입니다.</li>
+<li>업체의 관리 접속은 정해진 IP와 추가 인증을 거치게 하고, 그 밖의 위치에서 들어오면 경보를 내세요.</li>
+<li>해외 IP 차단은 쉽게 적용할 수 있지만 국내 서버를 거친 공격은 막지 못합니다. 유학생과 해외 연구자의 접속도 막힐 수 있으니 예외 절차를 함께 준비하세요.</li>
+<li>메일 보안 장비가 있다면 학교 이름을 흉내 낸 외부 도메인 메일을 당분간 더 엄격하게 거르도록 조정할 만합니다.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>메일 비밀번호는 유출되지 않았다고 알려졌지만, 이름과 소속을 아는 사칭 메일에 대비해 2단계 인증부터 켜세요.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210646" target="_blank" rel="noopener noreferrer">유지보수 업체 해킹 여파</a></li>
+<li>헤럴드경제: <a href="https://biz.heraldcorp.com/article/10985945" target="_blank" rel="noopener noreferrer">서울대와 다른 대학의 사고</a></li>
+<li>서울경제: <a href="https://m.sedaily.com/article/20133395" target="_blank" rel="noopener noreferrer">서울대 이메일 개인정보 유출</a></li>
+</ul>
+<p>서울대의 공지 원문은 직접 열지 못해 보도로 확인했습니다. 공지 날짜는 보도마다 12월 31일과 1월 1일로 다릅니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>파르나스호텔 유출 항목 확대, 객실 예약과 결제·환불 내역도 포함됐습니다</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-parnas-hotel-booking-payment-leak/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-parnas-hotel-booking-payment-leak/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>파르나스호텔</category><category>개인정보유출</category><category>호텔해킹</category><category>객실예약</category><category>환불사기</category><category>피싱주의</category><category>계정관리</category><category>관리자계정</category><category>웹방화벽</category><category>정보보안</category>
+    <description>파르나스호텔이 지난 12월 초 해킹 사고에서 새로 확인된 유출 항목을 12월 31일 홈페이지에 공지했습니다. 처음에는 식당 예약 정보가 중심이었는데, 객실 예약과 이용 정보, 결제와 환불 내역까지 늘었습니다. 호텔은 새로운 해킹이 아니라 기존 사고를 정밀 조사한…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오전 10시 21분 (한국시간)</p>
+<p>파르나스호텔이 지난 12월 초 해킹 사고에서 새로 확인된 유출 항목을 12월 31일 홈페이지에 공지했습니다. 처음에는 식당 예약 정보가 중심이었는데, 객실 예약과 이용 정보, 결제와 환불 내역까지 늘었습니다. 호텔은 <strong>새로운 해킹이 아니라 기존 사고를 정밀 조사한 결과</strong>라고 설명했습니다.</p>
+<h2 id="_1">무엇이 늘었나</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>유출 항목</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12월 7일 공지</td>
+<td>이름, 전화번호, 이메일, 성별, 식음료 업장 예약 정보, 객실 내 식사 이용 정보</td>
+</tr>
+<tr>
+<td>12월 31일 추가</td>
+<td>객실 예약·이용 정보, 결제·환불 내역, 회원 여부와 등급</td>
+</tr>
+</tbody>
+</table></div>
+<p>항목은 고객마다 다릅니다. 결제 내역이 포함됐다고 해서 카드번호가 유출됐다는 뜻은 아닙니다. 보도에 나온 유출 항목에 카드번호는 없지만, 결제 내역에 무엇이 담겼는지는 자세히 나오지 않았습니다.</p>
+<h2 id="_2">지금까지의 경과</h2>
+<ul>
+<li><strong>9월 24~25일:</strong> 멤버십 '파르나스 리워즈' 회원정보에 무단 접근이 있었습니다.</li>
+<li><strong>12월 4일:</strong> 식음 예약 시스템에서 외부인이 고객정보를 조회한 정황을 발견하고 접근을 막았습니다.</li>
+<li><strong>12월 7일:</strong> 홈페이지에 사과문을 올리고 고객에게 개별 통지했습니다.</li>
+<li><strong>12월 31일:</strong> 정밀 조사에서 확인된 항목을 추가로 공지했습니다.</li>
+</ul>
+<p>약 두 달 반 사이에 사고가 두 번 있었습니다. 두 사고가 서로 관련이 있는지는 확인되지 않았습니다.</p>
+<p>12월 사고의 원인으로는 <strong>외부 개발사가 만든 임시 관리자 계정</strong>이 지목됐습니다. 지이코노미 보도에 따르면 인수인계 때 이 계정이 빠져 회사의 계정 관리 대상에 들어 있지 않았습니다. 호텔은 해당 계정을 막고 시스템의 기존 인증정보를 모두 새로 발급했습니다.</p>
+<h2 id="_3">아직 모르는 것</h2>
+<ul>
+<li>피해 고객 수</li>
+<li>어느 호텔과 식당이 해당되는지</li>
+<li>결제 내역에 담긴 구체적인 정보</li>
+</ul>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>호텔을 이용했거나 예약한 고객</strong></p>
+<ol>
+<li>호텔 홈페이지의 공지와 개별 안내를 확인합니다. 검색 결과나 문자 링크가 아니라 주소를 직접 입력해 들어가세요.</li>
+<li>환불, 예약 확인, 추가 결제를 이유로 보낸 링크는 누르지 마세요. 숙박 날짜나 결제 금액을 정확히 알고 있어도 진짜라는 증거가 되지 않습니다.</li>
+<li>호텔은 예약 확정을 위해 추가 예약금을 요구하지 않는다고 안내했습니다. 그런 연락을 받으면 호텔 대표번호로 직접 물어보세요.</li>
+<li>의심스러운 곳에 카드 정보를 입력했다면 바로 카드사에 연락해 정지하거나 재발급받습니다.</li>
+</ol>
+<p><strong>예약 시스템을 운영하는 기업</strong></p>
+<ol>
+<li>외부 개발사가 만든 계정을 모두 찾습니다. 시험용, 임시, 점검용 계정도 포함합니다.</li>
+<li>개발사에서 인수할 때 계정 목록을 문서로 받고, 쓰지 않는 계정은 그날 끕니다.</li>
+<li>직원 명단과 시스템의 실제 계정을 정기적으로 맞춰 봅니다. 주인이 없는 계정이 나오면 막고 기록을 확인합니다.</li>
+<li>사고 직후 공지에는 조사 중인 항목이 있다고 함께 적으세요. 나중에 항목이 늘어도 고객이 미리 대비할 수 있습니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ul>
+<li>임시 계정에는 만료일을 넣으세요. 기한이 지나면 저절로 꺼지도록 만들면 인수인계에서 빠져도 위험이 줄어듭니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>살아 있는 관리자 계정으로 정상 로그인하면 IPS나 웹방화벽은 공격으로 보지 않습니다. 계정 관리와 접속 위치 제한이 먼저입니다.</li>
+<li>관리자 화면은 인터넷에서 분리하고, 외부 개발사도 VPN과 추가 인증을 거쳐 들어오게 하세요.</li>
+<li>한 계정이 짧은 시간에 고객정보를 많이 조회하면 경보가 울리도록 기준을 정해 두세요. 로그인은 정상이어도 조회량은 평소와 다르게 나타납니다.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>파르나스호텔 이용 고객은 숙박과 결제 내역까지 아는 환불 사기에 대비하고, 기업은 개발사가 남긴 임시 관리자 계정부터 찾아 끄세요.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210640" target="_blank" rel="noopener noreferrer">유출 항목 확대, 1월 1일</a></li>
+<li>데일리팝: <a href="http://www.dailypop.kr/news/articleView.html?idxno=105577" target="_blank" rel="noopener noreferrer">9월과 12월 사고 비교</a></li>
+<li>지이코노미: <a href="https://www.geconomy.co.kr/news/article.html?no=326677" target="_blank" rel="noopener noreferrer">임시 관리자 계정과 12월 사고</a></li>
+</ul>
+<p>호텔 공지 원문은 직접 확인하지 못했습니다. 추가된 항목은 데일리시큐, 임시 관리자 계정은 지이코노미의 보도로 확인했습니다.</p>]]></content:encoded>
+  </item>
+  <item>
     <title>랭퓨즈(Langfuse) 취약점, AI 서비스 로그를 모아 둔 서버라면 업데이트하세요</title>
     <link>https://daiskim.github.io/posts/2027-01-01-langfuse-worker-rce/</link>
     <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-langfuse-worker-rce/</guid>
@@ -1392,6 +1646,338 @@
 <p>CTO의 X 게시글은 원문 대신 이를 전한 기사로 확인했습니다. 러너 배정 제한, 토큰, 고객 한 곳에 관한 내용은 HOL 글에서만 확인했습니다.</p>]]></content:encoded>
   </item>
   <item>
+    <title>리눅스 더티 랩(Dirty Wrap) 취약점, 우분투는 아직 수정판을 기다리는 중</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-linux-dirty-wrap-ubuntu-patch-pending/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-linux-dirty-wrap-ubuntu-patch-pending/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>리눅스</category><category>더티랩</category><category>DirtyWrap</category><category>우분투</category><category>데비안</category><category>알마리눅스</category><category>커널취약점</category><category>도커보안</category><category>서버보안</category><category>정보보안</category>
+    <description>리눅스 서버에 일반 계정으로 들어온 사람이 관리자(root) 권한을 얻을 수 있는 취약점 CVE-2026-145930, 이른바 더티 랩의 공격 코드가 12월 16일부터 공개돼 있습니다. 데비안과 알마리눅스는 수정된 커널을 내놓았지만, 우분투는 12월 31일 확인…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오전 2시 22분 (한국시간)</p>
+<p>리눅스 서버에 일반 계정으로 들어온 사람이 관리자(root) 권한을 얻을 수 있는 취약점 CVE-2026-145930, 이른바 더티 랩의 공격 코드가 12월 16일부터 공개돼 있습니다. 데비안과 알마리눅스는 수정된 커널을 내놓았지만, <strong>우분투는 12월 31일 확인 시점에도 정식 배포 전이었습니다.</strong> 우분투 서버는 커널 업데이트가 나올 때까지 임시 조치가 필요합니다.</p>
+<h2 id="_1">어떤 취약점인가</h2>
+<p>커널에서 암호화 통신을 처리하는 기능(kTLS)의 결함입니다. 읽기만 허용된 파일의 내용이 메모리에서 바뀔 수 있고, 이를 이용해 관리자 권한을 얻습니다. 심각도는 10점 만점에 7.8점입니다.</p>
+<ul>
+<li><strong>영향받는 커널:</strong> 2018년에 나온 4.20부터 수정판 직전까지. 레드햇 계열 8 버전은 숫자가 4.18이어도 해당 기능이 들어 있어 영향을 받습니다.</li>
+<li><strong>공격 조건:</strong> 서버 안에서 프로그램을 실행할 수 있어야 합니다. 인터넷에서 바로 뚫리는 취약점은 아닙니다.</li>
+<li><strong>실제 공격:</strong> 공개된 공격 코드는 있지만, 구체적인 피해 사례는 찾지 못했습니다. 미국 CISA의 악용 목록에도 없습니다.</li>
+<li><strong>컨테이너:</strong> 발견자는 우분투 22.04와 24.04에서 기본 설정의 도커 컨테이너를 벗어나 서버 관리자 권한을 얻었다고 했습니다. 서버에 tls 모듈이 올라와 있을 때입니다. 제조사가 확인한 내용은 아닙니다.</li>
+</ul>
+<h2 id="_2">배포판별 상태</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>배포판</th>
+<th>상태</th>
+<th>수정된 버전</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>우분투 26.04, 24.04, 22.04</td>
+<td>배포 대기</td>
+<td>24.04는 6.8.0-166.166, 22.04는 5.15.0-220.230 예정</td>
+</tr>
+<tr>
+<td>우분투 20.04</td>
+<td>수정 필요, 일정 없음</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>데비안 13</td>
+<td>수정됨</td>
+<td>6.12.122-1</td>
+</tr>
+<tr>
+<td>데비안 12</td>
+<td>수정됨</td>
+<td>6.1.195-1</td>
+</tr>
+<tr>
+<td>알마리눅스 10</td>
+<td>수정됨</td>
+<td>6.12.0-264.27.2</td>
+</tr>
+<tr>
+<td>알마리눅스 9</td>
+<td>수정됨</td>
+<td>5.14.0-741.37.2</td>
+</tr>
+<tr>
+<td>알마리눅스 8</td>
+<td>수정됨</td>
+<td>4.18.0-553.200.2</td>
+</tr>
+<tr>
+<td>레드햇 8, 9, 10</td>
+<td>12월 22일 공지 기준 준비 중</td>
+<td>최신 공지 확인 필요</td>
+</tr>
+<tr>
+<td>록키 리눅스 8, 9, 10</td>
+<td>12월 17일 확인 기준 없음</td>
+<td>최신 공지 확인 필요</td>
+</tr>
+</tbody>
+</table></div>
+<p>우분투 상태는 12월 31일에 갱신된 공식 보안 페이지에서 직접 확인했습니다. 클라우드용 커널(linux-aws 등)은 일정이 다를 수 있습니다.</p>
+<h2 id="_3">대상별 할 일</h2>
+<p><strong>서버 관리자</strong></p>
+<ol>
+<li>수정판이 나온 배포판은 커널을 올리고 <strong>재부팅합니다.</strong> 설치만 하고 재부팅하지 않으면 옛 커널이 계속 돕니다.</li>
+<li>수정판이 없으면 tls 모듈을 막습니다. 먼저 아래 주의 사항을 확인하세요.
+   - 설정 파일 /etc/modprobe.d/dirtywrap.conf 에 install tls /bin/false 한 줄을 넣고, 이미 올라온 모듈은 modprobe -r tls 로 내립니다.
+   - blacklist 설정만으로는 막히지 않습니다.</li>
+<li>여러 사람이 접속하는 서버, 빌드 서버, 컨테이너 서버부터 처리합니다.</li>
+<li>커널을 올린 뒤에는 넣어 둔 설정 파일을 지웁니다.</li>
+</ol>
+<p><strong>임시 조치 전 주의</strong></p>
+<ul>
+<li>네트워크 카드를 묶어 쓰는 본딩(bonding)은 tls 모듈이 필요합니다. 본딩을 쓰는 서버에서 막으면 <strong>네트워크가 끊깁니다.</strong></li>
+<li>일부 멜라녹스(Mellanox)와 첼시오(Chelsio) 네트워크 카드 드라이버도 이 모듈이 필요하다는 보고가 있습니다. 원격 서버라면 시험 서버에서 재부팅까지 확인하세요.</li>
+<li>일반적인 nginx, OpenSSL, SSH의 암호화 통신은 이 모듈이 없어도 동작합니다.</li>
+</ul>
+<p><strong>개발자</strong></p>
+<ul>
+<li>컨테이너 이미지를 업데이트해도 해결되지 않습니다. 컨테이너는 서버의 커널을 같이 쓰므로 서버를 고쳐야 합니다.</li>
+</ul>
+<p><strong>리눅스를 직접 관리하지 않는 일반인</strong></p>
+<ul>
+<li>따로 할 일은 없습니다. 웹호스팅을 쓴다면 업체의 점검 공지를 확인하세요.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>이 취약점은 서버 안에서 동작하므로 IPS와 웹방화벽이 직접 막을 수 없습니다.</li>
+<li>그래도 역할은 있습니다. 공격자는 먼저 웹 취약점이나 유출된 계정으로 일반 권한을 얻어야 합니다. 웹쉘 업로드와 명령 실행 규칙을 차단 모드로 두면 앞 단계를 끊을 수 있습니다.</li>
+<li>웹 서버 계정이 관리자 셸을 실행하거나, 쓰지 않던 tls 모듈이 올라오면 경보를 거세요.</li>
+<li>침해가 의심되면 재부팅 전에 메모리 증거부터 확보합니다. 바뀐 내용은 메모리에만 있어 재부팅하면 사라집니다.</li>
+<li>보안 장비도 리눅스로 만든 제품이 많습니다. 장비 제조사의 공지도 확인하세요.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>공격 코드는 공개됐는데 우분투 수정판은 아직입니다. 본딩을 쓰는지 확인한 뒤 tls 모듈을 막고, 커널이 나오면 올리고 재부팅하세요.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>우분투: <a href="https://ubuntu.com/security/cves/CVE-2026-145930.json" target="_blank" rel="noopener noreferrer">CVE-2026-145930 상태</a></li>
+<li>CVE 공식 기록: <a href="https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145930.json" target="_blank" rel="noopener noreferrer">CVE-2026-145930</a></li>
+<li>알마리눅스: <a href="https://almalinux.org/blog/2026-12-17-dirtywrap-cve-2026-145930/" target="_blank" rel="noopener noreferrer">수정 커널 배포</a></li>
+<li>레드햇: <a href="https://access.redhat.com/security/vulnerabilities/RHSB-2026-024" target="_blank" rel="noopener noreferrer">RHSB-2026-024</a></li>
+<li>더해커뉴스(The Hacker News): <a href="https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html" target="_blank" rel="noopener noreferrer">더티 랩 공개</a></li>
+<li>ComputingForGeeks: <a href="https://computingforgeeks.com/dirty-wrap-cve-2026-145930/" target="_blank" rel="noopener noreferrer">배포판별 시험 결과와 주의 사항</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
+    <title>무료 자바 테무린(Temurin) 만드는 어댑티움(Adoptium), 배포용 비밀키 유출</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-temurin-adoptium-distribution-key-leak/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-temurin-adoptium-distribution-key-leak/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>자바</category><category>테무린</category><category>Temurin</category><category>어댑티움</category><category>공급망공격</category><category>깃허브액션</category><category>개발자보안</category><category>오픈소스보안</category><category>CI보안</category><category>정보보안</category>
+    <description>많은 개발자가 쓰는 무료 자바 테무린(Eclipse Temurin)의 배포 시스템이 침해됐습니다. 프로젝트의 자동화 계정 두 개가 도용돼 내부 비밀값이 공개 기록에 노출됐고, 다운로드 목록의 주소 하나가 4분가량 바뀌었습니다.</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오전 1시 22분 (한국시간)</p>
+<p>많은 개발자가 쓰는 무료 자바 테무린(Eclipse Temurin)의 배포 시스템이 침해됐습니다. 프로젝트의 자동화 계정 두 개가 도용돼 내부 비밀값이 공개 기록에 노출됐고, 다운로드 목록의 주소 하나가 4분가량 바뀌었습니다.</p>
+<p><strong>자바 설치 파일 자체가 바뀌었다는 증거는 지금까지 없습니다.</strong> 다만 프로젝트의 최종 조사 결과는 찾지 못했으므로, 사고 이후에 받은 파일은 확인해 보는 것이 좋습니다.</p>
+<h2 id="_1">무슨 일이 있었나 (한국시간)</h2>
+<ul>
+<li><strong>12월 24일 오후 9시 49분 무렵:</strong> 자동화 계정 두 개(eclipse-temurin-bot, adoptium-bot)가 의심스러운 코드를 올리기 시작했습니다. 이 코드가 비밀값을 깃허브 공개 작업 기록에 출력했습니다.</li>
+<li><strong>25일 0시 26분부터 0시 31분:</strong> 테무린 17 리눅스 64비트용 다운로드 주소 하나가 다른 주소로 바뀌었다가 되돌려졌습니다. 바뀐 목록에는 유출된 키로 만든 정상 서명이 붙어 있었습니다.</li>
+<li><strong>25일 오전 1시 무렵:</strong> 의심스러운 활동이 멈췄습니다.</li>
+<li><strong>25일 오전 4시 10분:</strong> 어댑티움이 사고를 인정하고, 영향받은 비밀값을 모두 바꿨으며 다운로드 API를 잠시 내렸다고 알렸습니다.</li>
+<li><strong>25일 오후 6시 10분:</strong> API를 다시 열고, 지금까지 배포 파일이 변조된 증거는 없다고 했습니다.</li>
+</ul>
+<h2 id="_2">유출된 것과 무사한 것</h2>
+<ul>
+<li><strong>유출:</strong> 다운로드 목록에 서명하는 키, 도커 허브(Docker Hub)와 파일 저장소 등의 비밀값</li>
+<li><strong>바뀐 것으로 확인:</strong> 다운로드 목록의 주소 한 건, 옛 빌드용 도커 저장소에 추가된 태그 한 개</li>
+<li><strong>바뀌지 않은 것으로 보고됨:</strong> 자바 설치 파일, 공식 도커 이미지(eclipse-temurin). 보안업체 세이프뎁(SafeDep)과 스텝시큐리티(StepSecurity)가 확인한 범위입니다.</li>
+<li><strong>다른 키:</strong> 설치 파일에 서명하는 GPG 키는 이번에 노출된 목록 서명 키와 다릅니다.</li>
+</ul>
+<p>바뀐 목록에도 원래 파일의 SHA-256 값은 그대로 있었습니다. 값을 비교하는 도구였다면 다른 파일이 내려와도 걸러 냈을 것입니다.</p>
+<h2 id="_3">대상별 할 일</h2>
+<p><strong>개발자</strong></p>
+<ol>
+<li>12월 24일 밤 이후 테무린을 새로 받았거나 자동 빌드가 돌았는지 확인합니다. 그전에 설치해 쓰는 자바는 이 사고로 다시 설치할 필요가 없습니다.</li>
+<li>새로 받은 파일은 SHA-256 값을 깃허브 공식 릴리스의 값과 비교하고, GPG 서명도 확인합니다. 파일과 같은 곳에서 받은 값만 비교하면 의미가 작습니다.</li>
+<li>깃허브 액션(GitHub Actions)의 setup-java를 쓴다면 서명 확인 옵션(verify-signature)을 켭니다.</li>
+<li>옛 이름인 adoptopenjdk 도커 이미지를 쓰고 있다면 eclipse-temurin으로 옮깁니다.</li>
+</ol>
+<p><strong>빌드 서버를 운영하는 기업</strong></p>
+<ol>
+<li>12월 24일 밤 이후 빌드 서버의 DNS와 프록시 기록에서 dnslog.cn으로 끝나는 주소를 찾습니다. 바뀐 다운로드 주소가 이 도메인이었습니다.</li>
+<li>자동화 계정이 쓸 수 있는 저장소를 줄이고, 중요한 브랜치는 사람이 승인해야 바뀌게 합니다.</li>
+<li>서명 키와 배포 비밀값은 승인을 거쳐야 꺼낼 수 있는 환경에 따로 둡니다.</li>
+<li>기록에서 비밀값을 가려 주는 기능만 믿지 않습니다. 이번에는 값을 다른 형태로 바꿔 출력해 가림 기능을 피했습니다.</li>
+</ol>
+<p><strong>자바 프로그램을 쓰기만 하는 일반인</strong></p>
+<ul>
+<li>따로 할 일은 없습니다. 자바를 설치하라는 광고나 메일의 링크를 누르지 말고 공식 홈페이지에서 받으세요.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>정상 서명이 붙은 정상 배포 경로에서 생긴 일이라, 네트워크 장비가 다운로드 내용만 보고 가려내기는 어렵습니다.</li>
+<li>빌드 서버는 접속할 곳이 정해져 있습니다. 나가는 주소를 허용 목록으로 제한하면, 다운로드 주소가 바뀌어도 낯선 곳에서 파일을 받지 못합니다.</li>
+<li>평문 HTTP로 압축 파일이나 실행 파일을 받는 빌드 서버가 있으면 경보를 거세요. 바뀐 주소도 HTTPS가 아니라 HTTP였습니다.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>서명이 맞아도 서명 키가 유출됐다면 믿을 수 없습니다. 12월 24일 밤 이후 받은 테무린은 공식 릴리스의 SHA-256 값과 비교하세요.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>세이프뎁(SafeDep): <a href="https://safedep.io/blog/adoptium-ci-secrets" target="_blank" rel="noopener noreferrer">유출된 비밀값과 바뀐 목록</a></li>
+<li>어댑티움 깃허브: <a href="https://github.com/adoptium/infrastructure/issues/4634" target="_blank" rel="noopener noreferrer">사고 접수 글 4634번</a></li>
+<li>Phoenix Security: <a href="https://phoenix.security/temurin-signing-key-leak-adoptium-4634/" target="_blank" rel="noopener noreferrer">시간대별 정리와 점검 방법</a></li>
+<li>Ostorlab: <a href="https://blog.ostorlab.co/adoptium-ci-compromise-temurin-signing-key.html" target="_blank" rel="noopener noreferrer">영향받지 않은 항목</a></li>
+<li>시큐리티위크(SecurityWeek): <a href="https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/" target="_blank" rel="noopener noreferrer">주간 소식</a></li>
+</ul>
+<p>어댑티움이 X에 올린 공지는 이를 인용한 분석 글로 확인했습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>제로티어(ZeroTier) 서버 침입, 네트워크를 새로 만들라는 권고가 나왔다</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-zerotier-breach-recreate-network/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-zerotier-breach-recreate-network/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>제로티어</category><category>ZeroTier</category><category>가상사설망</category><category>VPN</category><category>NAS보안</category><category>홈서버</category><category>2단계인증</category><category>원격접속</category><category>기업보안</category><category>정보보안</category>
+    <description>집이나 사무실 기기를 하나의 가상 사설망으로 묶어 주는 제로티어가 침해 사고를 알렸습니다. 회사는 관리 서비스인 센트럴(Central)로 네트워크를 만든 이용자에게 네트워크를 새로 만들고 2단계 인증을 다시 등록하라고 권고했습니다. NAS나 홈서버에 밖에서 접속하려고…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오전 1시 22분 (한국시간)</p>
+<p>집이나 사무실 기기를 하나의 가상 사설망으로 묶어 주는 제로티어가 침해 사고를 알렸습니다. 회사는 관리 서비스인 센트럴(Central)로 네트워크를 만든 이용자에게 <strong>네트워크를 새로 만들고 2단계 인증을 다시 등록하라고</strong> 권고했습니다. NAS나 홈서버에 밖에서 접속하려고 제로티어를 쓴다면 해당됩니다.</p>
+<p>회사의 상태 공지는 화면이 열리지 않아 원문을 보지 못했고, 공지를 인용한 보도와 분석 글을 비교해 정리했습니다.</p>
+<h2 id="_1">무슨 일이 있었나</h2>
+<ul>
+<li><strong>12월 18일부터 22일:</strong> 외부인이 제로티어 내부에 접근했습니다. 회사는 21일에 알아챘습니다.</li>
+<li><strong>침입 경로:</strong> 옛 관리 화면인 레거시 센트럴(Legacy Central)의 알려지지 않았던 취약점이 이용된 것으로 회사는 보고 있습니다. 내용은 공개하지 않았습니다.</li>
+<li><strong>접근한 곳:</strong> 내부망, 데이터베이스, 일부 결제 정보. 소스 코드 저장소도 가능성이 있다고 했습니다.</li>
+<li><strong>회사 조치:</strong> 취약점을 고치고 내부 인증 정보와 보안 키를 모두 바꿨으며 서버를 새로 구축했습니다.</li>
+</ul>
+<h2 id="_2">왜 네트워크를 새로 만들어야 하나</h2>
+<p>제로티어에서는 컨트롤러라는 서버가 어떤 기기를 네트워크에 넣을지 정합니다. 회사가 대신 운영하는 컨트롤러의 키가 유출됐다면, 공격자가 자기 기기를 남의 네트워크에 넣을 수 있습니다.</p>
+<p>회사는 이 키에 접근했는지 확인할 수 없고, 그랬다는 증거도 없다고 했습니다. 안내가 나온 뒤에 만든 네트워크는 새 키를 쓰므로, 다시 만드는 것이 확실한 방법입니다.</p>
+<h2 id="_3">영향을 받는 곳과 아닌 곳</h2>
+<ul>
+<li><strong>영향을 받을 수 있음:</strong> 제로티어 센트럴에서 만들고 관리하는 네트워크</li>
+<li><strong>영향 없음으로 보도됨:</strong> 컨트롤러를 직접 운영하는 경우, 제로티어 원(ZeroTier One) 프로그램과 통신 방식 자체, 네트워크 안에서 암호화돼 오간 데이터</li>
+<li><strong>아직 모르는 것:</strong> 피해 이용자 수, 공격자, 취약점의 내용</li>
+</ul>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>집에서 NAS나 홈서버에 연결해 쓰는 이용자</strong></p>
+<ol>
+<li>센트럴에 로그인해 모르는 기기, 관리자, 설정이 있는지 먼저 확인합니다. 있다면 화면을 저장해 두고 그 기기를 바로 차단합니다.</li>
+<li>새 네트워크를 만들고 기기를 하나씩 옮깁니다. <strong>멀리 있는 기기는 옛 네트워크를 지우기 전에 새 네트워크부터 연결하세요.</strong> 순서가 바뀌면 원격 접속이 끊깁니다.</li>
+<li>모두 옮긴 뒤 옛 네트워크를 지웁니다.</li>
+<li>인증 앱에서 제로티어 항목을 지우고 2단계 인증을 다시 등록합니다. 쓰지 않았다면 이번에 켭니다.</li>
+<li>제로티어와 같은 비밀번호를 쓰는 곳이 있다면 바꿉니다.</li>
+<li>NAS와 공유기 관리자 비밀번호도 점검합니다. 사설망 안에 있다고 쉬운 비밀번호를 두었다면 이번이 바꿀 때입니다.</li>
+</ol>
+<p><strong>기업 담당자</strong></p>
+<ol>
+<li>직원이나 협력사가 회사 PC에 제로티어를 설치했는지 확인합니다. 승인 없이 쓰고 있을 수 있습니다.</li>
+<li>업무에 쓴다면 방화벽 규칙과 주소 설정에 적힌 옛 네트워크 ID를 함께 바꿉니다.</li>
+<li>12월 18일 이후 새로 들어온 기기와 관리자 기록을 확인합니다.</li>
+<li>중요한 시스템과 연결된 네트워크라면 컨트롤러를 직접 운영하는 방법도 검토합니다.</li>
+</ol>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>제로티어 통신은 기기끼리 암호화되어 오갑니다. IPS와 웹방화벽은 그 안의 내용을 볼 수 없습니다.</li>
+<li>대신 제로티어를 쓰는지는 알 수 있습니다. 기본 포트인 UDP 9993번으로 나가는 통신을 찾으면 승인되지 않은 사용을 골라내는 데 도움이 됩니다. 포트를 바꿔 쓸 수 있으므로 이것만으로 다 찾을 수는 없습니다.</li>
+<li>가상 사설망으로 들어온 기기도 믿지 말고, 서버마다 접근 가능한 기기와 포트를 따로 제한하세요.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>키가 유출됐는지 회사도 확신하지 못합니다. 센트럴로 만든 제로티어 네트워크는 새로 만들고, 2단계 인증을 다시 등록하세요.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>제로티어 상태 공지: <a href="https://status.zerotier.com/posts/details/PEAUZTB" target="_blank" rel="noopener noreferrer">원문 주소</a></li>
+<li>더해커뉴스(The Hacker News): <a href="https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html" target="_blank" rel="noopener noreferrer">제로티어 침해 공개</a></li>
+<li>KBY Technologies: <a href="https://www.kbytechnologies.com/news-security/zerotier-central-breach-controller-keys-recreate-networks-reset-mfa" target="_blank" rel="noopener noreferrer">영향 범위와 권고 조치</a></li>
+<li>시큐리티위크(SecurityWeek): <a href="https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/" target="_blank" rel="noopener noreferrer">주간 소식</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
+    <title>다우오피스 쓰는 기업 5곳, 랜섬웨어 조직이 공개한 자료는 직원 메일 백업이었다</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-daouoffice-mail-backup-leak/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-daouoffice-mail-backup-leak/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>다우오피스</category><category>다우기술</category><category>메타인크립터</category><category>랜섬웨어</category><category>그룹웨어보안</category><category>메일유출</category><category>OTP</category><category>비밀번호변경</category><category>기업보안</category><category>정보보안</category>
+    <description>랜섬웨어 조직 메타인크립터(MetaEncryptor)가 해킹했다고 주장한 국내 기업 다섯 곳의 자료가 다크웹에 공개됐습니다. 보안뉴스가 확인해 보니 다섯 곳 모두 직원 한 명의 메일 백업으로 보이는 압축 파일이었습니다. 다섯 곳은 모두 그룹웨어 다우오피스의 메일…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 0시 22분 (한국시간)</p>
+<p>랜섬웨어 조직 메타인크립터(MetaEncryptor)가 해킹했다고 주장한 국내 기업 다섯 곳의 자료가 다크웹에 공개됐습니다. 보안뉴스가 확인해 보니 다섯 곳 모두 직원 한 명의 메일 백업으로 보이는 압축 파일이었습니다. 다섯 곳은 모두 그룹웨어 다우오피스의 메일 서비스를 쓰고 있었습니다.</p>
+<p><strong>다우오피스가 뚫려서 생긴 일인지는 확인되지 않았습니다.</strong> 다우오피스에서는 지난 10월과 11월에 보안 사고가 이어졌으므로, 이 서비스를 쓰는 회사라면 아래 점검을 해 두는 것이 좋습니다.</p>
+<h2 id="_1">확인된 것과 주장</h2>
+<ul>
+<li><strong>조직의 주장:</strong> 12월 중순 국내 기업 일곱 곳을 해킹했다고 다크웹에 올렸습니다. 협상이 이뤄지지 않자 다섯 곳의 자료를 공개했습니다.</li>
+<li><strong>언론이 확인한 것(보안뉴스):</strong> 공개된 파일은 직원 한 명의 메일 백업으로 추정되며 다섯 곳이 같은 형태였습니다.</li>
+<li><strong>기업의 설명:</strong> 자료가 공개되기 전인 12월 15일 보도에서 일부 기업은 조사 결과 유출이 없었다거나 피해가 없다고 밝혔습니다. 공개 뒤에는 한 곳이 유출 범위와 경위를 파악하고 있다고 말했습니다.</li>
+<li><strong>다우기술의 설명:</strong> 이번 자료 공개에 대한 공식 입장은 찾지 못했습니다.</li>
+</ul>
+<p>유출 경위를 조사하고 있는 회사들이라 이 글에는 이름을 적지 않았습니다.</p>
+<h2 id="_2">다우오피스에서 앞서 있었던 일</h2>
+<p>서로 다른 사고 세 가지입니다. 이번 메일 자료와 연결됐다는 증거는 아직 없습니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>시기</th>
+<th>무슨 일</th>
+<th>해당하는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10월 말</td>
+<td>접근통제 취약점으로 빗썸, 한양증권 등에서 개인정보 유출</td>
+<td>3.6.8.5 이하 버전. 서비스형, 엔터프라이즈형, HR형은 제외</td>
+</tr>
+<tr>
+<td>11월 12일 보도</td>
+<td>해외 IP에서 비밀번호를 대량으로 대입해 고객사 공용 계정 탈취</td>
+<td>쉬운 비밀번호를 쓴 공용 계정</td>
+</tr>
+<tr>
+<td>11월 15일 오후 4시 45분부터 16일 오전 9시 25분</td>
+<td>윈도우 PC메신저 자동 업데이트로 악성 파일 설치</td>
+<td>그 시간에 업데이트된 윈도우 PC</td>
+</tr>
+</tbody>
+</table></div>
+<p>세 번째 사고에서는 크롬과 엣지에 저장된 비밀번호와 다우오피스 계정이 유출됐을 수 있다고 다우기술이 알렸습니다. 이때 빠져나간 비밀번호를 바꾸지 않았다면 지금도 메일에 들어올 수 있습니다.</p>
+<h2 id="_3">대상별 할 일</h2>
+<p><strong>다우오피스를 쓰는 회사의 관리자</strong></p>
+<ol>
+<li>모든 사용자의 비밀번호를 바꾸게 합니다. 공용 계정과 쓰지 않는 계정부터 처리합니다.</li>
+<li>모바일 OTP를 켜고 해외 IP 접속을 차단합니다. 다우오피스가 고객사에 권고한 조치입니다.</li>
+<li>직접 설치해 쓰는 3.6.8.5 이하 버전이라면 다우기술 고객센터에 보안 패치를 요청합니다. 적용하기 전에는 외부 인터넷에서 접속하지 못하게 막습니다.</li>
+<li>메일 로그인 기록에서 처음 보는 IP를 찾고, 메일 백업이나 대량 내려받기를 한 계정이 있는지 확인합니다.</li>
+<li>외부 메일 프로그램 연결(POP3, IMAP)을 쓰지 않는 계정은 기능을 끕니다.</li>
+</ol>
+<p><strong>다우오피스를 쓰는 직원</strong></p>
+<ol>
+<li>PC메신저를 실행해 버전이 4.5.12 이상인지 확인합니다.</li>
+<li>점검 안내창이 뜨거나 윈도우 사용자 목록에 DaouSupport라는 계정이 보이면 바로 전산 담당자에게 알립니다.</li>
+<li>해당 PC였다면 브라우저에 저장해 둔 모든 사이트의 비밀번호를 다른 기기에서 바꿉니다. 저장 목록을 지우는 것만으로는 해결되지 않습니다.</li>
+</ol>
+<p><strong>거래처와 일반인</strong></p>
+<ul>
+<li>실제로 주고받은 메일에 이어서 답장하는 형태로 사기 메일이 올 수 있습니다. 계좌 변경 요청은 원래 알던 번호로 전화해 확인합니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>서비스형 그룹웨어는 우리 회사 장비를 거치지 않으므로 IPS와 웹방화벽으로 지킬 수 없습니다. 접속 IP 제한, OTP, 로그인 기록이 장비 역할을 대신합니다.</li>
+<li>직접 설치한 그룹웨어라면 웹방화벽 뒤에 두고, 로그인 주소에 시도 횟수 제한을 거세요. 여러 계정에 비밀번호를 하나씩 넣어 보는 공격은 IP별, 계정별 횟수를 함께 봐야 잡힙니다.</li>
+<li>메일 프로토콜(POP3, IMAP)은 웹방화벽이 보지 않습니다. 방화벽에서 포트가 열려 있는지 따로 확인하세요.</li>
+<li>정상 업데이트 서버에서 악성 파일이 내려오면 네트워크 장비가 정상으로 볼 가능성이 큽니다. PC에서 새 관리자 계정이 생기거나 원격 데스크톱이 켜지는 것을 알리는 규칙이 더 빠릅니다.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>랜섬웨어 조직의 주장이 과장됐더라도 메일 한 사람분이 나간 것만으로 거래처까지 위험해집니다. 다우오피스를 쓴다면 비밀번호 변경, OTP, 해외 접속 차단부터 확인하세요.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>보안뉴스: <a href="https://www.boannews.com/news/articleView.html?idxno=148367" target="_blank" rel="noopener noreferrer">공개된 자료는 직원 메일 데이터</a></li>
+<li>디일렉: <a href="https://www.thelec.kr/news/articleView.html?idxno=66883" target="_blank" rel="noopener noreferrer">국내 7곳 침해 주장과 기업 입장</a></li>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210263" target="_blank" rel="noopener noreferrer">다우오피스 이용 정황</a></li>
+<li>다우오피스 공지: <a href="https://daouoffice.com/blog/daouoffice-security-update/" target="_blank" rel="noopener noreferrer">보안 업데이트 권고</a></li>
+<li>다우오피스 공지: <a href="https://daouoffice.com/blog/daouoffice-data-breach-security-notice/" target="_blank" rel="noopener noreferrer">공용 계정 탈취 설명</a></li>
+<li>다우오피스 공지: <a href="https://daouoffice.com/blog/411480/" target="_blank" rel="noopener noreferrer">PC메신저 사고와 조치</a></li>
+<li>KISA 보호나라: <a href="https://www.boho.or.kr/kr/bbs/view.do?bbsId=B0000133&amp;nttId=72261&amp;menuNo=205020" target="_blank" rel="noopener noreferrer">다우기술 제품 보안 업데이트 권고</a></li>
+<li>한국아이닷컴: <a href="https://www.hankooki.com/news/articleView.html?idxno=347829" target="_blank" rel="noopener noreferrer">빗썸과 한양증권 유출</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
     <title>PHP 8.2 보안 지원 종료, 내 홈페이지는 괜찮을까</title>
     <link>https://daiskim.github.io/posts/2026-12-31-php-8-2-end-of-life/</link>
     <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-31-php-8-2-end-of-life/</guid>
@@ -1498,6 +2084,144 @@
 <li>레드햇(Red Hat): <a href="https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle" target="_blank" rel="noopener noreferrer">RHEL 지원 일정</a></li>
 <li>SSD 노드(SSD Nodes): <a href="https://www.ssdnodes.com/learn/lang/ko/php-8-2-eol-depends-on-where-php-came-from" target="_blank" rel="noopener noreferrer">데비안 12 지원 일정</a></li>
 <li>뉴스1: <a href="https://www.news1.kr/industry/sb-founded/6331071" target="_blank" rel="noopener noreferrer">PHP 긴급 대응과 버전 전환 과제</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
+    <title>비트텐서(Bittensor) TAO 약 22만9천 개 탈취, 업비트와 빗썸은 거래유의종목 지정</title>
+    <link>https://daiskim.github.io/posts/2026-12-31-bittensor-tao-hack-upbit-bithumb/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-31-bittensor-tao-hack-upbit-bithumb/</guid>
+    <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>비트텐서</category><category>TAO</category><category>가상자산해킹</category><category>업비트</category><category>빗썸</category><category>거래유의종목</category><category>공급망보안</category><category>양자내성암호</category><category>오픈소스보안</category><category>정보보안</category>
+    <description>인공지능 관련 가상자산 비트텐서(TAO)에서 계정 다섯 개에 있던 TAO 약 22만9천 개가 빠져나갔습니다. 사고 당시 시세로 약 3,900만 달러어치입니다. 업비트와 빗썸은 입출금을 막고 TAO를 거래유의종목으로 지정했습니다.</description>
+    <content:encoded><![CDATA[<p>기준일: 2026년 12월 31일 오후 11시 22분 (한국시간)</p>
+<p>인공지능 관련 가상자산 비트텐서(TAO)에서 계정 다섯 개에 있던 TAO 약 22만9천 개가 빠져나갔습니다. 사고 당시 시세로 약 3,900만 달러어치입니다. 업비트와 빗썸은 입출금을 막고 TAO를 거래유의종목으로 지정했습니다.</p>
+<p>운영을 맡은 오픈텐서 재단(Opentensor Foundation)은 외부에서 가져다 쓴 암호 검증 도구의 취약점을 유력한 원인으로 보고 있습니다. <strong>이 취약점의 수정판은 사고 15일 전에 이미 나와 있었습니다.</strong> 이 글은 보안 사고를 설명하며, 사고팔 시점에 대한 의견은 담지 않습니다.</p>
+<h2 id="_1">무슨 일이 있었나 (한국시간)</h2>
+<ul>
+<li><strong>12월 10일:</strong> 비트텐서가 기존 지갑을 양자컴퓨터에 강한 새 키로 옮기는 기능을 내놓았습니다.</li>
+<li><strong>12월 15일:</strong> 이 기능이 사용한 도구 리스크제로(RISC Zero)가 위조된 증명이 통과될 수 있는 심각한 결함을 공개하고 수정판 3.2.0을 냈습니다.</li>
+<li><strong>12월 30일 낮 12시 59분부터 오후 3시 9분:</strong> 계정 다섯 개에서 TAO가 빠져나갔습니다.</li>
+<li><strong>30일 오후 2시 59분:</strong> 업비트가 TAO 입출금을 중단했습니다. 빗썸은 오후 3시 5분부터 중단했습니다.</li>
+<li><strong>30일 오후 3시 22분:</strong> 비트텐서 네트워크가 멈췄습니다.</li>
+<li><strong>30일 오후 7시 30분:</strong> 업비트와 빗썸이 거래유의종목으로 지정했습니다.</li>
+<li><strong>31일 오전 2시 32분:</strong> 네트워크가 다시 움직였습니다. 문제가 된 키 이전 기능은 꺼 둔 상태입니다.</li>
+</ul>
+<h2 id="_2">확인된 것과 아직 모르는 것</h2>
+<p><strong>재단이 밝힌 것</strong></p>
+<ul>
+<li>공격자의 키가 계정 여섯 개에 연결됐고, 그중 다섯 개에서 자산이 옮겨졌습니다.</li>
+<li>약 7만 개는 네트워크 안에 남아 있어 확보했고, 약 15만9천 개는 다른 블록체인으로 빠져나갔습니다.</li>
+<li>피해의 절반 가까이를 돌려줬고, 공동 창업자는 나머지도 몇 주에 걸쳐 갚겠다고 약속했습니다.</li>
+</ul>
+<p><strong>아직 모르는 것</strong></p>
+<ul>
+<li>최종 원인. 재단은 증거가 리스크제로 취약점을 강하게 가리킨다고 했고, 자세한 기술 보고서는 아직 내지 않았습니다.</li>
+<li>공격자가 누구인지. 체이널리시스(Chainalysis)는 21일 신퓨처스(SynFutures) 사고와 연결된 지갑을 찾았지만, 지갑이 이어진다고 같은 사람이라고 단정할 수는 없다고 했습니다.</li>
+<li>국내 거래소의 입출금이 언제 다시 열리는지</li>
+</ul>
+<p>회수한 수량은 약 7만 개와 약 9만1천 개로 보도마다 다릅니다.</p>
+<h2 id="_3">왜 눈여겨봐야 하나</h2>
+<p>보안을 높이려고 넣은 새 기능이 침입 경로로 지목됐습니다. 양자컴퓨터에 대비하는 암호 교체는 앞으로 여러 기업이 하게 될 일입니다. 새 암호 방식 자체가 튼튼해도, 이를 적용하는 프로그램에 결함이 있으면 그 틈으로 뚫릴 수 있습니다.</p>
+<p>남이 만든 도구의 보안 공지를 놓친 것도 문제였습니다. 수정판이 나오고 15일 동안 적용하지 않은 사이에 사고가 났다고 보도됐습니다.</p>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>TAO를 가진 이용자</strong></p>
+<ol>
+<li>거래소의 공식 공지에서 입출금 재개와 유의종목 심사 결과를 확인합니다. 업비트와 빗썸은 1월 25일에서 29일 사이에 후속 안내를 할 예정입니다.</li>
+<li>입출금이 막힌 동안 TAO를 거래소 주소로 보내지 않습니다.</li>
+<li>"피해 보상 신청", "지갑 이전", "에어드롭"을 내세운 링크에 지갑을 연결하지 않습니다. 복구 문구나 개인 키를 묻는 곳은 모두 사기입니다.</li>
+<li>개인 지갑에서 새 키로 옮기는 기능을 쓴 적이 있다면 재단의 공식 안내를 확인합니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ol>
+<li>RISC Zero를 쓴다면 risc0-zkvm 3.2.0 이상으로 올립니다. 이전 판에서 만든 증명은 새 판에서 통과하지 않으므로 다시 만들어야 합니다.</li>
+<li>이더리움 등에서 검증 계약을 쓴다면 옛 검증기를 거치지 않는지 확인합니다. 공지에 따르면 옛 검증기는 유예 기간에 위조된 증명도 받아들입니다.</li>
+<li>이 결함에는 CVE 번호가 없습니다. CVE만 보는 점검 도구는 놓칠 수 있으므로 깃허브 보안 권고(GHSA)도 함께 구독합니다.</li>
+</ol>
+<p><strong>기업 보안 담당자, 일반적인 권고</strong></p>
+<ol>
+<li>인증과 자산 이동에 관여하는 외부 라이브러리 목록을 따로 만들고, 긴급 패치 기한을 며칠 단위로 정합니다.</li>
+<li>새 인증 기능은 적은 계정과 낮은 이체 한도로 시작하고, 바로 끌 수 있게 만듭니다.</li>
+</ol>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>이번처럼 증명을 위조하는 공격은 형식이 맞는 정상 거래로 들어옵니다. IPS와 웹방화벽의 시그니처로는 가려낼 수 없습니다.</li>
+<li>막을 수 있는 곳은 업무 규칙입니다. 새 키가 등록된 직후의 큰 이체를 일정 시간 미루거나 사람이 확인하게 하면 피해를 줄일 수 있습니다.</li>
+<li>장비를 만드는 쪽도 같은 숙제가 있습니다. 보안 장비에 들어간 오픈소스의 권고를 매일 확인하는 절차가 필요합니다.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>새 보안 기능도 그 안에 든 외부 도구를 제때 고치지 않으면 약점이 됩니다. TAO 이용자는 거래소 공지를 확인하고 보상을 내세운 링크를 피하세요.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>RISC Zero 보안 권고(원문): <a href="https://github.com/risc0/risc0/security/advisories/GHSA-2hwm-f3w3-mqh4" target="_blank" rel="noopener noreferrer">GHSA-2hwm-f3w3-mqh4</a></li>
+<li>빗썸 공지: <a href="https://feed.bithumb.com/notice/1656506" target="_blank" rel="noopener noreferrer">TAO 입출금 일시 중단</a></li>
+<li>빗썸 공지: <a href="https://feed.bithumb.com/notice/1656507" target="_blank" rel="noopener noreferrer">TAO 거래유의종목 지정</a></li>
+<li>이코노미블록: <a href="https://economybloc.com/article/132318/" target="_blank" rel="noopener noreferrer">업비트와 빗썸 거래유의종목 지정</a></li>
+<li>토큰포스트: <a href="https://www.tokenpost.kr/news/cryptocurrency/463029" target="_blank" rel="noopener noreferrer">재단 설명과 자금 추적</a></li>
+<li>TokenPost(영문): <a href="https://www.tokenpost.com/news/technology/84530" target="_blank" rel="noopener noreferrer">절반 가까이 상환, 패치 공백</a></li>
+<li>코인텔레그래프(Cointelegraph): <a href="https://cointelegraph.com/news/bittensor-halts-block-production-suspected-12m-exploit" target="_blank" rel="noopener noreferrer">네트워크 정지와 유출 시각</a></li>
+<li>뱅크리스(Bankless): <a href="https://www.bankless.com/read/news/bittensor-moves-its-block-keys-to-post-quantum-on-dec-17" target="_blank" rel="noopener noreferrer">새 키 이전 기능 적용</a></li>
+<li>체인캐처(ChainCatcher): <a href="https://www.chaincatcher.com/en/article/2316524" target="_blank" rel="noopener noreferrer">회수 수량과 보상 약속</a></li>
+</ul>
+<p>재단의 발표문은 원문 대신 이를 전한 보도로 확인했습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>볼보자동차코리아(Volvo Car Korea) 딜러관리시스템 해킹, 고객 이름과 생년월일 유출 가능성</title>
+    <link>https://daiskim.github.io/posts/2026-12-31-volvo-car-korea-dealer-system-hack/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-31-volvo-car-korea-dealer-system-hack/</guid>
+    <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>볼보</category><category>볼보자동차코리아</category><category>개인정보유출</category><category>딜러관리시스템</category><category>리콜사칭</category><category>스미싱주의</category><category>2단계인증</category><category>웹방화벽</category><category>기업보안</category><category>정보보안</category>
+    <description>볼보자동차코리아가 쓰는 딜러관리시스템(DMS)에 외부인이 접근했습니다. 회사는 12월 31일 고객에게 문자를 보내 개인정보가 유출됐을 가능성이 있다고 알렸습니다. 실제로 유출됐는지는 아직 확인되지 않았습니다.</description>
+    <content:encoded><![CDATA[<p>기준일: 2026년 12월 31일 오후 9시 20분 (한국시간)</p>
+<p>볼보자동차코리아가 쓰는 딜러관리시스템(DMS)에 외부인이 접근했습니다. 회사는 12월 31일 고객에게 문자를 보내 개인정보가 유출됐을 가능성이 있다고 알렸습니다. <strong>실제로 유출됐는지는 아직 확인되지 않았습니다.</strong></p>
+<p>회사 안내문 원문은 직접 보지 못해 언론 보도 네 건을 비교해 정리했습니다.</p>
+<h2 id="_1">확인된 것</h2>
+<ul>
+<li><strong>유출이 의심되는 날:</strong> 12월 30일</li>
+<li><strong>침입한 곳:</strong> 딜러관리시스템. 차를 파는 딜러사와 수입사가 고객, 계약, 정비 정보를 함께 관리하는 프로그램을 보통 이렇게 부릅니다.</li>
+<li><strong>유출 가능성이 있는 정보:</strong> 이름, 이메일, 전화번호, 성별, 생년월일</li>
+<li><strong>회사 조치:</strong> 침입에 쓰인 접근 경로를 차단하고 원인과 범위를 조사하고 있습니다. 유출이 확인되면 해당 고객에게 항목과 경위를 다시 알리겠다고 밝혔습니다.</li>
+</ul>
+<h2 id="_2">아직 모르는 것</h2>
+<ul>
+<li>실제 유출 여부와 고객 수</li>
+<li>침입 방법</li>
+<li>차량번호, 차대번호, 정비 이력, 금융상품 정보가 영향을 받았는지. 포쓰저널은 회사가 이런 정보도 수집하지만 이번 사고와 관련됐는지는 확인되지 않았다고 전했습니다.</li>
+</ul>
+<h2 id="_3">자동차 고객 정보가 노려지는 이유</h2>
+<p>자동차 회사의 연락은 고객이 의심하기 어렵습니다. 리콜, 정기 점검, 보증 연장처럼 실제로 자주 오는 안내가 많기 때문입니다. 이름과 생년월일을 아는 사람이 "리콜 대상 차량"이라고 말하면 믿기 쉽습니다.</p>
+<p>자동차 업계의 유출은 올해 이어지고 있습니다. 포쓰저널에 따르면 이달 초 기아 온라인몰 기아샵에서 고객 약 90만 명의 정보가 유출됐습니다. 아우디 딜러사 고진모터스와 벤틀리 딜러사 참존오토모티브도 하반기에 사고를 공지했습니다. 이 사고들이 서로 관련 있다는 근거는 없습니다.</p>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>볼보 고객</strong></p>
+<ol>
+<li>리콜, 무상 점검, 보증 연장, 유출 보상을 내세운 문자의 링크를 누르지 않습니다.</li>
+<li>연락이 진짜인지 궁금하면 전화를 끊고 볼보 공식 홈페이지나 앱에 나온 고객센터 번호로 직접 겁니다.</li>
+<li>앱 설치, 인증번호, 카드번호, 보증금 이체를 요구하면 사기로 보고 끊습니다.</li>
+<li>생년월일을 비밀번호로 쓰는 곳이 있다면 바꿉니다.</li>
+<li>피해가 의심되면 경찰(112)이나 한국인터넷진흥원(KISA) 상담전화(118)에 문의합니다.</li>
+</ol>
+<p><strong>딜러사와 지점이 많은 기업, 일반적인 권고</strong></p>
+<ol>
+<li>딜러와 협력사 계정에 2단계 인증을 걸고, 퇴사자와 쓰지 않는 계정을 지웁니다.</li>
+<li>지점 직원이 자기 지점 고객만 볼 수 있게 권한을 나눕니다. 계정 하나가 뚫렸을 때 피해 범위가 달라집니다.</li>
+<li>고객 목록 내려받기는 승인을 거치게 하고 기록을 남깁니다.</li>
+<li>시스템을 외부 업체가 운영한다면 침해 사실을 몇 시간 안에 알려야 하는지 계약서에서 확인합니다.</li>
+</ol>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다. 이번 침입 방법은 공개되지 않았습니다.</p>
+<ul>
+<li>딜러관리시스템은 전국 지점이 접속해야 해서 인터넷에 열어 두는 경우가 있습니다. 지점 IP만 허용하거나 VPN을 거치게 하는 것이 가장 확실한 방어입니다.</li>
+<li>IP 제한이 어렵다면 로그인 화면에 시도 횟수 제한을 걸고, 처음 보는 지역에서의 접속에 경보를 거세요.</li>
+<li>고객 조회 요청이 평소보다 갑자기 늘어나는지 계정별로 보세요. 훔친 계정으로 들어온 접속은 공격 시그니처에 걸리지 않습니다.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>유출은 아직 가능성 단계지만 사칭 연락은 바로 시작될 수 있습니다. 볼보 고객은 리콜과 점검 문자의 링크를 누르지 말고 공식 번호로 확인하세요.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>머니투데이(서플 게재): <a href="https://supple.kr/news/cmybgpkuyba7cbpbo9phyi67h" target="_blank" rel="noopener noreferrer">볼보차코리아 해킹</a></li>
+<li>디지털데일리: <a href="https://www.ddaily.co.kr/page/view/2026123120354937613" target="_blank" rel="noopener noreferrer">볼보 고객정보 유출 우려</a></li>
+<li>포쓰저널: <a href="http://www.4th.kr/news/articleView.html?idxno=2125350" target="_blank" rel="noopener noreferrer">볼보코리아 딜러시스템 해킹</a></li>
+<li>SR타임스: <a href="http://www.srtimes.kr/news/articleView.html?idxno=221849" target="_blank" rel="noopener noreferrer">볼보자동차코리아 DMS 해킹</a></li>
 </ul>]]></content:encoded>
   </item>
   <item>
