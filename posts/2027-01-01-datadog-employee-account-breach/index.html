@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-view="list">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EU8jTkCPPRSGf2YhHaOmTQ7UtXxF7EiMVSjIgNGC6q0">
+<title>데이터도그(Datadog) 직원 계정 유출, 파트너사 API 키까지 넘어갔습니다 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="클라우드 모니터링 업체 데이터도그(Datadog)에서 직원 한 명의 로그인 정보가 유출돼, 공격자가 일부 파트너사의 계정에 들어갔습니다. 데이터도그는 문제를 해결했고 다른 시스템과 고객은 영향이 없다고 밝혔습니다. 다만 유출된 자료에 API 키가 있어, 파트너사를…">
+<meta name="keywords" content="보안뉴스, 데이터도그, Datadog, API키, 클라우드보안, 모니터링, 공급망보안, 계정유출, 개발자보안, 데브옵스, 정보보안">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2027-01-01-datadog-employee-account-breach/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="데이터도그(Datadog) 직원 계정 유출, 파트너사 API 키까지 넘어갔습니다">
+<meta property="og:description" content="클라우드 모니터링 업체 데이터도그(Datadog)에서 직원 한 명의 로그인 정보가 유출돼, 공격자가 일부 파트너사의 계정에 들어갔습니다. 데이터도그는 문제를 해결했고 다른 시스템과 고객은 영향이 없다고 밝혔습니다. 다만 유출된 자료에 API 키가 있어, 파트너사를…">
+<meta property="og:url" content="https://daiskim.github.io/posts/2027-01-01-datadog-employee-account-breach/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2027-01-01T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-01T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="보안뉴스">
+<meta property="article:tag" content="데이터도그">
+<meta property="article:tag" content="Datadog">
+<meta property="article:tag" content="API키">
+<meta property="article:tag" content="클라우드보안">
+<meta property="article:tag" content="모니터링">
+<meta property="article:tag" content="공급망보안">
+<meta property="article:tag" content="계정유출">
+<meta property="article:tag" content="개발자보안">
+<meta property="article:tag" content="데브옵스">
+<meta property="article:tag" content="정보보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="데이터도그(Datadog) 직원 계정 유출, 파트너사 API 키까지 넘어갔습니다">
+<meta name="twitter:description" content="클라우드 모니터링 업체 데이터도그(Datadog)에서 직원 한 명의 로그인 정보가 유출돼, 공격자가 일부 파트너사의 계정에 들어갔습니다. 데이터도그는 문제를 해결했고 다른 시스템과 고객은 영향이 없다고 밝혔습니다. 다만 유출된 자료에 API 키가 있어, 파트너사를…">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var v=localStorage.getItem('daiskim-view');document.documentElement.setAttribute('data-view',v==='card'?'card':'list');}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "데이터도그(Datadog) 직원 계정 유출, 파트너사 API 키까지 넘어갔습니다", "description": "클라우드 모니터링 업체 데이터도그(Datadog)에서 직원 한 명의 로그인 정보가 유출돼, 공격자가 일부 파트너사의 계정에 들어갔습니다. 데이터도그는 문제를 해결했고 다른 시스템과 고객은 영향이 없다고 밝혔습니다. 다만 유출된 자료에 API 키가 있어, 파트너사를…", "datePublished": "2027-01-01T09:00:00+09:00", "dateModified": "2027-01-01T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2027-01-01-datadog-employee-account-breach/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2027-01-01-datadog-employee-account-breach/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "데이터도그", "Datadog", "API키", "클라우드보안", "모니터링", "공급망보안", "계정유출", "개발자보안", "데브옵스", "정보보안"], "wordCount": 1398, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2027-01-01">2027년 1월 1일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 3분 읽기</span>
+      
+    </div>
+    <h1 class="post-title">데이터도그(Datadog) 직원 계정 유출, 파트너사 API 키까지 넘어갔습니다</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">무슨 일인가</a></li><li><a href="#_2">아직 모르는 것</a></li><li><a href="#_3">대상별 할 일</a></li><li><a href="#ips">IPS와 웹방화벽 관점</a></li><li><a href="#_4">한 줄 정리</a></li><li><a href="#_5">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>기준일: 2027년 1월 1일 오전 8시 22분 (한국시간)</p>
+<p>클라우드 모니터링 업체 데이터도그(Datadog)에서 직원 한 명의 로그인 정보가 유출돼, 공격자가 일부 파트너사의 계정에 들어갔습니다. 데이터도그는 문제를 해결했고 <strong>다른 시스템과 고객은 영향이 없다</strong>고 밝혔습니다. 다만 유출된 자료에 API 키가 있어, 파트너사를 통해 데이터도그를 쓰는 회사라면 한 번 확인할 필요가 있습니다.</p>
+<h2 id="_1">무슨 일인가</h2>
+<ul>
+<li><strong>시점:</strong> 이번 주초에 침입이 있었고, 데이터도그는 미국시간 12월 30일 파트너사에 안내문을 보냈습니다. 31일에는 사고를 공식 인정했습니다.</li>
+<li><strong>원인:</strong> 유출된 직원 계정입니다. 공격자는 데이터도그 시스템에 저장돼 있던 애플리케이션 키로 파트너사 자료에 접근했습니다.</li>
+<li><strong>유출된 것:</strong> 파트너사의 API 키, 조직 설정, 이용자의 이름과 이메일 주소입니다.</li>
+<li><strong>조치:</strong> 공격자의 접속을 끊고 해당 IP를 차단했습니다. 계정 설정을 바꾼 흔적은 없다고 했습니다.</li>
+</ul>
+<p>여기서 파트너사는 데이터도그를 대신 판매하거나 구축해 주는 회사, 자사 제품을 데이터도그에 연결한 회사를 말합니다.</p>
+<h2 id="_2">아직 모르는 것</h2>
+<ul>
+<li>영향을 받은 파트너사의 수와 이름. 데이터도그는 '소수'라고만 했습니다.</li>
+<li>국내 파트너사가 포함됐는지</li>
+<li>파트너사가 관리하는 고객사까지 영향이 있는지</li>
+<li>직원 계정이 유출된 경로와 공격자의 정체</li>
+<li>유출된 API 키가 실제로 쓰였는지</li>
+</ul>
+<p>데이터도그는 2025년 4월에도 직원 계정이 뚫려 일부 소스코드 저장소에 무단 접근이 있었다고 공시했습니다. 이번 일과 관련이 있다고 밝히지는 않았습니다.</p>
+<h2 id="_3">대상별 할 일</h2>
+<p>아래는 데이터도그의 지시가 아니라 일반적인 대응 순서입니다.</p>
+<p><strong>안내문을 받은 파트너사</strong></p>
+<ol>
+<li>API 키와 애플리케이션 키를 새로 만들고 연동을 옮긴 뒤 옛 키를 폐기합니다.</li>
+<li>폐기하기 전에 옛 키의 마지막 사용 시각을 기록해 둡니다.</li>
+<li>감사 기록(Audit Trail)에서 모르는 사용자, 권한, 설정 변경을 찾습니다. 보관 기간이 지나기 전에 따로 내려받으세요.</li>
+<li>관리하는 고객사에 영향 여부를 알립니다.</li>
+</ol>
+<p><strong>파트너사를 통해 데이터도그를 쓰는 기업</strong></p>
+<ol>
+<li>파트너사에 안내문을 받았는지, 우리 회사 키가 포함됐는지 묻습니다.</li>
+<li>포함됐다면 키를 바꿨는지, 감사 기록을 확인했는지까지 답을 받습니다.</li>
+</ol>
+<p><strong>직접 계약해 쓰는 기업과 개발자</strong></p>
+<ol>
+<li>데이터도그 설명대로라면 급히 할 일은 없습니다.</li>
+<li>이번 기회에 쓰지 않는 키를 지우고, 팀별로 키를 나누고, 필요한 권한만 남기세요.</li>
+<li>로그에 비밀번호나 접속 키가 찍히지 않는지 확인하세요. 모니터링 계정이 뚫리면 로그에 있는 비밀값도 함께 드러납니다.</li>
+</ol>
+<p><strong>공통</strong></p>
+<ul>
+<li>키를 바꾸라는 메일이 오면 메일의 링크를 누르지 말고 데이터도그에 직접 접속하세요. 이름과 이메일이 유출돼 사칭 메일이 올 수 있습니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>정상 키로 외부 클라우드에 접속하는 공격은 회사 앞단의 IPS나 웹방화벽을 지나지 않습니다. 서비스가 남기는 감사 기록이 유일한 단서일 때가 많으므로 사내 로그 시스템으로 모아 두세요.</li>
+<li>서비스가 지원하면 허용한 IP에서만 접속하도록 제한하세요. 키가 유출돼도 쓰기 어려워집니다.</li>
+<li>모니터링 도구는 서버 목록과 구조를 모두 알고 있습니다. 보안 장비만큼 중요한 자산으로 분류하는 편이 맞습니다.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>데이터도그를 파트너사를 통해 쓴다면 우리 키가 포함됐는지 물어보고, 직접 쓴다면 이번 기회에 안 쓰는 키를 정리하세요.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>실리콘앵글(SiliconANGLE): <a href="https://siliconangle.com/2026/12/31/datadog-confirms-leaked-employee-credentials-gave-hackers-access-to-partner-accounts/" target="_blank" rel="noopener noreferrer">직원 계정 유출 인정</a></li>
+<li>로이터(Reuters), 인베스팅닷컴 게재: <a href="https://www.investing.com/news/stock-market-news/hackers-breached-datadog-system-and-accessed-partner-data-the-information-reports-5108996" target="_blank" rel="noopener noreferrer">데이터도그 입장</a></li>
+<li>이데일리: <a href="https://edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01387446648593456" target="_blank" rel="noopener noreferrer">내부 시스템 해킹 보도</a></li>
+<li>Sulat: <a href="https://news.sulat.com/2027/01/01/datadog-partner-breach/" target="_blank" rel="noopener noreferrer">파트너사별 점검 항목</a></li>
+</ul>
+<p>데이터도그가 파트너사에 보낸 안내문은 직접 보지 못했고, 이를 전한 보도로 확인했습니다.</p>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#보안뉴스</span><span class="tag">#데이터도그</span><span class="tag">#Datadog</span><span class="tag">#API키</span><span class="tag">#클라우드보안</span><span class="tag">#모니터링</span><span class="tag">#공급망보안</span><span class="tag">#계정유출</span><span class="tag">#개발자보안</span><span class="tag">#데브옵스</span><span class="tag">#정보보안</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2027-01-01-halopsa-halo2shell-exploited/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">헤일로PSA(HaloPSA) 취약점 악용 확인, 전산 관리를 맡긴 회사도 물어보세요</span></a>
+<a class="post-nav-link next" href="/posts/2027-01-01-final-fantasy-14-mail-vendor-leak/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">파이널판타지14 이용자 이메일·계정명 유출 의심, 메일 발송 업체 처음소프트에 불법 접근</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2027 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

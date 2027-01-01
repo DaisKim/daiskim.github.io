@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-view="list">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EU8jTkCPPRSGf2YhHaOmTQ7UtXxF7EiMVSjIgNGC6q0">
+<title>랭퓨즈(Langfuse) 취약점, AI 서비스 로그를 모아 둔 서버라면 업데이트하세요 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="AI 서비스의 질문과 답변을 기록하고 분석하는 오픈소스 도구 랭퓨즈(Langfuse)에서 심각한 취약점이 공개됐습니다. 한국인터넷진흥원(KISA)도 12월 31일 업데이트를 권고했습니다. 로그인한 사용자가 서버에서 코드를 실행해 다른 팀의 자료까지 볼 수 있는…">
+<meta name="keywords" content="보안뉴스, 랭퓨즈, Langfuse, CVE2026160460, AI보안, LLM, LLMOps, 오픈소스보안, 개발자보안, KISA, 정보보안">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2027-01-01-langfuse-worker-rce/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="랭퓨즈(Langfuse) 취약점, AI 서비스 로그를 모아 둔 서버라면 업데이트하세요">
+<meta property="og:description" content="AI 서비스의 질문과 답변을 기록하고 분석하는 오픈소스 도구 랭퓨즈(Langfuse)에서 심각한 취약점이 공개됐습니다. 한국인터넷진흥원(KISA)도 12월 31일 업데이트를 권고했습니다. 로그인한 사용자가 서버에서 코드를 실행해 다른 팀의 자료까지 볼 수 있는…">
+<meta property="og:url" content="https://daiskim.github.io/posts/2027-01-01-langfuse-worker-rce/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2027-01-01T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-01T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="보안뉴스">
+<meta property="article:tag" content="랭퓨즈">
+<meta property="article:tag" content="Langfuse">
+<meta property="article:tag" content="CVE2026160460">
+<meta property="article:tag" content="AI보안">
+<meta property="article:tag" content="LLM">
+<meta property="article:tag" content="LLMOps">
+<meta property="article:tag" content="오픈소스보안">
+<meta property="article:tag" content="개발자보안">
+<meta property="article:tag" content="KISA">
+<meta property="article:tag" content="정보보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="랭퓨즈(Langfuse) 취약점, AI 서비스 로그를 모아 둔 서버라면 업데이트하세요">
+<meta name="twitter:description" content="AI 서비스의 질문과 답변을 기록하고 분석하는 오픈소스 도구 랭퓨즈(Langfuse)에서 심각한 취약점이 공개됐습니다. 한국인터넷진흥원(KISA)도 12월 31일 업데이트를 권고했습니다. 로그인한 사용자가 서버에서 코드를 실행해 다른 팀의 자료까지 볼 수 있는…">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var v=localStorage.getItem('daiskim-view');document.documentElement.setAttribute('data-view',v==='card'?'card':'list');}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "랭퓨즈(Langfuse) 취약점, AI 서비스 로그를 모아 둔 서버라면 업데이트하세요", "description": "AI 서비스의 질문과 답변을 기록하고 분석하는 오픈소스 도구 랭퓨즈(Langfuse)에서 심각한 취약점이 공개됐습니다. 한국인터넷진흥원(KISA)도 12월 31일 업데이트를 권고했습니다. 로그인한 사용자가 서버에서 코드를 실행해 다른 팀의 자료까지 볼 수 있는…", "datePublished": "2027-01-01T09:00:00+09:00", "dateModified": "2027-01-01T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2027-01-01-langfuse-worker-rce/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2027-01-01-langfuse-worker-rce/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "랭퓨즈", "Langfuse", "CVE2026160460", "AI보안", "LLM", "LLMOps", "오픈소스보안", "개발자보안", "KISA", "정보보안"], "wordCount": 1540, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2027-01-01">2027년 1월 1일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 4분 읽기</span>
+      
+    </div>
+    <h1 class="post-title">랭퓨즈(Langfuse) 취약점, AI 서비스 로그를 모아 둔 서버라면 업데이트하세요</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">무슨 일인가</a></li><li><a href="#_2">영향을 받는 버전</a></li><li><a href="#_3">아직 모르는 것</a></li><li><a href="#_4">대상별 할 일</a></li><li><a href="#ips">IPS와 웹방화벽 관점</a></li><li><a href="#_5">한 줄 정리</a></li><li><a href="#_6">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>기준일: 2027년 1월 1일 오전 10시 20분 (한국시간)</p>
+<p>AI 서비스의 질문과 답변을 기록하고 분석하는 오픈소스 도구 랭퓨즈(Langfuse)에서 심각한 취약점이 공개됐습니다. 한국인터넷진흥원(KISA)도 12월 31일 업데이트를 권고했습니다. 로그인한 사용자가 서버에서 코드를 실행해 <strong>다른 팀의 자료까지 볼 수 있는</strong> 문제입니다.</p>
+<h2 id="_1">무슨 일인가</h2>
+<ul>
+<li><strong>번호:</strong> CVE-2026-160460, 심각도 9.4점(CVSS 4.0, 10점 만점)</li>
+<li><strong>조건:</strong> 로그인해야 하고, 데이터셋을 편집할 권한이 있어야 합니다. 로그인 없이 바로 뚫리는 취약점은 아닙니다.</li>
+<li><strong>원인:</strong> 데이터셋의 항목을 연결하는 설정을 제대로 거르지 않아, 프로그램 내부의 기본 객체가 바뀔 수 있습니다(프로토타입 오염).</li>
+<li><strong>피해:</strong> 뒤에서 작업을 처리하는 프로그램(워커)에서 코드가 실행됩니다. 워커는 모든 프로젝트와 조직이 함께 쓰므로, 한 팀의 계정으로 다른 팀 자료에 닿을 수 있습니다.</li>
+</ul>
+<p>CVE 기록에 첨부된 미국 CISA의 12월 30일 평가에서는 악용 사례가 없는 것으로 나왔고, 실제 악용 목록에도 없습니다.</p>
+<h2 id="_2">영향을 받는 버전</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>사용 중인 버전</th>
+<th>올릴 버전</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.140.0부터 3.227.2까지</td>
+<td>3.227.3 이상</td>
+</tr>
+<tr>
+<td>4.0.0부터 4.105.0까지</td>
+<td>4.106.0 이상</td>
+</tr>
+</tbody>
+</table></div>
+<p>고친 버전은 CVE가 공개되기 사흘 전인 12월 27일에 나왔습니다. 변경 내역에는 보안 수정이라는 설명 없이 항목 연결을 손봤다고만 적혀 있었다고 합니다. 변경 내역만 보고 업데이트를 미뤘다면 다시 확인하세요.</p>
+<p>랭퓨즈가 직접 운영하는 클라우드 서비스도 12월 27일 오후 4시 15분(한국시간) 이전에는 영향을 받았습니다. 랭퓨즈 보안 공지에 따르면 클라우드에는 그날 수정이 적용됐습니다.</p>
+<h2 id="_3">아직 모르는 것</h2>
+<ul>
+<li>공개 전에 악용한 사람이 있었는지</li>
+</ul>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>랭퓨즈를 직접 설치해 쓰는 개발팀</strong></p>
+<ol>
+<li>버전을 확인하고 3.227.3 또는 4.106.0 이상으로 올립니다. 웹 화면과 워커를 따로 띄웠다면 <strong>워커도 함께</strong> 올려야 합니다.</li>
+<li>바로 올리기 어렵다면 데이터셋 편집 권한을 꼭 필요한 사람에게만 남깁니다. 위험을 줄일 뿐 해결책은 아닙니다.</li>
+<li>퇴사자와 외부 협력자 계정을 정리하고, 누구나 가입할 수 있게 열려 있지 않은지 봅니다.</li>
+<li>최근 데이터셋 설정을 바꾼 기록에 모르는 계정이 있는지 확인합니다.</li>
+<li>수상한 점이 있으면 워커에 넣어 둔 데이터베이스 비밀번호와 AI 서비스 접속 키를 바꿉니다.</li>
+</ol>
+<p><strong>클라우드로 쓰는 기업</strong></p>
+<ul>
+<li>12월 27일에 이미 수정됐으므로 직접 업데이트할 것은 없습니다.</li>
+<li>그 전에 데이터셋 설정이나 일괄 작업에 모르는 변경이 있었는지 감사 기록을 확인하고, 의심스러우면 랭퓨즈에 문의하세요.</li>
+</ul>
+<p><strong>AI 서비스를 운영하는 기업</strong></p>
+<ul>
+<li>질문 기록에는 고객 이름, 전화번호, 사내 문서가 섞여 들어가기 쉽습니다. 저장하기 전에 가리거나 지우고, 보관 기간을 정하세요.</li>
+</ul>
+<p><strong>일반인</strong></p>
+<ul>
+<li>직접 할 일은 없습니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>정상 로그인한 사용자가 보내는 설정 요청이라 웹방화벽이 공격으로 구분하기 어렵습니다. 프로토타입 오염 규칙이 있다면 켜 볼 만하지만, 패치를 대신하지는 못합니다.</li>
+<li>관리 화면은 사내망이나 VPN에서만 접속하게 하세요. 로그인이 필요한 취약점은 접속 자체를 줄이는 효과가 큽니다.</li>
+<li>워커 서버가 나가는 접속을 데이터베이스와 정해진 AI 서비스 주소로 제한하면, 코드가 실행돼도 자료를 밖으로 빼내기 어려워집니다.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>여러 팀이 랭퓨즈 한 대를 함께 쓴다면 웹과 워커를 모두 고친 버전으로 올리고, 데이터셋 편집 권한부터 줄이세요.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>KISA 보호나라: <a href="https://www.boho.or.kr/kr/bbs/view.do?menuNo=205020&amp;bbsId=B0000133&amp;nttId=73354" target="_blank" rel="noopener noreferrer">Langfuse 제품 보안 업데이트 권고, 12월 31일</a></li>
+<li>CVE 기록: <a href="https://www.cve.org/CVERecord?id=CVE-2026-160460" target="_blank" rel="noopener noreferrer">CVE-2026-160460</a></li>
+<li>랭퓨즈(Langfuse): <a href="https://github.com/langfuse/langfuse/security/advisories/GHSA-5mpv-cwg9-33cp" target="_blank" rel="noopener noreferrer">보안 공지, 12월 30일</a></li>
+<li>랭퓨즈(Langfuse): <a href="https://github.com/langfuse/langfuse/releases/tag/v4.106.0" target="_blank" rel="noopener noreferrer">4.106.0 배포 페이지</a>, <a href="https://github.com/langfuse/langfuse/releases/tag/v3.227.3" target="_blank" rel="noopener noreferrer">3.227.3 배포 페이지</a></li>
+<li>HOL: <a href="https://hol.org/blog/langfuse-worker-rce-cve-2026-160460" target="_blank" rel="noopener noreferrer">수정 과정과 조건 분석</a></li>
+</ul>
+<p>랭퓨즈의 배포 페이지는 직접 열지 못해, 수정 시점과 변경 내역은 HOL의 분석으로 확인했습니다. 클라우드의 영향과 수정 시점은 랭퓨즈 보안 공지를 따랐습니다.</p>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#보안뉴스</span><span class="tag">#랭퓨즈</span><span class="tag">#Langfuse</span><span class="tag">#CVE2026160460</span><span class="tag">#AI보안</span><span class="tag">#LLM</span><span class="tag">#LLMOps</span><span class="tag">#오픈소스보안</span><span class="tag">#개발자보안</span><span class="tag">#KISA</span><span class="tag">#정보보안</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2027-01-01-bunkerbuster-confusedtcp-debian-patch/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">벙커버스터·컨퓨즈드TCP 패치 소식, 데비안은 나왔고 우분투는 아직입니다</span></a>
+<span class="post-nav-link is-empty" aria-hidden="true"></span>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2027 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

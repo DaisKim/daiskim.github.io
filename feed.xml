@@ -6,8 +6,519 @@
   <atom:link href="https://daiskim.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <description>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</description>
   <language>ko</language>
-  <lastBuildDate>Thu, 31 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0900</lastBuildDate>
   <generator>daiskim.github.io build.py</generator>
+  <item>
+    <title>랭퓨즈(Langfuse) 취약점, AI 서비스 로그를 모아 둔 서버라면 업데이트하세요</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-langfuse-worker-rce/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-langfuse-worker-rce/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>랭퓨즈</category><category>Langfuse</category><category>CVE2026160460</category><category>AI보안</category><category>LLM</category><category>LLMOps</category><category>오픈소스보안</category><category>개발자보안</category><category>KISA</category><category>정보보안</category>
+    <description>AI 서비스의 질문과 답변을 기록하고 분석하는 오픈소스 도구 랭퓨즈(Langfuse)에서 심각한 취약점이 공개됐습니다. 한국인터넷진흥원(KISA)도 12월 31일 업데이트를 권고했습니다. 로그인한 사용자가 서버에서 코드를 실행해 다른 팀의 자료까지 볼 수 있는…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오전 10시 20분 (한국시간)</p>
+<p>AI 서비스의 질문과 답변을 기록하고 분석하는 오픈소스 도구 랭퓨즈(Langfuse)에서 심각한 취약점이 공개됐습니다. 한국인터넷진흥원(KISA)도 12월 31일 업데이트를 권고했습니다. 로그인한 사용자가 서버에서 코드를 실행해 <strong>다른 팀의 자료까지 볼 수 있는</strong> 문제입니다.</p>
+<h2 id="_1">무슨 일인가</h2>
+<ul>
+<li><strong>번호:</strong> CVE-2026-160460, 심각도 9.4점(CVSS 4.0, 10점 만점)</li>
+<li><strong>조건:</strong> 로그인해야 하고, 데이터셋을 편집할 권한이 있어야 합니다. 로그인 없이 바로 뚫리는 취약점은 아닙니다.</li>
+<li><strong>원인:</strong> 데이터셋의 항목을 연결하는 설정을 제대로 거르지 않아, 프로그램 내부의 기본 객체가 바뀔 수 있습니다(프로토타입 오염).</li>
+<li><strong>피해:</strong> 뒤에서 작업을 처리하는 프로그램(워커)에서 코드가 실행됩니다. 워커는 모든 프로젝트와 조직이 함께 쓰므로, 한 팀의 계정으로 다른 팀 자료에 닿을 수 있습니다.</li>
+</ul>
+<p>CVE 기록에 첨부된 미국 CISA의 12월 30일 평가에서는 악용 사례가 없는 것으로 나왔고, 실제 악용 목록에도 없습니다.</p>
+<h2 id="_2">영향을 받는 버전</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>사용 중인 버전</th>
+<th>올릴 버전</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.140.0부터 3.227.2까지</td>
+<td>3.227.3 이상</td>
+</tr>
+<tr>
+<td>4.0.0부터 4.105.0까지</td>
+<td>4.106.0 이상</td>
+</tr>
+</tbody>
+</table></div>
+<p>고친 버전은 CVE가 공개되기 사흘 전인 12월 27일에 나왔습니다. 변경 내역에는 보안 수정이라는 설명 없이 항목 연결을 손봤다고만 적혀 있었다고 합니다. 변경 내역만 보고 업데이트를 미뤘다면 다시 확인하세요.</p>
+<p>랭퓨즈가 직접 운영하는 클라우드 서비스도 12월 27일 오후 4시 15분(한국시간) 이전에는 영향을 받았습니다. 랭퓨즈 보안 공지에 따르면 클라우드에는 그날 수정이 적용됐습니다.</p>
+<h2 id="_3">아직 모르는 것</h2>
+<ul>
+<li>공개 전에 악용한 사람이 있었는지</li>
+</ul>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>랭퓨즈를 직접 설치해 쓰는 개발팀</strong></p>
+<ol>
+<li>버전을 확인하고 3.227.3 또는 4.106.0 이상으로 올립니다. 웹 화면과 워커를 따로 띄웠다면 <strong>워커도 함께</strong> 올려야 합니다.</li>
+<li>바로 올리기 어렵다면 데이터셋 편집 권한을 꼭 필요한 사람에게만 남깁니다. 위험을 줄일 뿐 해결책은 아닙니다.</li>
+<li>퇴사자와 외부 협력자 계정을 정리하고, 누구나 가입할 수 있게 열려 있지 않은지 봅니다.</li>
+<li>최근 데이터셋 설정을 바꾼 기록에 모르는 계정이 있는지 확인합니다.</li>
+<li>수상한 점이 있으면 워커에 넣어 둔 데이터베이스 비밀번호와 AI 서비스 접속 키를 바꿉니다.</li>
+</ol>
+<p><strong>클라우드로 쓰는 기업</strong></p>
+<ul>
+<li>12월 27일에 이미 수정됐으므로 직접 업데이트할 것은 없습니다.</li>
+<li>그 전에 데이터셋 설정이나 일괄 작업에 모르는 변경이 있었는지 감사 기록을 확인하고, 의심스러우면 랭퓨즈에 문의하세요.</li>
+</ul>
+<p><strong>AI 서비스를 운영하는 기업</strong></p>
+<ul>
+<li>질문 기록에는 고객 이름, 전화번호, 사내 문서가 섞여 들어가기 쉽습니다. 저장하기 전에 가리거나 지우고, 보관 기간을 정하세요.</li>
+</ul>
+<p><strong>일반인</strong></p>
+<ul>
+<li>직접 할 일은 없습니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>정상 로그인한 사용자가 보내는 설정 요청이라 웹방화벽이 공격으로 구분하기 어렵습니다. 프로토타입 오염 규칙이 있다면 켜 볼 만하지만, 패치를 대신하지는 못합니다.</li>
+<li>관리 화면은 사내망이나 VPN에서만 접속하게 하세요. 로그인이 필요한 취약점은 접속 자체를 줄이는 효과가 큽니다.</li>
+<li>워커 서버가 나가는 접속을 데이터베이스와 정해진 AI 서비스 주소로 제한하면, 코드가 실행돼도 자료를 밖으로 빼내기 어려워집니다.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>여러 팀이 랭퓨즈 한 대를 함께 쓴다면 웹과 워커를 모두 고친 버전으로 올리고, 데이터셋 편집 권한부터 줄이세요.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>KISA 보호나라: <a href="https://www.boho.or.kr/kr/bbs/view.do?menuNo=205020&amp;bbsId=B0000133&amp;nttId=73354" target="_blank" rel="noopener noreferrer">Langfuse 제품 보안 업데이트 권고, 12월 31일</a></li>
+<li>CVE 기록: <a href="https://www.cve.org/CVERecord?id=CVE-2026-160460" target="_blank" rel="noopener noreferrer">CVE-2026-160460</a></li>
+<li>랭퓨즈(Langfuse): <a href="https://github.com/langfuse/langfuse/security/advisories/GHSA-5mpv-cwg9-33cp" target="_blank" rel="noopener noreferrer">보안 공지, 12월 30일</a></li>
+<li>랭퓨즈(Langfuse): <a href="https://github.com/langfuse/langfuse/releases/tag/v4.106.0" target="_blank" rel="noopener noreferrer">4.106.0 배포 페이지</a>, <a href="https://github.com/langfuse/langfuse/releases/tag/v3.227.3" target="_blank" rel="noopener noreferrer">3.227.3 배포 페이지</a></li>
+<li>HOL: <a href="https://hol.org/blog/langfuse-worker-rce-cve-2026-160460" target="_blank" rel="noopener noreferrer">수정 과정과 조건 분석</a></li>
+</ul>
+<p>랭퓨즈의 배포 페이지는 직접 열지 못해, 수정 시점과 변경 내역은 HOL의 분석으로 확인했습니다. 클라우드의 영향과 수정 시점은 랭퓨즈 보안 공지를 따랐습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>벙커버스터·컨퓨즈드TCP 패치 소식, 데비안은 나왔고 우분투는 아직입니다</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-bunkerbuster-confusedtcp-debian-patch/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-bunkerbuster-confusedtcp-debian-patch/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>리눅스</category><category>리눅스커널</category><category>벙커버스터</category><category>ConfusedTCP</category><category>CVE2026157642</category><category>CVE2026157840</category><category>데비안</category><category>우분투</category><category>서버보안</category><category>정보보안</category>
+    <description>며칠 전 소개한 리눅스 커널 취약점 두 건의 수정판이 데비안(Debian) 안정판에 나왔습니다. 한국인터넷진흥원(KISA)도 12월 31일 보안 업데이트를 권고했습니다. 데비안 12와 13을 쓴다면 지금 업데이트하고 재부팅하세요. 우분투(Ubuntu)는 아직 기다려야…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오전 9시 22분 (한국시간)</p>
+<p>며칠 전 소개한 리눅스 커널 취약점 두 건의 수정판이 데비안(Debian) 안정판에 나왔습니다. 한국인터넷진흥원(KISA)도 12월 31일 보안 업데이트를 권고했습니다. 데비안 12와 13을 쓴다면 지금 업데이트하고 재부팅하세요. 우분투(Ubuntu)는 아직 기다려야 합니다.</p>
+<p>지난 글에서 "수정본 없음"이라고 적었던 데비안 12, 13과 커널 6.12, 6.6, 6.1 계열의 상태가 바뀌어 새로 정리했습니다.</p>
+<h2 id="_1">어떤 취약점인가</h2>
+<ul>
+<li><strong>벙커버스터(BunkerBuster), CVE-2026-157642:</strong> IPv6로 들어오는 통신이 서버 방화벽을 우회해 막아 둔 포트에 닿을 수 있습니다.</li>
+<li><strong>컨퓨즈드TCP(ConfusedTCP), CVE-2026-157840:</strong> 로그인 없이 네트워크만으로 서버를 멈추게 할 수 있습니다. IPv4와 IPv6를 함께 쓰는 서버가 대상입니다.</li>
+</ul>
+<p>두 취약점 모두 기준일 현재 CISA의 악용 확인 목록에는 없습니다.</p>
+<h2 id="_2">배포판별 상태</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>배포판</th>
+<th>벙커버스터</th>
+<th>컨퓨즈드TCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>데비안 13</td>
+<td>6.12.123-1에서 수정</td>
+<td>6.12.123-1에서 수정</td>
+</tr>
+<tr>
+<td>데비안 12</td>
+<td>6.1.196-1에서 수정</td>
+<td>6.1.196-1에서 수정</td>
+</tr>
+<tr>
+<td>우분투 26.04</td>
+<td>배포 대기</td>
+<td>배포 대기</td>
+</tr>
+<tr>
+<td>우분투 24.04</td>
+<td>배포 대기</td>
+<td>수정 필요(일정 없음)</td>
+</tr>
+<tr>
+<td>우분투 22.04</td>
+<td>수정 필요(일정 없음)</td>
+<td>수정 필요(일정 없음)</td>
+</tr>
+</tbody>
+</table></div>
+<p>데비안 13의 공지 번호는 DSA-6739-1, 데비안 12는 DLA-5019-1입니다. 커널 하나로 두 취약점이 함께 고쳐집니다. 레드햇(Red Hat) 계열은 수정판 여부를 확인하지 못했으니 제조사 공지를 보세요.</p>
+<h2 id="_3">커널을 직접 받아 쓰는 경우</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>커널 계열</th>
+<th>벙커버스터</th>
+<th>컨퓨즈드TCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.1</td>
+<td>KISA 표에 없음</td>
+<td>6.1.197</td>
+</tr>
+<tr>
+<td>6.6</td>
+<td>6.6.166</td>
+<td>6.6.167</td>
+</tr>
+<tr>
+<td>6.12</td>
+<td>6.12.123</td>
+<td>6.12.124</td>
+</tr>
+<tr>
+<td>6.18</td>
+<td>6.18.69</td>
+<td>6.18.71</td>
+</tr>
+<tr>
+<td>7.3</td>
+<td>7.3.10</td>
+<td>7.3.11</td>
+</tr>
+</tbody>
+</table></div>
+<p>두 가지를 한 번에 막으려면 오른쪽 칸의 버전 이상으로 올리면 됩니다. 데비안은 번호가 더 낮아도 수정 내용을 따로 넣었습니다. 배포판 커널은 위 표의 번호와 비교하지 말고 배포판 공지에서 CVE 번호로 확인하세요.</p>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>데비안 서버 운영자</strong></p>
+<ol>
+<li>보안 저장소에서 커널을 업데이트하고 재부팅합니다. 설치만 하고 재부팅하지 않으면 옛 커널이 계속 돕니다.</li>
+<li>재부팅한 뒤 실행 중인 커널 버전이 위 표와 같은지 확인합니다.</li>
+<li>먼저 시험 서버에서 네트워크와 저장장치가 정상인지 보고 운영 서버에 적용합니다.</li>
+</ol>
+<p><strong>우분투 서버 운영자</strong></p>
+<ol>
+<li>공인 IPv6 주소가 있는 서버를 먼저 찾습니다.</li>
+<li>수정판이 나올 때까지 클라우드 보안 그룹이나 앞단 방화벽에서 관리 포트를 한 번 더 막습니다. IPv4와 IPv6 규칙을 모두 확인하세요.</li>
+<li>이미 임시 조치를 했다면 수정 커널로 재부팅할 때까지 그대로 둡니다.</li>
+</ol>
+<p><strong>기업 보안 담당자</strong></p>
+<ul>
+<li>방화벽, VPN, 부하 분산 장비처럼 리눅스 기반 장비는 배포판 업데이트로 고쳐지지 않습니다. 제조사에 두 CVE 번호로 영향 여부와 펌웨어 일정을 물어보세요.</li>
+</ul>
+<p><strong>일반인</strong></p>
+<ul>
+<li>급히 할 일은 없습니다. 공유기나 저장장치(NAS)의 펌웨어 업데이트가 나오면 설치하세요.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>둘 다 웹 요청이 아니라 네트워크 계층을 이용하므로 웹방화벽으로는 막을 수 없습니다.</li>
+<li>IPS에서는 외부에서 들어오는 IPv6 조각 패킷과, 안쪽에 127.0.0.0/8 주소가 인용된 ICMP 오류를 먼저 탐지로 확인해 보세요. 정상 통신에 영향이 없을 때 차단으로 바꿉니다.</li>
+<li>패치한 뒤에도 IPv6 방화벽 정책이 IPv4와 같은 수준인지 비교해 두면 다음 취약점에도 도움이 됩니다.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>데비안 12와 13은 지금 커널을 올리고 재부팅하고, 우분투는 수정판이 나올 때까지 앞단에서 관리 포트를 막아 두세요.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>KISA 보호나라: <a href="https://www.boho.or.kr/kr/bbs/view.do?menuNo=205020&amp;bbsId=B0000133&amp;nttId=73356" target="_blank" rel="noopener noreferrer">Linux 제품 보안 업데이트 권고, 12월 31일</a></li>
+<li>데비안(Debian): <a href="https://security-tracker.debian.org/tracker/DSA-6739-1" target="_blank" rel="noopener noreferrer">DSA-6739-1</a>, <a href="https://security-tracker.debian.org/tracker/DLA-5019-1" target="_blank" rel="noopener noreferrer">DLA-5019-1</a></li>
+<li>우분투(Ubuntu): <a href="https://ubuntu.com/security/CVE-2026-157642" target="_blank" rel="noopener noreferrer">벙커버스터 상태</a>, <a href="https://ubuntu.com/security/CVE-2026-157840" target="_blank" rel="noopener noreferrer">컨퓨즈드TCP 상태</a></li>
+<li>CVE 기록: <a href="https://www.cve.org/CVERecord?id=CVE-2026-157642" target="_blank" rel="noopener noreferrer">CVE-2026-157642</a>, <a href="https://www.cve.org/CVERecord?id=CVE-2026-157840" target="_blank" rel="noopener noreferrer">CVE-2026-157840</a></li>
+</ul>
+<p>우분투 상태는 12월 31일 갱신된 자료 기준입니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>파이널판타지14 이용자 이메일·계정명 유출 의심, 메일 발송 업체 처음소프트에 불법 접근</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-final-fantasy-14-mail-vendor-leak/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-final-fantasy-14-mail-vendor-leak/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>파이널판타지14</category><category>파판14</category><category>액토즈소프트</category><category>처음소프트</category><category>마이메일러</category><category>개인정보유출</category><category>게임보안</category><category>피싱주의</category><category>위탁업체보안</category><category>정보보안</category>
+    <description>온라인게임 파이널판타지14를 국내에 서비스하는 액토즈소프트가 이용자의 이메일 주소와 계정명(ID)이 유출됐을 가능성이 있다고 12월 31일 공지했습니다. 게임 서버가 아니라 메일 발송을 맡긴 업체에서 생긴 일입니다. 실제로 유출됐는지는 아직 확인되지 않았습니다.</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오전 8시 22분 (한국시간)</p>
+<p>온라인게임 파이널판타지14를 국내에 서비스하는 액토즈소프트가 이용자의 이메일 주소와 계정명(ID)이 유출됐을 가능성이 있다고 12월 31일 공지했습니다. 게임 서버가 아니라 메일 발송을 맡긴 업체에서 생긴 일입니다. <strong>실제로 유출됐는지는 아직 확인되지 않았습니다.</strong></p>
+<h2 id="_1">무슨 일인가</h2>
+<ul>
+<li><strong>12월 25일 오전 1시부터 1시 36분:</strong> 처음소프트의 메일 발송 시스템 '마이메일러'에 불법 접근이 있었습니다.</li>
+<li><strong>12월 28일 오후 4시 19분:</strong> 액토즈소프트가 이 사실을 알았습니다.</li>
+<li><strong>12월 31일 오전:</strong> 파이널판타지14 홈페이지에 공지하고 사과했습니다.</li>
+</ul>
+<p>처음소프트는 해당 서버를 분리하고 메일 발송 서비스를 잠시 멈췄습니다. 액토즈소프트는 유출이 확인되면 다시 알리겠다고 했습니다.</p>
+<h2 id="_2">유출이 의심되는 정보</h2>
+<ul>
+<li>이메일 주소</li>
+<li>파이널판타지14 계정명(ID)</li>
+</ul>
+<p>공지에 나온 항목은 이 두 가지입니다. 비밀번호나 결제정보는 의심 항목에 없습니다.</p>
+<h2 id="_3">아직 모르는 것</h2>
+<ul>
+<li>대상 이용자 수</li>
+<li>침입한 방법</li>
+<li>마이메일러를 쓰는 다른 회사도 영향을 받았는지</li>
+</ul>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>파이널판타지14 이용자</strong></p>
+<ol>
+<li>계정 정지, 아이템 지급, 환불을 내세운 메일이나 문자의 링크를 누르지 마세요. 계정명을 정확히 적어 보내도 믿을 근거가 되지 않습니다.</li>
+<li>비밀번호, 인증번호, 결제정보를 묻는 연락에는 답하지 마세요.</li>
+<li>같은 비밀번호를 다른 사이트에서도 쓴다면 게임 비밀번호를 바꾸고, 추가 인증을 쓸 수 있으면 켜 두세요.</li>
+<li>문의는 공식 창구로 합니다. 전화 1800-9602, 이메일 privacy_ff14@actoz.com으로 보도됐습니다.</li>
+</ol>
+<p><strong>마이메일러 같은 메일 발송 서비스를 쓰는 기업</strong></p>
+<ol>
+<li>발송 업체에 우리 회사 자료가 영향을 받았는지 서면으로 확인합니다.</li>
+<li>발송이 끝난 수신자 명단이 업체에 남아 있는지 보고, 남아 있으면 지우도록 합니다.</li>
+<li>명단에는 발송에 꼭 필요한 항목만 넣습니다. 이메일만 있으면 되는 메일에 계정명까지 보낼 필요는 없습니다.</li>
+<li>사고를 안 뒤 며칠 안에 알릴지 계약서에 적어 둡니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ul>
+<li>수신자 명단을 파일로 올리는 방식이라면 보관 기간이 지난 파일이 자동으로 지워지는지 확인하세요.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>위탁 업체의 서버에서 생긴 침입은 맡긴 회사의 보안 장비에 보이지 않습니다. 업체의 접속 기록 보관과 통보 기한을 계약으로 정해야 합니다.</li>
+<li>발송 시스템의 관리자 화면은 허용한 IP에서만 열고, 명단 내려받기는 건수가 많거나 새벽 시간이면 경보가 울리게 하세요. 이번 접근도 휴일 새벽이었습니다.</li>
+<li>발송 계정이 뚫리면 회사 이름으로 피싱 메일이 나갈 수 있습니다. 발송 업체에 준 메일 도메인 권한과 접속 키도 함께 점검하세요.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>아직 유출이 확정되지는 않았지만, 파이널판타지14 이용자는 내 계정명을 아는 사칭 메일이 올 수 있다고 보고 링크를 누르지 않는 것이 안전합니다.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>내외경제TV: <a href="https://www.nbntv.co.kr/news/articleView.html?idxno=4030066" target="_blank" rel="noopener noreferrer">이메일·ID 유출 가능성</a></li>
+<li>콕스뉴스: <a href="https://www.coxnews.co.kr/news/articleView.html?idxno=7692" target="_blank" rel="noopener noreferrer">메일 발송업체에 불법 접근</a></li>
+</ul>
+<p>액토즈소프트의 공지 원문은 직접 열지 못했고, 공지를 옮긴 두 보도로 확인했습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>데이터도그(Datadog) 직원 계정 유출, 파트너사 API 키까지 넘어갔습니다</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-datadog-employee-account-breach/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-datadog-employee-account-breach/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>데이터도그</category><category>Datadog</category><category>API키</category><category>클라우드보안</category><category>모니터링</category><category>공급망보안</category><category>계정유출</category><category>개발자보안</category><category>데브옵스</category><category>정보보안</category>
+    <description>클라우드 모니터링 업체 데이터도그(Datadog)에서 직원 한 명의 로그인 정보가 유출돼, 공격자가 일부 파트너사의 계정에 들어갔습니다. 데이터도그는 문제를 해결했고 다른 시스템과 고객은 영향이 없다고 밝혔습니다. 다만 유출된 자료에 API 키가 있어, 파트너사를…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오전 8시 22분 (한국시간)</p>
+<p>클라우드 모니터링 업체 데이터도그(Datadog)에서 직원 한 명의 로그인 정보가 유출돼, 공격자가 일부 파트너사의 계정에 들어갔습니다. 데이터도그는 문제를 해결했고 <strong>다른 시스템과 고객은 영향이 없다</strong>고 밝혔습니다. 다만 유출된 자료에 API 키가 있어, 파트너사를 통해 데이터도그를 쓰는 회사라면 한 번 확인할 필요가 있습니다.</p>
+<h2 id="_1">무슨 일인가</h2>
+<ul>
+<li><strong>시점:</strong> 이번 주초에 침입이 있었고, 데이터도그는 미국시간 12월 30일 파트너사에 안내문을 보냈습니다. 31일에는 사고를 공식 인정했습니다.</li>
+<li><strong>원인:</strong> 유출된 직원 계정입니다. 공격자는 데이터도그 시스템에 저장돼 있던 애플리케이션 키로 파트너사 자료에 접근했습니다.</li>
+<li><strong>유출된 것:</strong> 파트너사의 API 키, 조직 설정, 이용자의 이름과 이메일 주소입니다.</li>
+<li><strong>조치:</strong> 공격자의 접속을 끊고 해당 IP를 차단했습니다. 계정 설정을 바꾼 흔적은 없다고 했습니다.</li>
+</ul>
+<p>여기서 파트너사는 데이터도그를 대신 판매하거나 구축해 주는 회사, 자사 제품을 데이터도그에 연결한 회사를 말합니다.</p>
+<h2 id="_2">아직 모르는 것</h2>
+<ul>
+<li>영향을 받은 파트너사의 수와 이름. 데이터도그는 '소수'라고만 했습니다.</li>
+<li>국내 파트너사가 포함됐는지</li>
+<li>파트너사가 관리하는 고객사까지 영향이 있는지</li>
+<li>직원 계정이 유출된 경로와 공격자의 정체</li>
+<li>유출된 API 키가 실제로 쓰였는지</li>
+</ul>
+<p>데이터도그는 2025년 4월에도 직원 계정이 뚫려 일부 소스코드 저장소에 무단 접근이 있었다고 공시했습니다. 이번 일과 관련이 있다고 밝히지는 않았습니다.</p>
+<h2 id="_3">대상별 할 일</h2>
+<p>아래는 데이터도그의 지시가 아니라 일반적인 대응 순서입니다.</p>
+<p><strong>안내문을 받은 파트너사</strong></p>
+<ol>
+<li>API 키와 애플리케이션 키를 새로 만들고 연동을 옮긴 뒤 옛 키를 폐기합니다.</li>
+<li>폐기하기 전에 옛 키의 마지막 사용 시각을 기록해 둡니다.</li>
+<li>감사 기록(Audit Trail)에서 모르는 사용자, 권한, 설정 변경을 찾습니다. 보관 기간이 지나기 전에 따로 내려받으세요.</li>
+<li>관리하는 고객사에 영향 여부를 알립니다.</li>
+</ol>
+<p><strong>파트너사를 통해 데이터도그를 쓰는 기업</strong></p>
+<ol>
+<li>파트너사에 안내문을 받았는지, 우리 회사 키가 포함됐는지 묻습니다.</li>
+<li>포함됐다면 키를 바꿨는지, 감사 기록을 확인했는지까지 답을 받습니다.</li>
+</ol>
+<p><strong>직접 계약해 쓰는 기업과 개발자</strong></p>
+<ol>
+<li>데이터도그 설명대로라면 급히 할 일은 없습니다.</li>
+<li>이번 기회에 쓰지 않는 키를 지우고, 팀별로 키를 나누고, 필요한 권한만 남기세요.</li>
+<li>로그에 비밀번호나 접속 키가 찍히지 않는지 확인하세요. 모니터링 계정이 뚫리면 로그에 있는 비밀값도 함께 드러납니다.</li>
+</ol>
+<p><strong>공통</strong></p>
+<ul>
+<li>키를 바꾸라는 메일이 오면 메일의 링크를 누르지 말고 데이터도그에 직접 접속하세요. 이름과 이메일이 유출돼 사칭 메일이 올 수 있습니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>정상 키로 외부 클라우드에 접속하는 공격은 회사 앞단의 IPS나 웹방화벽을 지나지 않습니다. 서비스가 남기는 감사 기록이 유일한 단서일 때가 많으므로 사내 로그 시스템으로 모아 두세요.</li>
+<li>서비스가 지원하면 허용한 IP에서만 접속하도록 제한하세요. 키가 유출돼도 쓰기 어려워집니다.</li>
+<li>모니터링 도구는 서버 목록과 구조를 모두 알고 있습니다. 보안 장비만큼 중요한 자산으로 분류하는 편이 맞습니다.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>데이터도그를 파트너사를 통해 쓴다면 우리 키가 포함됐는지 물어보고, 직접 쓴다면 이번 기회에 안 쓰는 키를 정리하세요.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>실리콘앵글(SiliconANGLE): <a href="https://siliconangle.com/2026/12/31/datadog-confirms-leaked-employee-credentials-gave-hackers-access-to-partner-accounts/" target="_blank" rel="noopener noreferrer">직원 계정 유출 인정</a></li>
+<li>로이터(Reuters), 인베스팅닷컴 게재: <a href="https://www.investing.com/news/stock-market-news/hackers-breached-datadog-system-and-accessed-partner-data-the-information-reports-5108996" target="_blank" rel="noopener noreferrer">데이터도그 입장</a></li>
+<li>이데일리: <a href="https://edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01387446648593456" target="_blank" rel="noopener noreferrer">내부 시스템 해킹 보도</a></li>
+<li>Sulat: <a href="https://news.sulat.com/2027/01/01/datadog-partner-breach/" target="_blank" rel="noopener noreferrer">파트너사별 점검 항목</a></li>
+</ul>
+<p>데이터도그가 파트너사에 보낸 안내문은 직접 보지 못했고, 이를 전한 보도로 확인했습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>헤일로PSA(HaloPSA) 취약점 악용 확인, 전산 관리를 맡긴 회사도 물어보세요</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-halopsa-halo2shell-exploited/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-halopsa-halo2shell-exploited/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>HaloPSA</category><category>헤일로PSA</category><category>CVE2026160777</category><category>Halo2Shell</category><category>CISA</category><category>제로데이</category><category>MSP</category><category>IT아웃소싱</category><category>공급망보안</category><category>웹방화벽</category><category>정보보안</category>
+    <description>다른 회사의 전산을 대신 관리하는 업체들이 쓰는 업무 프로그램 헤일로PSA(HaloPSA)의 취약점이 실제 공격에 쓰이고 있습니다. 로그인하지 않은 공격자가 관리자 권한을 얻을 수 있습니다. 미국 사이버보안청(CISA)은 12월 31일 이 취약점을 &#x27;실제 악용된…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오전 4시 21분 (한국시간)</p>
+<p>다른 회사의 전산을 대신 관리하는 업체들이 쓰는 업무 프로그램 헤일로PSA(HaloPSA)의 취약점이 실제 공격에 쓰이고 있습니다. 로그인하지 않은 공격자가 관리자 권한을 얻을 수 있습니다. 미국 사이버보안청(CISA)은 12월 31일 이 취약점을 '실제 악용된 취약점' 목록에 올리고, 미국 연방기관에 1월 3일까지 조치하라고 했습니다.</p>
+<p>국내에서 얼마나 쓰는지는 확인하지 못했습니다. 다만 해외 지사나 해외 관리업체와 일하는 회사라면 거래처가 쓰고 있을 수 있습니다.</p>
+<h2 id="_1">무슨 일인가</h2>
+<ul>
+<li><strong>취약점:</strong> CVE-2026-160777입니다. 심각도는 10점 만점에 9.8점(CVSS 3.1)입니다.</li>
+<li><strong>원인:</strong> 외부 메신저의 대화를 가져오는 기능에서, 로그인하지 않은 요청을 믿을 수 있는 요청으로 잘못 처리했습니다.</li>
+<li><strong>가능한 피해:</strong> 데이터베이스 명령 실행, 관리자 권한의 접속 키 생성, 관리자 비밀번호 변경, 접수 내역 삭제입니다. 서버에서 프로그램을 실행하는 데까지 이어질 수 있습니다.</li>
+<li><strong>공개 경위:</strong> 한 연구자가 수정판이 나오기 전에 공격 코드를 먼저 공개했습니다. 한국시간으로 12월 28일 새벽입니다.</li>
+<li><strong>악용 시점:</strong> 보안업체 헌트리스(Huntress)는 약 12시간 뒤인 같은 날 오후 5시 47분부터 공격을 봤습니다.</li>
+</ul>
+<h2 id="_2">확인된 것</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>제조사가 운영하는 클라우드</td>
+<td>모두 패치했고 침해 흔적이 없다고 제조사가 밝힘</td>
+</tr>
+<tr>
+<td>직접 설치한 서버, 정식판</td>
+<td>2.250.115에서 수정</td>
+</tr>
+<tr>
+<td>직접 설치한 서버, 베타판</td>
+<td>2.264.9에서 수정</td>
+</tr>
+</tbody>
+</table></div>
+<p>헌트리스가 공개한 피해 조직은 한 곳입니다. 패치하지 않은 서버였고, 공격 프로그램이 실행된 흔적은 찾지 못했다고 합니다.</p>
+<h2 id="_3">아직 모르는 것</h2>
+<ul>
+<li>전체 피해 규모와 공격자의 정체</li>
+<li>랜섬웨어에 쓰였는지. CISA 목록에는 '알 수 없음'으로 적혀 있습니다.</li>
+<li>같은 회사의 헤일로ITSM(HaloITSM)도 해당되는지. CVE에는 헤일로PSA만 적혀 있으니, 쓰고 있다면 제조사에 확인하세요.</li>
+</ul>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>헤일로PSA를 직접 설치해 쓰는 곳</strong></p>
+<ol>
+<li>서버를 인터넷에서 분리합니다. 시험용 서버도 포함합니다.</li>
+<li>업데이트하기 전에 웹 서버(IIS) 로그와 첨부파일 폴더, 데이터베이스를 복사해 둡니다. 업데이트가 흔적을 덮어쓸 수 있습니다.</li>
+<li>정식판은 2.250.115, 베타판은 2.264.9 이상으로 올립니다.</li>
+<li>업데이트한 뒤에도 침해 여부를 점검합니다. 만든 적 없는 API 애플리케이션, 갑자기 바뀐 관리자 비밀번호, 낯선 관리자 계정을 찾습니다. 제조사의 점검 안내는 출처에 있습니다.</li>
+<li>흔적이 있으면 서버를 내부망에서도 분리하고, 지우거나 고치기 전에 제조사에 연락합니다. 이 프로그램에 저장한 비밀번호와 접속 키는 모두 바꿉니다.</li>
+</ol>
+<p><strong>전산 관리를 외부에 맡긴 기업</strong></p>
+<ol>
+<li>관리업체에 헤일로PSA를 쓰는지, 직접 설치한 서버인지, 언제 패치했는지 묻습니다.</li>
+<li>침해 점검까지 마쳤는지 따로 묻습니다. 패치만으로는 이미 들어온 공격자를 막지 못합니다.</li>
+<li>관리업체에 준 원격 접속 계정과 권한을 확인하고, 쓰지 않는 계정은 끕니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ul>
+<li>외부 데이터를 가져오는 기능도 로그인 확인을 거쳐야 합니다. 요청에 담긴 값만 보고 내부 요청으로 믿지 않도록 확인하세요.</li>
+</ul>
+<p><strong>일반인</strong></p>
+<ul>
+<li>직접 할 일은 없습니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>제조사도 처음에는 클라우드 앞단에 웹방화벽 규칙을 걸고, 이어서 서비스를 잠시 내린 뒤 패치했습니다. 웹방화벽은 시간을 버는 수단이고 해결책은 패치입니다.</li>
+<li>공격 코드에는 'Halo2Shell'이라는 접속 프로그램 이름이 들어 있어 로그 검색에는 쓸모가 있습니다. 쉽게 바꿀 수 있는 값이므로 이것만 차단해서는 안 됩니다.</li>
+<li>웹 서버 프로세스가 명령창이나 파워셸을 실행하거나, 웹 서버가 외부로 새 접속을 여는 행동을 경보로 잡는 편이 오래갑니다.</li>
+<li>관리 프로그램은 되도록 인터넷에 열지 말고 VPN이나 허용한 주소에서만 접속하게 하세요.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>직접 설치한 헤일로PSA는 로그를 먼저 보관하고 패치한 뒤 침해 점검까지 해야 하며, 전산을 맡긴 회사는 관리업체에 이 세 가지를 확인하면 됩니다.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>헤일로(Halo): <a href="https://www.usehalo.com/checking-for-a-halo2shell-exploit" target="_blank" rel="noopener noreferrer">침해 점검 안내</a></li>
+<li>CISA: <a href="https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog" target="_blank" rel="noopener noreferrer">실제 악용된 취약점 목록 추가, 12월 31일</a></li>
+<li>CVE 기록: <a href="https://www.cve.org/CVERecord?id=CVE-2026-160777" target="_blank" rel="noopener noreferrer">CVE-2026-160777</a></li>
+<li>헌트리스(Huntress): <a href="https://www.huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener noreferrer">공격 관찰 내용</a></li>
+<li>시큐리티위크(SecurityWeek): <a href="https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/" target="_blank" rel="noopener noreferrer">공개 하루 만에 악용</a></li>
+</ul>
+<p>제조사의 사고 공지 페이지는 열지 못해, 클라우드 관련 내용은 시큐리티위크와 헌트리스를 통해 확인했습니다. CISA 내용은 공개된 목록 데이터로 확인했습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>깃허브(GitHub) 액션 보안 결함 긴급 수정, 멈춘 작업부터 확인하세요</title>
+    <link>https://daiskim.github.io/posts/2027-01-01-github-actions-security-flaw/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-01-github-actions-security-flaw/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>깃허브</category><category>GitHubActions</category><category>깃허브액션</category><category>CICD</category><category>데브옵스</category><category>공급망보안</category><category>개발자보안</category><category>러너</category><category>클라우드보안</category><category>정보보안</category>
+    <description>깃허브가 자동 빌드와 배포 기능인 액션(GitHub Actions)에서 보안 결함을 찾아 급히 고쳤습니다. 공격자가 일부 작업(워크플로)을 침해할 수 있는 결함이었습니다. 깃허브는 이용자가 따로 패치할 것은 없다고 밝혔습니다. 고치는 동안 작업 실행이 늦어졌으므로…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 1일 오전 3시 21분 (한국시간)</p>
+<p>깃허브가 자동 빌드와 배포 기능인 액션(GitHub Actions)에서 보안 결함을 찾아 급히 고쳤습니다. 공격자가 일부 작업(워크플로)을 침해할 수 있는 결함이었습니다. <strong>깃허브는 이용자가 따로 패치할 것은 없다고 밝혔습니다.</strong> 고치는 동안 작업 실행이 늦어졌으므로, 그 시간대에 배포나 예약 작업이 있었다면 결과를 확인해 보세요.</p>
+<h2 id="_1">무슨 일이 있었나</h2>
+<p>깃허브 최고기술책임자(CTO)가 X에 올린 설명을 전한 보도에 따르면 다음과 같습니다.</p>
+<ul>
+<li>결함은 작업을 나눠 주고 관리하는 깃허브 내부 시스템(컨트롤 플레인)에 있었습니다.</li>
+<li>알게 된 직후 차단했고, 완전히 고칠 때까지 작업 실행 서버(러너) 배정을 제한했습니다. 직접 운영하는 러너가 주로 영향을 받았습니다.</li>
+<li>토큰은 유출되지 않았고 바꿀 필요도 없다고 했습니다. 예외는 고객 한 곳이며, 깃허브가 직접 알렸습니다.</li>
+<li>자세한 사고 보고서는 나중에 공개하겠다고 했고, 날짜는 정하지 않았습니다.</li>
+</ul>
+<p>같은 시기에 깃허브 상태 페이지에는 액션 장애 두 건이 올라왔습니다. 상태 페이지는 두 장애를 보안 결함과 연결하지 않았습니다.</p>
+<ul>
+<li><strong>12월 30일 오후 9시 13분부터 31일 오전 1시 21분:</strong> 러너 그룹 설정 변경이 늦게 반영됨</li>
+<li><strong>12월 31일 오전 5시 5분부터 9시 19분:</strong> 작업 시작이 늦어짐</li>
+</ul>
+<h2 id="_2">아직 모르는 것</h2>
+<ul>
+<li>결함의 내용과 영향을 받은 작업의 종류</li>
+<li>실제 공격에 쓰였는지. 토큰이 노출된 고객 한 곳 말고는 공개된 피해가 없습니다.</li>
+<li>회사가 직접 설치해 쓰는 깃허브 엔터프라이즈 서버(GitHub Enterprise Server)도 해당되는지</li>
+<li>CVE 번호는 아직 없습니다.</li>
+</ul>
+<h2 id="_3">대상별 할 일</h2>
+<p>아래 확인 항목은 깃허브의 지시가 아니라 일반적인 점검입니다.</p>
+<p><strong>개발자</strong></p>
+<ol>
+<li>12월 30일과 31일의 액션 실행 목록을 봅니다. 대기, 취소, 실패로 남은 작업을 다시 실행합니다.</li>
+<li>예약 작업이 빠지지 않았는지 확인합니다. 백업이나 인증서 갱신을 액션으로 돌린다면 특히 중요합니다.</li>
+<li>내가 시작하지 않은 실행이나 모르는 브랜치의 실행이 있는지 봅니다.</li>
+</ol>
+<p><strong>저장소와 러너를 관리하는 기업</strong></p>
+<ol>
+<li>30일 밤에 러너 그룹 권한을 바꿨다면 설정이 제대로 적용됐는지 확인합니다.</li>
+<li>이틀 동안 나간 배포판, 패키지, 컨테이너 이미지가 어떤 실행에서 나왔는지 맞춰 봅니다.</li>
+<li>설명되지 않는 실행을 찾았을 때만 그 작업이 쓰던 비밀값을 폐기합니다. 지금까지 나온 내용으로는 모든 비밀값을 한꺼번에 바꿀 이유는 없습니다.</li>
+<li>깃허브가 보낸 개별 안내 메일이 있는지 관리자 메일함을 확인합니다.</li>
+</ol>
+<p><strong>이번 기회에 해 두면 좋은 설정</strong></p>
+<ol>
+<li>작업에 주는 기본 토큰(GITHUB_TOKEN)을 읽기 전용으로 둡니다.</li>
+<li>외부 액션은 태그 대신 전체 커밋 해시로 고정합니다.</li>
+<li>클라우드 접속에는 오래 쓰는 키 대신 OIDC 임시 인증을 씁니다.</li>
+<li>워크플로 파일을 바꿀 때는 담당자 승인을 거치게 합니다.</li>
+<li>공개 저장소에는 직접 운영하는 러너를 연결하지 않습니다.</li>
+</ol>
+<p><strong>일반인</strong></p>
+<ul>
+<li>따로 할 일은 없습니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>클라우드 서비스 안쪽의 결함은 고객의 보안 장비로 볼 수 없습니다. 제공업체의 공지를 빨리 받아 보는 체계가 필요합니다.</li>
+<li>회사 안에 둔 러너는 다릅니다. 외부에서 받은 명령을 사내망에서 실행하는 서버이므로, 업무망과 분리하고 나가는 주소를 허용 목록으로 제한하세요.</li>
+<li>러너에서 사내 서버로 향하는 새로운 접속이 생기면 경보를 거세요. IPS가 볼 수 있는 구간이 바로 여기입니다.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>결함은 깃허브가 이미 고쳤습니다. 이용자는 이틀 동안 멈추거나 빠진 작업과 낯선 실행 기록이 있는지만 확인하면 됩니다.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>깃허브 상태 페이지: <a href="https://www.githubstatus.com/incidents/2cybvqg9d47d" target="_blank" rel="noopener noreferrer">러너 그룹 설정 지연</a></li>
+<li>깃허브 상태 페이지: <a href="https://www.githubstatus.com/incidents/7tc25rmr251l" target="_blank" rel="noopener noreferrer">작업 시작 지연</a></li>
+<li>더해커뉴스(The Hacker News): <a href="https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html" target="_blank" rel="noopener noreferrer">액션 결함 긴급 수정</a></li>
+<li>HOL: <a href="https://hol.org/blog/github-actions-control-plane-flaw" target="_blank" rel="noopener noreferrer">CTO 설명과 확인되지 않은 점</a></li>
+<li>Cloudnews: <a href="https://cloudnews.tech/github-actions-control-flaw-patched-what-to-check/" target="_blank" rel="noopener noreferrer">점검 항목</a></li>
+</ul>
+<p>CTO의 X 게시글은 원문 대신 이를 전한 기사로 확인했습니다. 러너 배정 제한, 토큰, 고객 한 곳에 관한 내용은 HOL 글에서만 확인했습니다.</p>]]></content:encoded>
+  </item>
   <item>
     <title>hy(옛 한국야쿠르트) 전자서명 시스템 침입, 임직원과 프레시 매니저 2만4천 명 정보 유출</title>
     <link>https://daiskim.github.io/posts/2026-12-31-hy-e-signature-system-hack/</link>
@@ -362,6 +873,70 @@
 <li>브이엔티지(VNTG): <a href="https://www.vntgcorp.com/" target="_blank" rel="noopener noreferrer">개인정보 유출에 관한 안내</a></li>
 <li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210633" target="_blank" rel="noopener noreferrer">세아그룹 보안 포털 해킹</a></li>
 </ul>]]></content:encoded>
+  </item>
+  <item>
+    <title>농산물 거래 플랫폼 비굿 해킹, 거래처 계좌번호와 통장 사본까지 유출 가능성</title>
+    <link>https://daiskim.github.io/posts/2026-12-31-begood-partner-data-leak/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-31-begood-partner-data-leak/</guid>
+    <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+    <category>보안</category><category>비굿</category><category>에스앤이컴퍼니</category><category>개인정보유출</category><category>송금사기</category><category>BEC</category><category>거래처사칭</category><category>통장사본</category><category>기업보안</category><category>정보보안</category>
+    <description>농축수산물을 사고파는 기업 간 거래 플랫폼 비굿(B·good)에서 거래처 정보가 유출됐을 수 있습니다. 운영사는 에스앤이컴퍼니입니다. 계좌번호와 거래 금액, 통장 사본이 들어 있어, 거래처를 사칭한 송금 사기를 가장 조심해야 합니다.</description>
+    <content:encoded><![CDATA[<p>농축수산물을 사고파는 기업 간 거래 플랫폼 비굿(B·good)에서 거래처 정보가 유출됐을 수 있습니다. 운영사는 에스앤이컴퍼니입니다. 계좌번호와 거래 금액, 통장 사본이 들어 있어, 거래처를 사칭한 송금 사기를 가장 조심해야 합니다.</p>
+<p>기준일: 2026년 12월 31일 오전 10시 20분 (한국시간)</p>
+<h2 id="_1">무슨 일인가</h2>
+<ul>
+<li>11월 22일부터 12월 24일까지 외부인이 회사 자료 저장소에 여러 차례 접근해 자료를 내려받았습니다.</li>
+<li>회사는 12월 27일 자로 유출 안내를 냈습니다.</li>
+<li>외부 접근을 막고 서비스를 중단했으며, 관계 기관에 신고했다고 밝혔습니다.</li>
+</ul>
+<h2 id="_2">나갔을 수 있는 정보</h2>
+<p>거래처마다 다릅니다.</p>
+<ul>
+<li>회사 정보: 상호, 사업자등록번호, 법인등록번호, 주소, 전화번호, 이메일</li>
+<li>대표자와 담당자 정보: 이름, 담당자 전화번호와 이메일, 로그인 이메일</li>
+<li>거래 정보: 은행명, 계좌번호, 예금주, 거래와 계약 금액, 품목, 결제 조건, 구매 내역</li>
+<li>서류: 사업자등록증 사본, 통장 사본. 사업자등록증에는 대표자 생년월일이 있을 수 있습니다.</li>
+</ul>
+<h2 id="_3">아직 모르는 것</h2>
+<ul>
+<li>피해 거래처 수와 침입 방법은 공개되지 않았습니다.</li>
+<li>회사는 유출 기록이 확인되지 않은 거래처에도 가능성을 보고 안내했습니다. 안내를 받았다고 유출이 확정된 것은 아니고, 받지 않았다고 안전하다는 뜻도 아닙니다.</li>
+</ul>
+<h2 id="_4">왜 위험한가</h2>
+<p>거래 품목과 금액, 결제 조건을 아는 사람은 진짜 거래처처럼 말할 수 있습니다. "계좌가 바뀌었으니 이번 대금은 여기로 보내 달라"는 메일이 실제 거래 내용과 맞아떨어지면 의심하기 어렵습니다. 통장 사본이 있으면 가짜 서류를 만들기도 쉽습니다.</p>
+<h2 id="_5">대상별로 할 일</h2>
+<p><strong>비굿 거래처</strong></p>
+<ol>
+<li>계좌를 바꿔 달라는 요청은 메일이나 문자에 적힌 번호가 아니라, 예전부터 알던 번호로 전화해 확인하세요. 회사도 같은 방법을 안내했습니다.</li>
+<li>직원 가운데 대금을 보내는 사람에게 오늘 바로 알리세요. 연말 정산과 결제가 몰리는 때입니다.</li>
+<li>내 거래처에도 알리세요. 우리 회사 이름으로 가짜 계좌가 전달될 수 있습니다.</li>
+<li>비굿과 같은 비밀번호를 쓴 곳이 있으면 바꾸세요. 비밀번호 유출이 발표된 것은 아니지만, 로그인 이메일이 나갔을 수 있으니 예방 차원입니다.</li>
+<li>이미 잘못 보냈다면 바로 112와 송금한 은행에 전화해 지급정지를 요청하세요.</li>
+</ol>
+<p><strong>기업 담당자</strong></p>
+<ol>
+<li>계좌 변경은 두 사람이 확인하고, 전화 확인 기록을 남기는 절차로 만드세요.</li>
+<li>거래처의 통장 사본과 사업자등록증을 어디에 보관하는지 찾아보세요. 확인이 끝난 서류는 보관 기간을 정해 지웁니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ol>
+<li>파일 저장소가 외부에 공개돼 있지 않은지, 접근 키가 코드에 들어 있지 않은지 확인하세요. 이번 침입 방법은 공개되지 않았지만 저장소를 쓰는 서비스라면 기본 점검 항목입니다.</li>
+<li>저장소의 접근 기록을 켜 두세요. 기록이 없으면 누구의 자료가 나갔는지 확인할 수 없습니다.</li>
+</ol>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>저장소가 클라우드에 있으면 접근이 회사 장비를 지나지 않을 수 있습니다. IPS나 웹방화벽 대신 저장소 자체의 접근 기록과 허용 IP 설정을 봐야 합니다.</li>
+<li>접근은 한 달 넘게 이어졌습니다. 하루 단위로는 적어 보이는 내려받기도 주 단위로 합산해 평소와 비교하면 드러날 수 있습니다.</li>
+</ul>
+<h2 id="_6">한 줄 정리</h2>
+<p>계좌가 바뀌었다는 연락을 받으면 돈을 보내기 전에 예전부터 알던 번호로 전화하세요.</p>
+<h2 id="_7">출처</h2>
+<ul>
+<li><a href="https://www.dailysecu.com/news/articleView.html?idxno=210625" target="_blank" rel="noopener noreferrer">데일리시큐</a></li>
+<li><a href="https://www.nbntv.co.kr/news/articleView.html?idxno=4029981" target="_blank" rel="noopener noreferrer">내외경제TV</a></li>
+</ul>
+<p>회사 공지 원문은 찾지 못해 두 매체의 보도를 대조해 적었습니다.</p>]]></content:encoded>
   </item>
   <item>
     <title>26년 된 리눅스 glibc 결함, 일반 계정으로 관리자 권한까지. 업데이트했는지 확인하세요</title>
@@ -2736,6 +3311,150 @@
 </ul>]]></content:encoded>
   </item>
   <item>
+    <title>리눅스 서버 관리 도구 웹민, 로그인에 실패해도 관리자가 되는 취약점</title>
+    <link>https://daiskim.github.io/posts/2026-12-29-webmin-login-bypass/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-29-webmin-login-bypass/</guid>
+    <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>웹민</category><category>Webmin</category><category>CVE2026156569</category><category>리눅스서버</category><category>서버관리</category><category>로그인우회</category><category>취약점</category><category>웹방화벽</category>
+    <description>웹 화면으로 리눅스 서버를 관리하는 무료 도구 웹민(Webmin)에서 로그인 우회 취약점 CVE-2026-156569가 공개됐습니다. 특정 인증 설정을 켠 서버라면, 비밀번호를 모르는 외부인이 최고 관리자(root) 권한을 얻을 수 있습니다. 웹민 2.690에서…</description>
+    <content:encoded><![CDATA[<p>기준일: 2026년 12월 31일 오후 3시 21분 (한국시간)</p>
+<p>보완(12월 31일): 예고됐던 웹민 2.691이 나와 권장 버전을 2.691로 바꾸고, 새로 고쳐진 문제를 추가했습니다.</p>
+<p>웹 화면으로 리눅스 서버를 관리하는 무료 도구 웹민(Webmin)에서 로그인 우회 취약점 CVE-2026-156569가 공개됐습니다. 특정 인증 설정을 켠 서버라면, 비밀번호를 모르는 외부인이 최고 관리자(root) 권한을 얻을 수 있습니다. 웹민 2.690에서 고쳐졌고, 다른 보안 문제까지 고친 2.691이 이어서 나왔습니다. 지금 올린다면 2.691로 올리세요.</p>
+<p>기본 설정에서는 해당하지 않습니다. 다만 공격 방법이 이미 공개돼 있어, 웹민을 쓴다면 설정과 버전을 바로 확인하는 편이 좋습니다. 12월 29일까지 실제 공격 보고는 찾지 못했고, 12월 31일 현재 미국 사이버보안청(CISA)의 악용 확인 목록에도 없습니다.</p>
+<h2 id="_1">어떤 취약점인가</h2>
+<p>웹민은 리눅스의 공용 인증 기능(PAM)으로 로그인을 처리할 수 있습니다. 이 과정에서 외부에서 들어온 값을 제대로 구분하지 못해, 실패한 로그인을 성공으로 잘못 읽는 문제입니다.</p>
+<ul>
+<li><strong>심각도:</strong> CVSS 3.1 기준 9.8점, CVSS 4.0 기준 9.3점</li>
+<li><strong>영향 버전:</strong> 웹민 2.680 이하</li>
+<li><strong>해당 조건:</strong> PAM 대화 방식(pam_conv)과 PAM 전용 사용자 허용(pamany)을 모두 켠 경우</li>
+<li><strong>고친 버전:</strong> 2.690</li>
+</ul>
+<p>심각도 점수는 조건이 맞는 서버를 기준으로 한 값입니다. 점수가 높다고 모든 웹민 서버가 바로 뚫린다는 뜻은 아닙니다.</p>
+<h2 id="2680">2.680으로 올렸다고 안심하면 안 됩니다</h2>
+<p>12월 10일에는 다른 로그인 우회 취약점 CVE-2026-149213도 공개됐습니다. 외부 인증 프로그램과 연동하는 부분의 문제이며, 웹민 2.680과 유저민(Usermin) 2.580에서 고쳐졌습니다.</p>
+<p>이때 2.680으로 올린 서버도 이번 취약점은 그대로 남아 있습니다. 두 가지를 모두 막으려면 웹민 2.690 이상이 필요합니다.</p>
+<p>일부 보안 업체 글에는 아직 "고친 버전이 없다"거나 "2.681에서 고칠 예정"이라고 적혀 있습니다. 웹민의 공식 변경 기록에는 2.690에서 고쳤다고 나옵니다.</p>
+<h2 id="2691">2.691에서 추가로 고친 것</h2>
+<p>웹민 공식 저장소에 2.691이 올라왔습니다. 공식 변경 기록의 날짜는 12월 30일입니다. 로그인 우회와는 다른 문제들이며, 대부분 이미 로그인한 사용자와 관련이 있습니다.</p>
+<ul>
+<li>권한이 제한된 사용자가 도움말 페이지나 MySQL, PostgreSQL 관리 기능을 통해 root 권한으로 명령을 실행할 수 있는 문제</li>
+<li>사용자 지정 명령의 파일 편집기를 통해 root 권한으로 파일을 읽고 바꿀 수 있는 문제</li>
+<li>메일 본문이나 다른 사이트의 링크를 로그인한 관리자의 정상 요청으로 잘못 믿는 문제</li>
+<li>데이터베이스 비밀번호가 웹민 작업 기록에 남을 수 있는 문제</li>
+</ul>
+<p>여러 사람에게 제한된 웹민 계정을 나눠 준 서버라면 2.690에서 멈추지 말고 2.691까지 올려야 합니다. 변경 기록에는 이 문제들의 CVE 번호나 심각도 점수가 적혀 있지 않습니다.</p>
+<h2 id="_2">대상별 할 일</h2>
+<p><strong>서버 관리자, 개발자</strong></p>
+<ol>
+<li>웹민을 설치한 서버가 있는지 찾습니다. 기본 포트는 10000번입니다. 예전에 설치하고 잊은 서버가 있는지도 봅니다.</li>
+<li>버전이 2.690 이하이면 2.691로 올립니다. 2.680 이하이면서 위의 인증 설정을 켠 서버가 가장 급합니다. 사용하는 저장소에 새 버전이 아직 없을 수 있으니 설치된 버전을 다시 확인합니다.</li>
+<li>설정 파일 /etc/webmin/miniserv.conf에서 pam_conv와 pamany 항목이 켜져 있는지 확인합니다.</li>
+<li>2.691로 올린 뒤에는 웹민 작업 기록에 데이터베이스 비밀번호가 남아 있는지 확인하고, 남아 있다면 비밀번호를 바꿉니다.</li>
+<li>바로 올릴 수 없다면 pam_conv를 0으로 바꾸거나 pamany 항목을 지운 뒤 웹민을 다시 시작합니다. 로그인 방식이 바뀌므로 다른 접속 방법을 먼저 확보하세요. 이 조치는 임시 대책입니다.</li>
+</ol>
+<p><strong>기업 보안 담당자</strong></p>
+<ol>
+<li>외부에서 10000번 포트로 접속되는 서버가 있는지 점검합니다.</li>
+<li>관리 화면은 VPN이나 관리용 내부망에서만 열리게 합니다.</li>
+<li>조건에 맞는 설정으로 외부에 열려 있던 서버는 업데이트만 하고 끝내지 말고, 모르는 로그인 기록과 새 계정, 예약 작업을 확인합니다.</li>
+<li>침해 흔적이 있으면 서버를 격리하고 기록을 보존한 뒤 새로 구축합니다.</li>
+</ol>
+<p><strong>일반 이용자</strong></p>
+<ul>
+<li>직접 할 일은 없습니다. 개인 서버나 웹호스팅 서버를 직접 운영한다면 웹민이 깔려 있는지 확인하세요.</li>
+</ul>
+<p><strong>IPS, 웹방화벽 관점</strong></p>
+<ul>
+<li>웹민은 일반 웹 포트가 아닌 10000번을 쓰기 때문에 웹방화벽 보호 대상에서 빠져 있기 쉽습니다.</li>
+<li>암호화된 통신을 풀어 보지 않는 IPS는 이 요청의 내용을 볼 수 없습니다.</li>
+<li>Host 헤더나 사용자 이름에 공백이 섞인 비정상 요청은 탐지 기준으로 검토할 만합니다. 정상 사용자에게 영향이 없는지 탐지 모드로 먼저 확인하세요.</li>
+<li>탐지 규칙은 보조 수단이며, 근본 대책은 업데이트와 접근 제한입니다.</li>
+</ul>
+<p>IPS와 웹방화벽 항목은 공개된 취약점 설명을 바탕으로 한 의견이며, 장비에서 시험한 결과는 아닙니다.</p>
+<h2 id="_3">한 줄 정리</h2>
+<p>웹민을 쓴다면 2.691로 올리고, 관리 화면은 인터넷에 열어 두지 마세요.</p>
+<h2 id="_4">출처</h2>
+<ul>
+<li>웹민: <a href="https://github.com/webmin/webmin/blob/master/CHANGELOG.md" target="_blank" rel="noopener noreferrer">공식 변경 기록</a></li>
+<li>CVE: <a href="https://www.cve.org/CVERecord?id=CVE-2026-156569" target="_blank" rel="noopener noreferrer">CVE-2026-156569</a>, <a href="https://www.cve.org/CVERecord?id=CVE-2026-149213" target="_blank" rel="noopener noreferrer">CVE-2026-149213</a></li>
+<li>엔에스포커스(NSFOCUS): <a href="https://nsfocusglobal.com/webmin-authentication-bypass-vulnerability-cve-2026-156569/" target="_blank" rel="noopener noreferrer">웹민 취약점 권고</a></li>
+<li>오스토랩(Ostorlab): <a href="https://blog.ostorlab.co/webmin-pam-login-bypass-cve-2026-156569.html" target="_blank" rel="noopener noreferrer">취약점 설명</a></li>
+<li>시큐리티넥스트(Security NEXT): <a href="https://www.security-next.com/194534" target="_blank" rel="noopener noreferrer">일본어 보도</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
+    <title>엽떡 웹 서버에 악성 파일, 주민번호와 계좌번호 유출 가능성</title>
+    <link>https://daiskim.github.io/posts/2026-12-29-yeopddeok-webserver-malware-data-leak/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-29-yeopddeok-webserver-malware-data-leak/</guid>
+    <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>엽떡</category><category>동대문엽기떡볶이</category><category>개인정보유출</category><category>웹셸</category><category>IIS</category><category>NemesIIS</category><category>웹방화벽</category><category>주민등록번호</category><category>스미싱주의</category><category>정보보안</category>
+    <description>동대문엽기떡볶이(엽떡) 가맹본부 핫시즈너의 웹 서버가 공격받아 회원 정보가 유출됐을 가능성이 확인됐습니다. 실제로 유출됐는지와 피해 인원은 아직 조사 중입니다.</description>
+    <content:encoded><![CDATA[<p>기준일: 2026년 12월 31일 오전 11시 20분 (한국시간)</p>
+<p>보완(12월 31일): 처음 글에는 어떤 취약점이 쓰였는지 공개되지 않았다고 적었습니다. 이후 회사가 네메시스(NemesIIS, CVE-2026-142748)를 원인으로 지목했다는 보도가 나와 본문과 할 일을 고쳤습니다.</p>
+<p>동대문엽기떡볶이(엽떡) 가맹본부 핫시즈너의 웹 서버가 공격받아 회원 정보가 유출됐을 가능성이 확인됐습니다. 실제로 유출됐는지와 피해 인원은 아직 조사 중입니다.</p>
+<p>회사 공지를 전한 언론 보도 세 건을 바탕으로 정리했습니다. 공지 원문은 직접 확인하지 못했습니다.</p>
+<h2 id="_1">무슨 일이 있었나</h2>
+<ul>
+<li><strong>12월 10일부터 12일:</strong> 웹 서버에 비정상 접근과 이상한 파일 업로드 정황이 있었습니다.</li>
+<li><strong>15일:</strong> 한국인터넷진흥원(KISA)에 침해사고를 신고했습니다.</li>
+<li><strong>23일:</strong> 보안업체의 정밀 분석에서 회원 정보 유출 가능성을 확인했습니다.</li>
+<li><strong>24일:</strong> 홈페이지에 공지했습니다. 언론 보도는 29일부터 나왔습니다.</li>
+</ul>
+<p>데일리시큐에 따르면 회사는 마이크로소프트(Microsoft) IIS와 ASP.NET 환경의 취약점 네메시스(NemesIIS, CVE-2026-142748)를 침입 원인으로 지목했습니다. 로그인하지 않고도 서버에서 코드를 실행할 수 있는 취약점이고, 위험도 점수(CVSS)는 9.8점입니다.</p>
+<p>마이크로소프트는 12월 8일에 수정 업데이트를 냈습니다. 이상 접근이 시작된 10일은 그로부터 이틀 뒤입니다. 당시 서버에 업데이트가 적용돼 있었는지는 공개되지 않았습니다.</p>
+<h2 id="_2">유출 가능성이 있는 정보</h2>
+<ul>
+<li>이름, 아이디, 이메일, 전화번호, IP 주소</li>
+<li>주민등록번호, 계좌번호, 비밀번호</li>
+<li>현금영수증 발행 정보</li>
+</ul>
+<p>회사는 모든 회원의 모든 항목이 해당하는 것은 아니며 일부 항목은 암호화돼 있다고 설명했습니다. 어떤 항목이 암호화됐는지는 알려지지 않았습니다. 주민등록번호와 계좌번호가 누구의 정보인지도 보도에 나오지 않습니다.</p>
+<h2 id="_3">대상별 할 일</h2>
+<p><strong>엽떡 회원, 회사가 안내한 조치</strong></p>
+<ol>
+<li>같은 비밀번호를 쓰는 다른 사이트의 비밀번호를 바로 바꿉니다.</li>
+<li>회사를 사칭한 문자와 전화를 조심하고, 출처를 모르는 링크를 누르지 않습니다.</li>
+<li>피해가 있거나 걱정되면 회사가 안내한 이메일(hot_security@hotseasoner.co.kr)로 문의합니다.</li>
+</ol>
+<p><strong>회원, 추가로 권하는 조치</strong></p>
+<ol>
+<li>엽떡 비밀번호도 함께 바꿉니다.</li>
+<li>"주문 환불", "쿠폰 지급", "유출 보상"을 내세운 연락에 계좌 비밀번호나 인증번호를 알려 주지 않습니다.</li>
+<li>주민등록번호를 제공한 적이 있다면 명의도용 방지 서비스(msafer.or.kr)에서 내 이름으로 개통된 휴대전화가 있는지 확인합니다.</li>
+</ol>
+<p><strong>IIS로 홈페이지를 운영하는 기업</strong></p>
+<ol>
+<li>12월에 나온 업데이트 두 가지를 모두 설치하고 서버를 다시 시작합니다. 네메시스는 12월 8일 .NET 프레임워크 업데이트로, 다른 IIS 취약점 CVE-2026-105519는 12월 10일 윈도우 긴급 업데이트로 고쳐집니다. 하나만 설치하면 다른 하나는 남습니다.</li>
+<li>업데이트했더라도 그 전에 들어온 악성 파일은 남아 있을 수 있습니다. 웹 폴더에서 12월 8일 이후 새로 생기거나 바뀐 파일을 찾습니다.</li>
+<li>악성 파일이 나오면 지우기 전에 사본과 기록을 보존합니다.</li>
+<li>침해가 의심되면 깨끗한 서버로 새로 구축한 뒤 ASP.NET 머신 키(machineKey)와 데이터베이스 비밀번호를 바꿉니다. 키를 빼앗겼다면 업데이트한 뒤에도 다시 들어올 수 있습니다.</li>
+<li>쓰지 않는 기본 웹 사이트(Default Web Site)는 끕니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ol>
+<li>주민등록번호는 법에 근거가 있을 때만 받고, 보관할 때는 반드시 암호화합니다.</li>
+<li>웹 서버와 회원 데이터베이스를 나누고, 웹 서버 계정이 읽을 수 있는 정보를 줄입니다.</li>
+</ol>
+<h2 id="ips">IPS, 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>패치가 나온 지 이틀 만에 이상 접근이 시작됐습니다. 바로 업데이트하기 어려운 서버라면 그동안 접속 IP를 제한하고, 웹방화벽과 IPS 제조사가 낸 네메시스 규칙이 차단 모드로 켜져 있는지 확인하세요. 규칙은 시간을 버는 수단이며 업데이트를 대신하지 못합니다.</li>
+<li>업로드 기능이 없는 홈페이지라도 서버 취약점을 통해 파일이 만들어질 수 있습니다. 업로드 게시판만 막아서는 부족합니다.</li>
+<li>평소 없던 .aspx나 .ashx 파일로 요청이 들어오고 정상 응답(200)이 나갔다면 바로 확인하세요. 요청을 막지 못했더라도 이 단계에서 잡을 수 있습니다.</li>
+<li>IIS 프로세스(w3wp.exe)가 명령 프롬프트나 파워셸을 실행하는 것은 대표적인 이상 신호입니다. 네트워크 장비가 아니라 서버 보안 프로그램에서 봐야 합니다.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>유출은 아직 가능성 단계지만 비밀번호와 계좌번호가 포함됐을 수 있습니다. 엽떡 회원이라면 같은 비밀번호부터 바꾸세요.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210624" target="_blank" rel="noopener noreferrer">침입 원인으로 지목된 취약점</a></li>
+<li>내외경제TV: <a href="https://www.nbntv.co.kr/news/articleView.html?idxno=4029895" target="_blank" rel="noopener noreferrer">유출 가능 항목과 회사 안내</a></li>
+<li>보안뉴스: <a href="https://www.boannews.com/news/articleView.html?idxno=148325" target="_blank" rel="noopener noreferrer">웹 서버 파일 업로드 공격</a></li>
+<li>블리핑컴퓨터(BleepingComputer): <a href="https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/" target="_blank" rel="noopener noreferrer">네메시스 공격과 대응 방법</a></li>
+<li>KISA 보호나라: <a href="https://www.boho.or.kr/kr/bbs/list.do?menuNo=205020&amp;bbsId=B0000133" target="_blank" rel="noopener noreferrer">보안공지 목록</a></li>
+</ul>]]></content:encoded>
+  </item>
+  <item>
     <title>콜센터 업체 한 곳 해킹에 10개 회사 고객 번호 유출, 팔도와 매일유업도</title>
     <link>https://daiskim.github.io/posts/2026-12-29-matrixcloud-10-customers-leak/</link>
     <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-29-matrixcloud-10-customers-leak/</guid>
@@ -3781,72 +4500,6 @@
 </ul>]]></content:encoded>
   </item>
   <item>
-    <title>엽떡 웹 서버에 악성 파일, 주민번호와 계좌번호 유출 가능성</title>
-    <link>https://daiskim.github.io/posts/2026-12-29-yeopddeok-webserver-malware-data-leak/</link>
-    <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-29-yeopddeok-webserver-malware-data-leak/</guid>
-    <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
-    <category>보안</category><category>보안뉴스</category><category>엽떡</category><category>동대문엽기떡볶이</category><category>개인정보유출</category><category>웹셸</category><category>IIS</category><category>웹방화벽</category><category>주민등록번호</category><category>스미싱주의</category><category>정보보안</category>
-    <description>동대문엽기떡볶이(엽떡) 가맹본부 핫시즈너의 웹 서버가 공격받아 회원 정보가 유출됐을 가능성이 확인됐습니다. 실제로 유출됐는지와 피해 인원은 아직 조사 중입니다.</description>
-    <content:encoded><![CDATA[<p>기준일: 2026년 12월 29일 오후 7시 30분 (한국시간)</p>
-<p>동대문엽기떡볶이(엽떡) 가맹본부 핫시즈너의 웹 서버가 공격받아 회원 정보가 유출됐을 가능성이 확인됐습니다. 실제로 유출됐는지와 피해 인원은 아직 조사 중입니다.</p>
-<p>회사 공지를 전한 언론 보도 두 건을 바탕으로 정리했습니다. 공지 원문은 직접 확인하지 못했습니다.</p>
-<h2 id="_1">무슨 일이 있었나</h2>
-<ul>
-<li><strong>12월 10일부터 12일:</strong> 웹 서버에 비정상 접근과 이상한 파일 업로드 정황이 있었습니다.</li>
-<li><strong>15일:</strong> 한국인터넷진흥원(KISA)에 침해사고를 신고했습니다.</li>
-<li><strong>23일:</strong> 보안업체의 정밀 분석에서 회원 정보 유출 가능성을 확인했습니다.</li>
-<li><strong>29일:</strong> 공지 내용이 보도됐습니다.</li>
-</ul>
-<p>내외경제TV에 따르면 회사는 마이크로소프트의 웹 서버 프로그램 IIS의 취약점이 악용돼 악성 파일이 실행된 것으로 보고 있습니다. 어떤 취약점인지는 공개되지 않았습니다.</p>
-<h2 id="_2">유출 가능성이 있는 정보</h2>
-<ul>
-<li>이름, 아이디, 이메일, 전화번호, IP 주소</li>
-<li>주민등록번호, 계좌번호, 비밀번호</li>
-<li>현금영수증 발행 정보</li>
-</ul>
-<p>회사는 모든 회원의 모든 항목이 해당하는 것은 아니며 일부 항목은 암호화돼 있다고 설명했습니다. 어떤 항목이 암호화됐는지는 알려지지 않았습니다. 주민등록번호와 계좌번호가 누구의 정보인지도 보도에 나오지 않습니다.</p>
-<h2 id="_3">대상별 할 일</h2>
-<p><strong>엽떡 회원, 회사가 안내한 조치</strong></p>
-<ol>
-<li>같은 비밀번호를 쓰는 다른 사이트의 비밀번호를 바로 바꿉니다.</li>
-<li>회사를 사칭한 문자와 전화를 조심하고, 출처를 모르는 링크를 누르지 않습니다.</li>
-<li>피해가 있거나 걱정되면 회사가 안내한 이메일(hot_security@hotseasoner.co.kr)로 문의합니다.</li>
-</ol>
-<p><strong>회원, 추가로 권하는 조치</strong></p>
-<ol>
-<li>엽떡 비밀번호도 함께 바꿉니다.</li>
-<li>"주문 환불", "쿠폰 지급", "유출 보상"을 내세운 연락에 계좌 비밀번호나 인증번호를 알려 주지 않습니다.</li>
-<li>주민등록번호를 제공한 적이 있다면 명의도용 방지 서비스(msafer.or.kr)에서 내 이름으로 개통된 휴대전화가 있는지 확인합니다.</li>
-</ol>
-<p><strong>IIS로 홈페이지를 운영하는 기업</strong></p>
-<ol>
-<li>12월에 나온 IIS 보안 업데이트를 모두 적용했는지 확인합니다. KISA는 12월 11일 실제 공격에 쓰인 IIS 취약점 CVE-2026-105519의 업데이트를 권고했습니다. 엽떡 사고에 이 취약점이 쓰였는지는 확인되지 않았습니다.</li>
-<li>업데이트했더라도 그 전에 들어온 악성 파일은 남아 있을 수 있습니다. 웹 폴더에서 12월 초 이후 새로 생기거나 바뀐 파일을 찾습니다.</li>
-<li>악성 파일이 나오면 지우기 전에 사본과 기록을 보존합니다.</li>
-<li>쓰지 않는 기본 웹 사이트(Default Web Site)는 끕니다.</li>
-</ol>
-<p><strong>개발자</strong></p>
-<ol>
-<li>주민등록번호는 법에 근거가 있을 때만 받고, 보관할 때는 반드시 암호화합니다.</li>
-<li>웹 서버와 회원 데이터베이스를 나누고, 웹 서버 계정이 읽을 수 있는 정보를 줄입니다.</li>
-</ol>
-<h2 id="ips">IPS, 웹방화벽 관점</h2>
-<p>아래는 일반적인 의견입니다.</p>
-<ul>
-<li>업로드 기능이 없는 홈페이지라도 서버 취약점을 통해 파일이 만들어질 수 있습니다. 업로드 게시판만 막아서는 부족합니다.</li>
-<li>평소 없던 .aspx나 .ashx 파일로 요청이 들어오고 정상 응답(200)이 나갔다면 바로 확인하세요. 요청을 막지 못했더라도 이 단계에서 잡을 수 있습니다.</li>
-<li>IIS 프로세스(w3wp.exe)가 명령 프롬프트나 파워셸을 실행하는 것은 대표적인 이상 신호입니다. 네트워크 장비가 아니라 서버 보안 프로그램에서 봐야 합니다.</li>
-</ul>
-<h2 id="_4">한 줄 정리</h2>
-<p>유출은 아직 가능성 단계지만 비밀번호와 계좌번호가 포함됐을 수 있습니다. 엽떡 회원이라면 같은 비밀번호부터 바꾸세요.</p>
-<h2 id="_5">출처</h2>
-<ul>
-<li>내외경제TV: <a href="https://www.nbntv.co.kr/news/articleView.html?idxno=4029895" target="_blank" rel="noopener noreferrer">유출 가능 항목과 회사 안내</a></li>
-<li>보안뉴스: <a href="https://www.boannews.com/news/articleView.html?idxno=148325" target="_blank" rel="noopener noreferrer">웹 서버 파일 업로드 공격</a></li>
-<li>KISA 보호나라: <a href="https://www.boho.or.kr/kr/bbs/list.do?menuNo=205020&amp;bbsId=B0000133" target="_blank" rel="noopener noreferrer">보안공지 목록</a></li>
-</ul>]]></content:encoded>
-  </item>
-  <item>
     <title>언어교환 앱 하이로컬과 외국인 근로자 앱 하이워커, 대화 내용까지 유출</title>
     <link>https://daiskim.github.io/posts/2026-12-29-highlocal-highworker-leak/</link>
     <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-29-highlocal-highworker-leak/</guid>
@@ -3996,70 +4649,6 @@
 <li>내외경제TV: <a href="https://www.nbntv.co.kr/news/articleView.html?idxno=4029720" target="_blank" rel="noopener noreferrer">티맥스티베로 업무 시스템 중단</a></li>
 <li>티맥스티베로: <a href="https://www.tibero.com/ko/boards/notice/9710" target="_blank" rel="noopener noreferrer">2026년 9월 28일 개인정보 보호 관련 안내</a></li>
 <li>헤럴드경제: <a href="https://biz.heraldcorp.com/article/10577799" target="_blank" rel="noopener noreferrer">2025년 설치 파일 변조 보도</a></li>
-</ul>]]></content:encoded>
-  </item>
-  <item>
-    <title>리눅스 서버 관리 도구 웹민, 로그인에 실패해도 관리자가 되는 취약점</title>
-    <link>https://daiskim.github.io/posts/2026-12-29-webmin-login-bypass/</link>
-    <guid isPermaLink="true">https://daiskim.github.io/posts/2026-12-29-webmin-login-bypass/</guid>
-    <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
-    <category>보안</category><category>보안뉴스</category><category>웹민</category><category>Webmin</category><category>CVE2026156569</category><category>리눅스서버</category><category>서버관리</category><category>로그인우회</category><category>취약점</category><category>웹방화벽</category>
-    <description>웹 화면으로 리눅스 서버를 관리하는 무료 도구 웹민(Webmin)에서 로그인 우회 취약점 CVE-2026-156569가 공개됐습니다. 특정 인증 설정을 켠 서버라면, 비밀번호를 모르는 외부인이 최고 관리자(root) 권한을 얻을 수 있습니다. 웹민 2.690에서…</description>
-    <content:encoded><![CDATA[<p>기준일: 2026년 12월 29일 오후 4시 40분 (한국시간)</p>
-<p>웹 화면으로 리눅스 서버를 관리하는 무료 도구 웹민(Webmin)에서 로그인 우회 취약점 CVE-2026-156569가 공개됐습니다. 특정 인증 설정을 켠 서버라면, 비밀번호를 모르는 외부인이 최고 관리자(root) 권한을 얻을 수 있습니다. 웹민 2.690에서 고쳐졌습니다.</p>
-<p>기본 설정에서는 해당하지 않습니다. 다만 공격 방법이 이미 공개돼 있어, 웹민을 쓴다면 설정과 버전을 바로 확인하는 편이 좋습니다. 기준일에 다시 확인했을 때도 실제 공격 보고는 찾지 못했고, 미국 사이버보안청(CISA)의 악용 확인 목록에도 없습니다.</p>
-<h2 id="_1">어떤 취약점인가</h2>
-<p>웹민은 리눅스의 공용 인증 기능(PAM)으로 로그인을 처리할 수 있습니다. 이 과정에서 외부에서 들어온 값을 제대로 구분하지 못해, 실패한 로그인을 성공으로 잘못 읽는 문제입니다.</p>
-<ul>
-<li><strong>심각도:</strong> CVSS 3.1 기준 9.8점, CVSS 4.0 기준 9.3점</li>
-<li><strong>영향 버전:</strong> 웹민 2.680 이하</li>
-<li><strong>해당 조건:</strong> PAM 대화 방식(pam_conv)과 PAM 전용 사용자 허용(pamany)을 모두 켠 경우</li>
-<li><strong>고친 버전:</strong> 2.690</li>
-</ul>
-<p>심각도 점수는 조건이 맞는 서버를 기준으로 한 값입니다. 점수가 높다고 모든 웹민 서버가 바로 뚫린다는 뜻은 아닙니다.</p>
-<h2 id="2680">2.680으로 올렸다고 안심하면 안 됩니다</h2>
-<p>12월 10일에는 다른 로그인 우회 취약점 CVE-2026-149213도 공개됐습니다. 외부 인증 프로그램과 연동하는 부분의 문제이며, 웹민 2.680과 유저민(Usermin) 2.580에서 고쳐졌습니다.</p>
-<p>이때 2.680으로 올린 서버도 이번 취약점은 그대로 남아 있습니다. 두 가지를 모두 막으려면 웹민 2.690 이상이 필요합니다.</p>
-<p>일부 보안 업체 글에는 아직 "고친 버전이 없다"거나 "2.681에서 고칠 예정"이라고 적혀 있습니다. 웹민의 공식 변경 기록에는 2.690에서 고쳤다고 나옵니다.</p>
-<h2 id="2691">2.691도 곧 나옵니다</h2>
-<p>웹민의 공식 변경 기록에는 12월 29일 자로 2.691이 올라왔습니다. 권한이 제한된 사용자가 데이터베이스 관리 기능을 통해 root 권한으로 명령을 실행할 수 있는 문제 등 다른 보안 수정이 들어 있습니다. 기준일에는 정식 배포판이 아직 보이지 않았습니다.</p>
-<p>이번 로그인 우회를 막는 데는 2.690이면 됩니다. 2.691을 기다리느라 업데이트를 미루지 말고, 나오면 한 번 더 올리세요. 여러 사람에게 제한된 웹민 계정을 나눠 준 서버라면 특히 챙겨야 합니다.</p>
-<h2 id="_2">대상별 할 일</h2>
-<p><strong>서버 관리자, 개발자</strong></p>
-<ol>
-<li>웹민을 설치한 서버가 있는지 찾습니다. 기본 포트는 10000번입니다. 예전에 설치하고 잊은 서버가 있는지도 봅니다.</li>
-<li>버전이 2.680 이하이면 2.690 이상으로 올립니다. 사용하는 저장소에 새 버전이 아직 없을 수 있으니 설치된 버전을 다시 확인합니다.</li>
-<li>설정 파일 /etc/webmin/miniserv.conf에서 pam_conv와 pamany 항목이 켜져 있는지 확인합니다.</li>
-<li>바로 올릴 수 없다면 pam_conv를 0으로 바꾸거나 pamany 항목을 지운 뒤 웹민을 다시 시작합니다. 로그인 방식이 바뀌므로 다른 접속 방법을 먼저 확보하세요. 이 조치는 임시 대책입니다.</li>
-</ol>
-<p><strong>기업 보안 담당자</strong></p>
-<ol>
-<li>외부에서 10000번 포트로 접속되는 서버가 있는지 점검합니다.</li>
-<li>관리 화면은 VPN이나 관리용 내부망에서만 열리게 합니다.</li>
-<li>조건에 맞는 설정으로 외부에 열려 있던 서버는 업데이트만 하고 끝내지 말고, 모르는 로그인 기록과 새 계정, 예약 작업을 확인합니다.</li>
-<li>침해 흔적이 있으면 서버를 격리하고 기록을 보존한 뒤 새로 구축합니다.</li>
-</ol>
-<p><strong>일반 이용자</strong></p>
-<ul>
-<li>직접 할 일은 없습니다. 개인 서버나 웹호스팅 서버를 직접 운영한다면 웹민이 깔려 있는지 확인하세요.</li>
-</ul>
-<p><strong>IPS, 웹방화벽 관점</strong></p>
-<ul>
-<li>웹민은 일반 웹 포트가 아닌 10000번을 쓰기 때문에 웹방화벽 보호 대상에서 빠져 있기 쉽습니다.</li>
-<li>암호화된 통신을 풀어 보지 않는 IPS는 이 요청의 내용을 볼 수 없습니다.</li>
-<li>Host 헤더나 사용자 이름에 공백이 섞인 비정상 요청은 탐지 기준으로 검토할 만합니다. 정상 사용자에게 영향이 없는지 탐지 모드로 먼저 확인하세요.</li>
-<li>탐지 규칙은 보조 수단이며, 근본 대책은 업데이트와 접근 제한입니다.</li>
-</ul>
-<p>IPS와 웹방화벽 항목은 공개된 취약점 설명을 바탕으로 한 의견이며, 장비에서 시험한 결과는 아닙니다.</p>
-<h2 id="_3">한 줄 정리</h2>
-<p>웹민을 쓴다면 2.690 이상인지 확인하고, 관리 화면은 인터넷에 열어 두지 마세요.</p>
-<h2 id="_4">출처</h2>
-<ul>
-<li>웹민: <a href="https://github.com/webmin/webmin/blob/master/CHANGELOG.md" target="_blank" rel="noopener noreferrer">공식 변경 기록</a></li>
-<li>CVE: <a href="https://www.cve.org/CVERecord?id=CVE-2026-156569" target="_blank" rel="noopener noreferrer">CVE-2026-156569</a>, <a href="https://www.cve.org/CVERecord?id=CVE-2026-149213" target="_blank" rel="noopener noreferrer">CVE-2026-149213</a></li>
-<li>엔에스포커스(NSFOCUS): <a href="https://nsfocusglobal.com/webmin-authentication-bypass-vulnerability-cve-2026-156569/" target="_blank" rel="noopener noreferrer">웹민 취약점 권고</a></li>
-<li>오스토랩(Ostorlab): <a href="https://blog.ostorlab.co/webmin-pam-login-bypass-cve-2026-156569.html" target="_blank" rel="noopener noreferrer">취약점 설명</a></li>
-<li>시큐리티넥스트(Security NEXT): <a href="https://www.security-next.com/194534" target="_blank" rel="noopener noreferrer">일본어 보도</a></li>
 </ul>]]></content:encoded>
   </item>
   <item>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-view="list">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EU8jTkCPPRSGf2YhHaOmTQ7UtXxF7EiMVSjIgNGC6q0">
+<title>벙커버스터·컨퓨즈드TCP 패치 소식, 데비안은 나왔고 우분투는 아직입니다 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="며칠 전 소개한 리눅스 커널 취약점 두 건의 수정판이 데비안(Debian) 안정판에 나왔습니다. 한국인터넷진흥원(KISA)도 12월 31일 보안 업데이트를 권고했습니다. 데비안 12와 13을 쓴다면 지금 업데이트하고 재부팅하세요. 우분투(Ubuntu)는 아직 기다려야…">
+<meta name="keywords" content="보안뉴스, 리눅스, 리눅스커널, 벙커버스터, ConfusedTCP, CVE2026157642, CVE2026157840, 데비안, 우분투, 서버보안, 정보보안">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2027-01-01-bunkerbuster-confusedtcp-debian-patch/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="벙커버스터·컨퓨즈드TCP 패치 소식, 데비안은 나왔고 우분투는 아직입니다">
+<meta property="og:description" content="며칠 전 소개한 리눅스 커널 취약점 두 건의 수정판이 데비안(Debian) 안정판에 나왔습니다. 한국인터넷진흥원(KISA)도 12월 31일 보안 업데이트를 권고했습니다. 데비안 12와 13을 쓴다면 지금 업데이트하고 재부팅하세요. 우분투(Ubuntu)는 아직 기다려야…">
+<meta property="og:url" content="https://daiskim.github.io/posts/2027-01-01-bunkerbuster-confusedtcp-debian-patch/">
+<meta property="og:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2027-01-01T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-01T09:00:00+09:00">
+<meta property="article:section" content="보안">
+<meta property="article:tag" content="보안뉴스">
+<meta property="article:tag" content="리눅스">
+<meta property="article:tag" content="리눅스커널">
+<meta property="article:tag" content="벙커버스터">
+<meta property="article:tag" content="ConfusedTCP">
+<meta property="article:tag" content="CVE2026157642">
+<meta property="article:tag" content="CVE2026157840">
+<meta property="article:tag" content="데비안">
+<meta property="article:tag" content="우분투">
+<meta property="article:tag" content="서버보안">
+<meta property="article:tag" content="정보보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="벙커버스터·컨퓨즈드TCP 패치 소식, 데비안은 나왔고 우분투는 아직입니다">
+<meta name="twitter:description" content="며칠 전 소개한 리눅스 커널 취약점 두 건의 수정판이 데비안(Debian) 안정판에 나왔습니다. 한국인터넷진흥원(KISA)도 12월 31일 보안 업데이트를 권고했습니다. 데비안 12와 13을 쓴다면 지금 업데이트하고 재부팅하세요. 우분투(Ubuntu)는 아직 기다려야…">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/img/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var v=localStorage.getItem('daiskim-view');document.documentElement.setAttribute('data-view',v==='card'?'card':'list');}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "벙커버스터·컨퓨즈드TCP 패치 소식, 데비안은 나왔고 우분투는 아직입니다", "description": "며칠 전 소개한 리눅스 커널 취약점 두 건의 수정판이 데비안(Debian) 안정판에 나왔습니다. 한국인터넷진흥원(KISA)도 12월 31일 보안 업데이트를 권고했습니다. 데비안 12와 13을 쓴다면 지금 업데이트하고 재부팅하세요. 우분투(Ubuntu)는 아직 기다려야…", "datePublished": "2027-01-01T09:00:00+09:00", "dateModified": "2027-01-01T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2027-01-01-bunkerbuster-confusedtcp-debian-patch/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2027-01-01-bunkerbuster-confusedtcp-debian-patch/"}, "image": "https://daiskim.github.io/assets/img/og-default.png", "articleSection": "보안", "keywords": ["보안뉴스", "리눅스", "리눅스커널", "벙커버스터", "ConfusedTCP", "CVE2026157642", "CVE2026157840", "데비안", "우분투", "서버보안", "정보보안"], "wordCount": 1612, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security" class="is-active" aria-current="page">보안</a>
+      <a href="/category/ai/" data-nav="ai">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/security/">보안</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--security" href="/category/security/">보안</a>
+      <time datetime="2027-01-01">2027년 1월 1일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 4분 읽기</span>
+      
+    </div>
+    <h1 class="post-title">벙커버스터·컨퓨즈드TCP 패치 소식, 데비안은 나왔고 우분투는 아직입니다</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#_1">어떤 취약점인가</a></li><li><a href="#_2">배포판별 상태</a></li><li><a href="#_3">커널을 직접 받아 쓰는 경우</a></li><li><a href="#_4">대상별 할 일</a></li><li><a href="#ips">IPS와 웹방화벽 관점</a></li><li><a href="#_5">한 줄 정리</a></li><li><a href="#_6">출처</a></li></ol></nav>
+  <div class="post-body">
+<p>기준일: 2027년 1월 1일 오전 9시 22분 (한국시간)</p>
+<p>며칠 전 소개한 리눅스 커널 취약점 두 건의 수정판이 데비안(Debian) 안정판에 나왔습니다. 한국인터넷진흥원(KISA)도 12월 31일 보안 업데이트를 권고했습니다. 데비안 12와 13을 쓴다면 지금 업데이트하고 재부팅하세요. 우분투(Ubuntu)는 아직 기다려야 합니다.</p>
+<p>지난 글에서 "수정본 없음"이라고 적었던 데비안 12, 13과 커널 6.12, 6.6, 6.1 계열의 상태가 바뀌어 새로 정리했습니다.</p>
+<h2 id="_1">어떤 취약점인가</h2>
+<ul>
+<li><strong>벙커버스터(BunkerBuster), CVE-2026-157642:</strong> IPv6로 들어오는 통신이 서버 방화벽을 우회해 막아 둔 포트에 닿을 수 있습니다.</li>
+<li><strong>컨퓨즈드TCP(ConfusedTCP), CVE-2026-157840:</strong> 로그인 없이 네트워크만으로 서버를 멈추게 할 수 있습니다. IPv4와 IPv6를 함께 쓰는 서버가 대상입니다.</li>
+</ul>
+<p>두 취약점 모두 기준일 현재 CISA의 악용 확인 목록에는 없습니다.</p>
+<h2 id="_2">배포판별 상태</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>배포판</th>
+<th>벙커버스터</th>
+<th>컨퓨즈드TCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>데비안 13</td>
+<td>6.12.123-1에서 수정</td>
+<td>6.12.123-1에서 수정</td>
+</tr>
+<tr>
+<td>데비안 12</td>
+<td>6.1.196-1에서 수정</td>
+<td>6.1.196-1에서 수정</td>
+</tr>
+<tr>
+<td>우분투 26.04</td>
+<td>배포 대기</td>
+<td>배포 대기</td>
+</tr>
+<tr>
+<td>우분투 24.04</td>
+<td>배포 대기</td>
+<td>수정 필요(일정 없음)</td>
+</tr>
+<tr>
+<td>우분투 22.04</td>
+<td>수정 필요(일정 없음)</td>
+<td>수정 필요(일정 없음)</td>
+</tr>
+</tbody>
+</table></div>
+<p>데비안 13의 공지 번호는 DSA-6739-1, 데비안 12는 DLA-5019-1입니다. 커널 하나로 두 취약점이 함께 고쳐집니다. 레드햇(Red Hat) 계열은 수정판 여부를 확인하지 못했으니 제조사 공지를 보세요.</p>
+<h2 id="_3">커널을 직접 받아 쓰는 경우</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>커널 계열</th>
+<th>벙커버스터</th>
+<th>컨퓨즈드TCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.1</td>
+<td>KISA 표에 없음</td>
+<td>6.1.197</td>
+</tr>
+<tr>
+<td>6.6</td>
+<td>6.6.166</td>
+<td>6.6.167</td>
+</tr>
+<tr>
+<td>6.12</td>
+<td>6.12.123</td>
+<td>6.12.124</td>
+</tr>
+<tr>
+<td>6.18</td>
+<td>6.18.69</td>
+<td>6.18.71</td>
+</tr>
+<tr>
+<td>7.3</td>
+<td>7.3.10</td>
+<td>7.3.11</td>
+</tr>
+</tbody>
+</table></div>
+<p>두 가지를 한 번에 막으려면 오른쪽 칸의 버전 이상으로 올리면 됩니다. 데비안은 번호가 더 낮아도 수정 내용을 따로 넣었습니다. 배포판 커널은 위 표의 번호와 비교하지 말고 배포판 공지에서 CVE 번호로 확인하세요.</p>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>데비안 서버 운영자</strong></p>
+<ol>
+<li>보안 저장소에서 커널을 업데이트하고 재부팅합니다. 설치만 하고 재부팅하지 않으면 옛 커널이 계속 돕니다.</li>
+<li>재부팅한 뒤 실행 중인 커널 버전이 위 표와 같은지 확인합니다.</li>
+<li>먼저 시험 서버에서 네트워크와 저장장치가 정상인지 보고 운영 서버에 적용합니다.</li>
+</ol>
+<p><strong>우분투 서버 운영자</strong></p>
+<ol>
+<li>공인 IPv6 주소가 있는 서버를 먼저 찾습니다.</li>
+<li>수정판이 나올 때까지 클라우드 보안 그룹이나 앞단 방화벽에서 관리 포트를 한 번 더 막습니다. IPv4와 IPv6 규칙을 모두 확인하세요.</li>
+<li>이미 임시 조치를 했다면 수정 커널로 재부팅할 때까지 그대로 둡니다.</li>
+</ol>
+<p><strong>기업 보안 담당자</strong></p>
+<ul>
+<li>방화벽, VPN, 부하 분산 장비처럼 리눅스 기반 장비는 배포판 업데이트로 고쳐지지 않습니다. 제조사에 두 CVE 번호로 영향 여부와 펌웨어 일정을 물어보세요.</li>
+</ul>
+<p><strong>일반인</strong></p>
+<ul>
+<li>급히 할 일은 없습니다. 공유기나 저장장치(NAS)의 펌웨어 업데이트가 나오면 설치하세요.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>둘 다 웹 요청이 아니라 네트워크 계층을 이용하므로 웹방화벽으로는 막을 수 없습니다.</li>
+<li>IPS에서는 외부에서 들어오는 IPv6 조각 패킷과, 안쪽에 127.0.0.0/8 주소가 인용된 ICMP 오류를 먼저 탐지로 확인해 보세요. 정상 통신에 영향이 없을 때 차단으로 바꿉니다.</li>
+<li>패치한 뒤에도 IPv6 방화벽 정책이 IPv4와 같은 수준인지 비교해 두면 다음 취약점에도 도움이 됩니다.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>데비안 12와 13은 지금 커널을 올리고 재부팅하고, 우분투는 수정판이 나올 때까지 앞단에서 관리 포트를 막아 두세요.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>KISA 보호나라: <a href="https://www.boho.or.kr/kr/bbs/view.do?menuNo=205020&amp;bbsId=B0000133&amp;nttId=73356" target="_blank" rel="noopener noreferrer">Linux 제품 보안 업데이트 권고, 12월 31일</a></li>
+<li>데비안(Debian): <a href="https://security-tracker.debian.org/tracker/DSA-6739-1" target="_blank" rel="noopener noreferrer">DSA-6739-1</a>, <a href="https://security-tracker.debian.org/tracker/DLA-5019-1" target="_blank" rel="noopener noreferrer">DLA-5019-1</a></li>
+<li>우분투(Ubuntu): <a href="https://ubuntu.com/security/CVE-2026-157642" target="_blank" rel="noopener noreferrer">벙커버스터 상태</a>, <a href="https://ubuntu.com/security/CVE-2026-157840" target="_blank" rel="noopener noreferrer">컨퓨즈드TCP 상태</a></li>
+<li>CVE 기록: <a href="https://www.cve.org/CVERecord?id=CVE-2026-157642" target="_blank" rel="noopener noreferrer">CVE-2026-157642</a>, <a href="https://www.cve.org/CVERecord?id=CVE-2026-157840" target="_blank" rel="noopener noreferrer">CVE-2026-157840</a></li>
+</ul>
+<p>우분투 상태는 12월 31일 갱신된 자료 기준입니다.</p>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#보안뉴스</span><span class="tag">#리눅스</span><span class="tag">#리눅스커널</span><span class="tag">#벙커버스터</span><span class="tag">#ConfusedTCP</span><span class="tag">#CVE2026157642</span><span class="tag">#CVE2026157840</span><span class="tag">#데비안</span><span class="tag">#우분투</span><span class="tag">#서버보안</span><span class="tag">#정보보안</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<a class="post-nav-link prev" href="/posts/2027-01-01-final-fantasy-14-mail-vendor-leak/"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">파이널판타지14 이용자 이메일·계정명 유출 의심, 메일 발송 업체 처음소프트에 불법 접근</span></a>
+<a class="post-nav-link next" href="/posts/2027-01-01-langfuse-worker-rce/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">랭퓨즈(Langfuse) 취약점, AI 서비스 로그를 모아 둔 서버라면 업데이트하세요</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/security/">보안 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2027 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
