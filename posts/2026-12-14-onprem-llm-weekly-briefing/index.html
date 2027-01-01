@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-view="list">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="EU8jTkCPPRSGf2YhHaOmTQ7UtXxF7EiMVSjIgNGC6q0">
+<title>온프레미스 LLM 주간 브리핑 (2026.12.14) — vLLM 0.35.0과 기업용 파인튜닝 확대 | DaisKim 보안·AI 노트</title>
+<meta name="description" content="이번 주 가장 중요한 변화는 vLLM 0.35.0 정식 출시와 AMD GPU의 신규 모델 지원 확대입니다. 또한 Palantir가 기업 내부 데이터를 활용한 오픈웨이트 LLM 파인튜닝 기능을 확대했습니다.">
+<meta name="keywords" content="온프레미스LLM, vLLM, SGLang, MI300X, ROCm, 파인튜닝, Palantir, PrivateAI, AI어플라이언스, 기업용AI">
+<meta name="author" content="DaisKim">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daiskim.github.io/posts/2026-12-14-onprem-llm-weekly-briefing/">
+<meta property="og:site_name" content="DaisKim 보안·AI 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="온프레미스 LLM 주간 브리핑 (2026.12.14) — vLLM 0.35.0과 기업용 파인튜닝 확대">
+<meta property="og:description" content="이번 주 가장 중요한 변화는 vLLM 0.35.0 정식 출시와 AMD GPU의 신규 모델 지원 확대입니다. 또한 Palantir가 기업 내부 데이터를 활용한 오픈웨이트 LLM 파인튜닝 기능을 확대했습니다.">
+<meta property="og:url" content="https://daiskim.github.io/posts/2026-12-14-onprem-llm-weekly-briefing/">
+<meta property="og:image" content="https://daiskim.github.io/assets/images/2026-12-14-llm-briefing/01-main-changes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DaisKim 보안·AI 노트">
+<meta property="article:published_time" content="2026-12-14T09:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-01T09:00:00+09:00">
+<meta property="article:section" content="AI">
+<meta property="article:tag" content="온프레미스LLM">
+<meta property="article:tag" content="vLLM">
+<meta property="article:tag" content="SGLang">
+<meta property="article:tag" content="MI300X">
+<meta property="article:tag" content="ROCm">
+<meta property="article:tag" content="파인튜닝">
+<meta property="article:tag" content="Palantir">
+<meta property="article:tag" content="PrivateAI">
+<meta property="article:tag" content="AI어플라이언스">
+<meta property="article:tag" content="기업용AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="온프레미스 LLM 주간 브리핑 (2026.12.14) — vLLM 0.35.0과 기업용 파인튜닝 확대">
+<meta name="twitter:description" content="이번 주 가장 중요한 변화는 vLLM 0.35.0 정식 출시와 AMD GPU의 신규 모델 지원 확대입니다. 또한 Palantir가 기업 내부 데이터를 활용한 오픈웨이트 LLM 파인튜닝 기능을 확대했습니다.">
+<meta name="twitter:image" content="https://daiskim.github.io/assets/images/2026-12-14-llm-briefing/01-main-changes.png">
+<link rel="alternate" type="application/rss+xml" title="DaisKim 보안·AI 노트 RSS" href="https://daiskim.github.io/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1016">
+<script>(function(){try{var t=localStorage.getItem('daiskim-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var v=localStorage.getItem('daiskim-view');document.documentElement.setAttribute('data-view',v==='card'?'card':'list');}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "온프레미스 LLM 주간 브리핑 (2026.12.14) — vLLM 0.35.0과 기업용 파인튜닝 확대", "description": "이번 주 가장 중요한 변화는 vLLM 0.35.0 정식 출시와 AMD GPU의 신규 모델 지원 확대입니다. 또한 Palantir가 기업 내부 데이터를 활용한 오픈웨이트 LLM 파인튜닝 기능을 확대했습니다.", "datePublished": "2026-12-14T09:00:00+09:00", "dateModified": "2027-01-01T09:00:00+09:00", "inLanguage": "ko-KR", "url": "https://daiskim.github.io/posts/2026-12-14-onprem-llm-weekly-briefing/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://daiskim.github.io/posts/2026-12-14-onprem-llm-weekly-briefing/"}, "image": "https://daiskim.github.io/assets/images/2026-12-14-llm-briefing/01-main-changes.png", "articleSection": "AI", "keywords": ["온프레미스LLM", "vLLM", "SGLang", "MI300X", "ROCm", "파인튜닝", "Palantir", "PrivateAI", "AI어플라이언스", "기업용AI"], "wordCount": 5378, "author": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "publisher": {"@type": "Person", "name": "DaisKim", "url": "https://github.com/DaisKim"}, "isPartOf": {"@type": "Blog", "name": "DaisKim 보안·AI 노트", "url": "https://daiskim.github.io/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="DaisKim 보안·AI 노트 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.8-4.1-1.4-7-5.4-7-9.8V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+      <span class="brand-text">DaisKim <span class="brand-sub">보안·AI 노트</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="/" data-nav="all">전체</a>
+      <a href="/category/security/" data-nav="security">보안</a>
+      <a href="/category/ai/" data-nav="ai" class="is-active" aria-current="page">AI</a>
+      <a href="/#search" class="nav-search" id="navSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>검색</span></a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크/라이트 모드 전환">
+      <span class="icon-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <nav class="breadcrumb" aria-label="위치">
+    <a href="/">홈</a><span aria-hidden="true">/</span><a href="/category/ai/">AI</a><span aria-hidden="true">/</span><span aria-current="page">글</span>
+  </nav>
+  <header class="post-header">
+    <div class="post-meta">
+      <a class="badge badge--ai" href="/category/ai/">AI</a>
+      <time datetime="2026-12-14">2026년 12월 14일</time>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>약 11분 읽기</span>
+      <span class="post-updated">최종 수정 2027년 1월 1일</span>
+    </div>
+    <h1 class="post-title">온프레미스 LLM 주간 브리핑 (2026.12.14) — vLLM 0.35.0과 기업용 파인튜닝 확대</h1>
+  </header>
+  <nav class="toc" aria-label="목차"><div class="toc-title">목차</div><ol><li><a href="#1">1. 주요 변화 요약</a></li><li><a href="#2">2. 추론·배포 소프트웨어</a></li><li><a href="#3-ai">3. 기업용 AI 플랫폼 및 패키징</a></li><li><a href="#4-mi300x">4. MI300X 기반 제품의 신규 모델 수용성</a></li><li><a href="#5">5. 지난주 대비 변화 없음 및 미확인 사항</a></li><li><a href="#6">6. 이번 주 제품 개발 권고</a></li><li><a href="#7">7. 최종 사업 전략 판단</a></li></ol></nav>
+  <div class="post-body">
+<p>2026년 12월 3주차 | 조사 기간: 12월 7~13일 | 브리핑 기준일: 12월 14일 | 비교 기준: 12월 7일 브리핑</p>
+<p>이번 주 가장 중요한 변화는 <strong>vLLM 0.35.0 정식 출시와 AMD GPU의 신규 모델 지원 확대</strong>입니다. 또한 Palantir가 기업 내부 데이터를 활용한 오픈웨이트 LLM 파인튜닝 기능을 확대했습니다.</p>
+<p>지난주에는 신규 모델과 하드웨어 발표가 집중됐지만, 이번 주에는 모델 배포 및 기업용 운영 소프트웨어의 발전이 상대적으로 중요합니다.</p>
+<h2 id="1">1. 주요 변화 요약</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>분야</th>
+<th>지난주 대비 변화</th>
+<th>중요도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>추론 SW</td>
+<td>vLLM 0.35.0 정식 출시</td>
+<td>매우 높음</td>
+</tr>
+<tr>
+<td>AMD GPU 지원</td>
+<td>Kimi K3.1 Pro·Tencent HY4 지원 확대</td>
+<td>매우 높음</td>
+</tr>
+<tr>
+<td>기업용 AI 플랫폼</td>
+<td>Palantir Model Studio 파인튜닝 기능 확대</td>
+<td>높음</td>
+</tr>
+<tr>
+<td>모델 패키징</td>
+<td>Amazon Ergo·GLM-5.4의 Palantir AIP 연동</td>
+<td>중간</td>
+</tr>
+<tr>
+<td>신규 오픈웨이트 LLM</td>
+<td>검증된 주요 신규 출시 부족</td>
+<td>변화 없음</td>
+</tr>
+<tr>
+<td>신규 학습·추론 GPU</td>
+<td>주요 신규 칩 출시 확인 안 됨</td>
+<td>변화 없음</td>
+</tr>
+<tr>
+<td>어플라이언스 가격</td>
+<td>주요 OEM 공식 정가 변경 확인 안 됨</td>
+<td>변화 없음</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="이번 주 주요 변화" src="/assets/images/2026-12-14-llm-briefing/01-main-changes.png" loading="lazy" decoding="async" /></figure>
+<h2 id="2">2. 추론·배포 소프트웨어</h2>
+<h3 id="1-vllm-0350">① vLLM 0.35.0 정식 출시</h3>
+<p>(12월 8일 정식 출시) 이번 주 최우선 기술 검증 대상</p>
+<figure class="post-figure"><img alt="vLLM 0.35.0 릴리스 카드" src="/assets/images/2026-12-14-llm-briefing/02-vllm-release.png" loading="lazy" decoding="async" /></figure>
+<p>공식 릴리스 노트 기준: 0.34.0 → 0.35.0, 커밋 1,709건, 기여자 571명(신규 193명). 공식 Docker 이미지의 기본 Python은 3.12에서 3.14로, CUDA 기본 빌드는 13.2.1로, ROCm 이미지와 휠은 10.1로 변경됐습니다. 기존 확장 모듈과 컨테이너 호환성을 확인해야 합니다.</p>
+<p><strong>무엇이 바뀌었나?</strong></p>
+<p>vLLM 0.35.0에는 571명의 개발자가 참여했으며 신규 모델 지원, GPU별 최적화 및 분산 추론 기능이 확대됐습니다. 공식 ROCm 이미지는 <code>vllm/vllm-openai-rocm:v0.35.0</code>입니다. Python 3.14 전환으로 기존 3.12용 확장 패키지를 그대로 재사용하기 어려울 수 있으며, ROCm 10.1 휠은 Python 3.14만 지원합니다. </p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>지원 모델</th>
+<th>주요 변경 사항</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kimi K3.1 Pro</td>
+<td>NVIDIA Blackwell·AMD MI355X 지원</td>
+</tr>
+<tr>
+<td>Tencent HY4 / HY4 Flash</td>
+<td>멀티모달 및 MI355X 지원</td>
+</tr>
+<tr>
+<td>Thinking Machines Inkling 2 Small</td>
+<td>594B-A17B, 1M 컨텍스트</td>
+</tr>
+<tr>
+<td>Thinking Machines Inkling 2 Mini</td>
+<td>여러 NVIDIA GPU 세대 지원</td>
+</tr>
+<tr>
+<td>NVIDIA Nemotron Shortcut</td>
+<td>텍스트·비전·MTP 지원</td>
+</tr>
+<tr>
+<td>Nemotron Labs Diffusion</td>
+<td>3B·8B 모델 지원</td>
+</tr>
+<tr>
+<td>Liquid AI LFM3-Omni</td>
+<td>모델 지원 추가</td>
+</tr>
+<tr>
+<td>MiniCPM5</td>
+<td>15B-A2.5B 모델 지원</td>
+</tr>
+<tr>
+<td>IBM Granite Docling</td>
+<td>문서 처리 모델 지원</td>
+</tr>
+<tr>
+<td>DeepSeek-V4.1</td>
+<td>NVIDIA A100·H100 지원 확대</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="vLLM 0.35.0 신규 모델 지원" src="/assets/images/2026-12-14-llm-briefing/03-vllm-supported-models.png" loading="lazy" decoding="async" /></figure>
+<p><strong>왜 중요한가?</strong></p>
+<p>추론 엔진의 신규 모델 지원 범위가 확대되면서 고객 요구에 따라 다양한 모델을 하나의 어플라이언스 플랫폼에서 제공할 가능성이 커졌습니다.</p>
+<p>특히 Kimi K3.1 Pro의 Prefill/Decode 분리 및 AMD MI355X 최적화는 AMD 기반 대규모 추론 시스템의 경쟁력 측면에서 중요합니다.</p>
+<p><strong>제품·사업 시사점</strong></p>
+<p>현재 MI300X 기반 제품에는 다음 사항을 우선 검증하는 것이 적절합니다.</p>
+<ul>
+<li>vLLM 0.35.0 ROCm 컨테이너 호환성</li>
+<li>기존 Docker Compose 실행 옵션 호환성</li>
+<li>Prefill/Decode 분리 운영 가능 여부</li>
+<li>신규 모델의 Tool Calling 및 Reasoning Parser</li>
+<li>기존 262K 컨텍스트 설정에서의 KV Cache 안정성</li>
+</ul>
+<p><strong>주의:</strong> MI355X 지원이 MI300X에서의 동일한 성능이나 호환성을 보장하지는 않습니다.</p>
+<p>공식 자료: <a href="https://github.com/vllm-project/vllm/releases/tag/v0.35.0" target="_blank" rel="noopener noreferrer">vLLM 0.35.0 릴리스 노트</a></p>
+<h3 id="2-vllm-sglang">② vLLM과 SGLang 제품 적용 전략</h3>
+<p>지난주 SGLang 1.0 출시 이후 이번 주에는 vLLM이 0.35.0으로 업데이트됐습니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>비교 항목</th>
+<th>vLLM</th>
+<th>SGLang</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>확인된 버전</td>
+<td>0.35.0</td>
+<td>1.0.0</td>
+</tr>
+<tr>
+<td>출시일</td>
+<td>12월 8일</td>
+<td>12월 4일</td>
+</tr>
+<tr>
+<td>이번 주 변화</td>
+<td>신규 정식 출시</td>
+<td>추가 정식 출시 미확인</td>
+</tr>
+<tr>
+<td>주요 검증 대상</td>
+<td>신규 모델·분산 추론</td>
+<td>운영 안정성·설정 호환성</td>
+</tr>
+<tr>
+<td>AMD 검증 대상</td>
+<td>MI300X·MI355X</td>
+<td>ROCm 이미지 호환성</td>
+</tr>
+<tr>
+<td>제품 적용 방향</td>
+<td>기존 엔진 업그레이드 검증</td>
+<td>대체 엔진 검증</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="vLLM · SGLang 비교" src="/assets/images/2026-12-14-llm-briefing/04-inference-engine-compare.png" loading="lazy" decoding="async" /></figure>
+<p><strong>사업 시사점:</strong> 특정 추론 엔진 하나로 제품을 표준화하기보다 모델과 GPU에 따라 최적 엔진을 선택할 수 있도록 설계하는 것이 유리합니다.</p>
+<p>공식 자료: <a href="https://github.com/vllm-project/vllm/releases/tag/v0.35.0" target="_blank" rel="noopener noreferrer">vLLM 0.35.0</a> · <a href="https://github.com/sgl-project/sglang/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">SGLang 1.0.0</a> (GitHub 릴리스 날짜 기준)</p>
+<hr />
+<h2 id="3-ai">3. 기업용 AI 플랫폼 및 패키징</h2>
+<h3 id="3-palantir-llm">③ Palantir — 기업용 LLM 파인튜닝 기능 확대</h3>
+<p>12월 8일 공식 발표</p>
+<p><strong>무엇이 바뀌었나?</strong></p>
+<p>Palantir Technologies가 Model Studio에서 오픈웨이트 LLM을 기업별 업무, 전문 용어, 응답 방식에 맞춰 파인튜닝할 수 있는 기능을 전체 등록 환경으로 확대했습니다.</p>
+<p>지원되는 학습 트레이너가 설치된 환경에서 다음 작업을 관리합니다.</p>
+<ul>
+<li>GPU 학습 자원 관리</li>
+<li>분산 학습</li>
+<li>체크포인트 관리</li>
+<li>학습 모델 배포</li>
+<li>데이터 보안 및 계보 관리</li>
+</ul>
+<p>학습은 Foundry 환경 내부에서 수행되도록 설계됐습니다. </p>
+<p><strong>왜 중요한가?</strong></p>
+<p>기업용 AI 플랫폼의 경쟁 범위가 사전 학습 모델의 배포에서 고객별 모델 학습 및 운영까지 확대되고 있기 때문입니다.</p>
+<p><strong>제품·사업 시사점</strong></p>
+<p>온프레미스 LLM 어플라이언스에 파인튜닝 기능을 별도 유료 소프트웨어 패키지로 구성하는 방안을 검토할 가치가 있습니다.</p>
+<h3 id="_1">기업용 모델 학습·배포 패키지 제안</h3>
+<figure class="post-figure"><img alt="기업형 학습·배포 워크플로" src="/assets/images/2026-12-14-llm-briefing/05-finetuning-package.png" loading="lazy" decoding="async" /></figure>
+<p>파인튜닝 패키지 구성을 설명하기 위해 재작성한 도식입니다. SFT, DPO, GRPO, 데이터 보안과 계보는 <a href="https://www.palantir.com/docs/foundry/announcements/index.html" target="_blank" rel="noopener noreferrer">12월 8일 공식 발표</a>에 근거하며, 검증 게이트와 운영 정책은 제품 설계 제안입니다. Palantir 제품 화면이나 원본 삽입물의 복제 이미지는 아닙니다.</p>
+<p>다만 Palantir의 이번 발표는 신규 온프레미스 고객 구축 실적이 아니라 플랫폼 기능 확대입니다.</p>
+<p>공식 자료: <a href="https://www.palantir.com/docs/foundry/announcements" target="_blank" rel="noopener noreferrer">Palantir Foundry 12월 공식 변경 사항</a></p>
+<h3 id="4-amazon-ergoglm-54">④ Amazon Ergo·GLM-5.4 — 기업용 플랫폼 연동 확대</h3>
+<p>12월 10일 공식 발표</p>
+<p>Palantir AIP에서 Amazon Bedrock을 통해 Amazon Ergo 1.0과 GLM-5.4를 사용할 수 있게 됐습니다.</p>
+<p>Amazon Ergo 1.0은 실험적 모델로 제공되며 기업용 코딩과 장시간 업무 처리를 위한 MoE 추론 모델입니다. 두 모델 모두 비지역제한 또는 미국 지역제한 상용 등록 환경에 제공되며, 지역제한 조건에 따라 글로벌 또는 미국 추론을 사용합니다. 관리자가 해당 모델 제품군을 활성화해야 하며 GLM-5.4 역시 실험적 모델 설정 조건을 확인해야 합니다. </p>
+<p><strong>왜 중요한가?</strong></p>
+<p>기업 고객이 여러 모델을 동일한 업무 플랫폼에서 선택적으로 사용하는 구조가 확대되고 있다는 신호입니다.</p>
+<p><strong>제품·사업 시사점</strong></p>
+<p>LiteLLM 기반 API Gateway를 활용하는 제품에서는 다음과 같은 모델 라우팅 기능을 제품화할 가치가 있습니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>업무 유형</th>
+<th>모델 선택 정책</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>일반 업무·분류</td>
+<td>경량 고효율 모델</td>
+</tr>
+<tr>
+<td>코딩·복잡한 추론</td>
+<td>대형 Reasoning 모델</td>
+</tr>
+<tr>
+<td>사내 문서 분석</td>
+<td>RAG 최적화 모델</td>
+</tr>
+<tr>
+<td>민감정보 처리</td>
+<td>온프레미스 전용 모델</td>
+</tr>
+<tr>
+<td>외부 AI 사용 허용 업무</td>
+<td>외부 API 선택적 연동</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="기업용 모델 라우팅 정책" src="/assets/images/2026-12-14-llm-briefing/06-model-routing.png" loading="lazy" decoding="async" /></figure>
+<p>다만 이번 Palantir 연동은 Bedrock 기반 서비스이므로 완전 폐쇄망 배포나 MI300X 호환성이 확인된 것은 아닙니다.</p>
+<p>공식 자료: <a href="https://www.palantir.com/docs/foundry/announcements" target="_blank" rel="noopener noreferrer">Palantir AIP 모델 업데이트</a></p>
+<hr />
+<h2 id="4-mi300x">4. MI300X 기반 제품의 신규 모델 수용성</h2>
+<p>MI300X 192GB × 8장 구성을 기준으로 이론적 가중치 용량을 비교합니다. 명목 HBM은 1,536GB입니다.</p>
+<figure class="post-figure"><img alt="MI300X 이론 가중치 메모리" src="/assets/images/2026-12-14-llm-briefing/07-hbm-theory.png" loading="lazy" decoding="async" /></figure>
+<p>공식 릴리스에서 확인된 두 모델의 총 파라미터 기준 이론 계산: MiniCPM5 15B(15/30GB), Inkling 2 Small 594B(594/1,188GB). FP8 1바이트, BF16 2바이트 기준이며, 런타임 오버헤드는 제외했습니다. MI300X 명목 HBM은 8×192GB=1,536GB입니다. 원본 그래프의 전체 모델 시리즈는 확인할 수 없어 확인된 두 모델만 비교했습니다. <a href="https://www.amd.com/en/products/accelerators/instinct/mi300/mi300x.html" target="_blank" rel="noopener noreferrer">AMD 사양</a>.</p>
+<p>파라미터 수와 정밀도를 기준으로 단순 계산한 값입니다. 해당 정밀도의 공식 체크포인트 제공 여부, ROCm 호환성, KV Cache 및 런타임 메모리는 별도 확인이 필요합니다.</p>
+<h3 id="_2">모델별 검증 우선순위</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>주요 용도</th>
+<th>검증 우선순위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen4-35B-A3B</td>
+<td>범용 기업 업무</td>
+<td>최우선</td>
+</tr>
+<tr>
+<td>MiniCPM5-15B-A2.5B</td>
+<td>경량 추론</td>
+<td>높음</td>
+</tr>
+<tr>
+<td>IBM Granite Docling</td>
+<td>문서 처리·RAG</td>
+<td>높음</td>
+</tr>
+<tr>
+<td>Kimi K3.1 Pro</td>
+<td>코딩·Agent</td>
+<td>ROCm 호환 확인 후</td>
+</tr>
+<tr>
+<td>Tencent HY4</td>
+<td>멀티모달</td>
+<td>ROCm 호환 확인 후</td>
+</tr>
+<tr>
+<td>Inkling 2 Small</td>
+<td>대규모 추론</td>
+<td>AMD 지원 확인 후</td>
+</tr>
+<tr>
+<td>Amazon Ergo</td>
+<td>대규모 Agent</td>
+<td>AMD 지원 확인 후</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="MI300X 모델 검증 우선순위" src="/assets/images/2026-12-14-llm-briefing/08-model-validation-priority.png" loading="lazy" decoding="async" /></figure>
+<hr />
+<h2 id="5">5. 지난주 대비 변화 없음 및 미확인 사항</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>분야</th>
+<th>이번 주 조사 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVIDIA 신규 GPU 칩</td>
+<td>변화 없음</td>
+</tr>
+<tr>
+<td>AMD 신규 GPU 칩</td>
+<td>변화 없음</td>
+</tr>
+<tr>
+<td>AMD Helios·Helion</td>
+<td>신규 공급가격 미확인</td>
+</tr>
+<tr>
+<td>NVIDIA Vera Rubin</td>
+<td>추가 온프레미스 공급가격 미확인</td>
+</tr>
+<tr>
+<td>SGLang 1.0</td>
+<td>추가 정식 버전 미확인</td>
+</tr>
+<tr>
+<td>Qwen4 MI300X 성능</td>
+<td>검증 가능한 실측 자료 부족</td>
+</tr>
+<tr>
+<td>Amazon Ergo ROCm 지원</td>
+<td>미확인</td>
+</tr>
+<tr>
+<td>Dell AI Factory 가격</td>
+<td>변화 없음</td>
+</tr>
+<tr>
+<td>HPE Private Cloud AI 가격</td>
+<td>변화 없음</td>
+</tr>
+<tr>
+<td>Lenovo·Supermicro 가격</td>
+<td>변화 없음</td>
+</tr>
+<tr>
+<td>신규 기업 온프레미스 구축 사례</td>
+<td>검증 가능한 주요 신규 운영 실적 부족</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="GPU·어플라이언스 시장 동향" src="/assets/images/2026-12-14-llm-briefing/09-market-trends.png" loading="lazy" decoding="async" /></figure>
+<p>여기서 변화 없음은 이번 조사 범위에서 의미 있는 신규 발표를 확인하지 못했다는 뜻입니다. 실제 시장 전체의 변화가 없었다는 의미는 아닙니다.</p>
+<hr />
+<h2 id="6">6. 이번 주 제품 개발 권고</h2>
+<p>기존 MI300X 기반 어플라이언스의 성능과 사업성을 개선하기 위해 다음 순서로 검증하는 것을 권장합니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>순위</th>
+<th>실행 과제</th>
+<th>중요도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>vLLM 0.35.0 MI300X 구동 검증</td>
+<td>매우 높음</td>
+</tr>
+<tr>
+<td>2</td>
+<td>vLLM 0.34.0·0.35.0·SGLang 1.0 비교</td>
+<td>매우 높음</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Qwen3.5와 Qwen4 성능 비교</td>
+<td>매우 높음</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Prefill/Decode 분리 추론 검증</td>
+<td>높음</td>
+</tr>
+<tr>
+<td>5</td>
+<td>기업용 파인튜닝 관리 GUI 설계</td>
+<td>높음</td>
+</tr>
+<tr>
+<td>6</td>
+<td>모델 라우팅·토큰 과금 기능 개발</td>
+<td>높음</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="제품 개발 실행 권고" src="/assets/images/2026-12-14-llm-briefing/10-development-recommendations.png" loading="lazy" decoding="async" /></figure>
+<h3 id="_3">기존 벤치마크 기준 활용</h3>
+<figure class="post-figure"><img alt="개선 목표별 처리량 지수" src="/assets/images/2026-12-14-llm-briefing/11-throughput-target-index.png" loading="lazy" decoding="async" /></figure>
+<p>기존 처리량을 100으로 정규화한 목표 계산 도표입니다. 0~100% 개선 목표를 5% 단위로 표시했습니다(지수 = 100 × (1 + 개선율/100)). 신규 엔진의 실측 또는 성능 예측이 아니며, 원본 슬라이더의 기본 선택값은 확인되지 않았습니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">개선 목표</th>
+<th style="text-align: right;">처리량 지수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">105</td>
+</tr>
+<tr>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">110</td>
+</tr>
+<tr>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">115</td>
+</tr>
+<tr>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">125</td>
+</tr>
+<tr>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">130</td>
+</tr>
+<tr>
+<td style="text-align: right;">35%</td>
+<td style="text-align: right;">135</td>
+</tr>
+<tr>
+<td style="text-align: right;">40%</td>
+<td style="text-align: right;">140</td>
+</tr>
+<tr>
+<td style="text-align: right;">45%</td>
+<td style="text-align: right;">145</td>
+</tr>
+<tr>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">150</td>
+</tr>
+<tr>
+<td style="text-align: right;">55%</td>
+<td style="text-align: right;">155</td>
+</tr>
+<tr>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">160</td>
+</tr>
+<tr>
+<td style="text-align: right;">65%</td>
+<td style="text-align: right;">165</td>
+</tr>
+<tr>
+<td style="text-align: right;">70%</td>
+<td style="text-align: right;">170</td>
+</tr>
+<tr>
+<td style="text-align: right;">75%</td>
+<td style="text-align: right;">175</td>
+</tr>
+<tr>
+<td style="text-align: right;">80%</td>
+<td style="text-align: right;">180</td>
+</tr>
+<tr>
+<td style="text-align: right;">85%</td>
+<td style="text-align: right;">185</td>
+</tr>
+<tr>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">190</td>
+</tr>
+<tr>
+<td style="text-align: right;">95%</td>
+<td style="text-align: right;">195</td>
+</tr>
+<tr>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">200</td>
+</tr>
+</tbody>
+</table></div>
+<p>동일 모델, 동일 입력·출력 길이, 동일 동시 요청 조건에서 Prefill TPS, Decode TPS, TTFT, TPOT, P95 Latency 및 전력 소비량을 비교해야 합니다.</p>
+<h3 id="deepseek-v41-flash-mi300x-tp8-mono-decode">보완 검토: DeepSeek-V4.1-Flash의 MI300X TP8 mono decode 공개 결과</h3>
+<figure class="post-figure"><img alt="MI300X 공개 decode step 벤치마크" src="/assets/images/2026-12-14-llm-briefing/12-mi300x-decode-benchmark.png" loading="lazy" decoding="async" /></figure>
+<p>공개 참고 결과: <a href="https://github.com/vllm-project/vllm/pull/67540" target="_blank" rel="noopener noreferrer">vLLM PR #67540</a>에 기재된 공개 결과를 별도 보완 도표로 재작성. 동일 8× MI300X, TP8, DSpark 적용, 2,048 입력·256 출력 토큰의 랜덤 요청 조건. 비교한 것은 ROCm 10.0 nightly 기반의 패치/mono 활성화 대 기존 미적용 구성으로, 정식 0.35.0 컨테이너 비교가 아닙니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">동시 요청</th>
+<th style="text-align: right;">미적용</th>
+<th style="text-align: right;">적용</th>
+<th style="text-align: right;">개선 배율</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">12.50 ms</td>
+<td style="text-align: right;">5.80 ms</td>
+<td style="text-align: right;">2.16배</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">16.73 ms</td>
+<td style="text-align: right;">9.81 ms</td>
+<td style="text-align: right;">1.71배</td>
+</tr>
+</tbody>
+</table></div>
+<p>시간은 중앙값 decode step이며 전체 처리량이나 Qwen 실측값이 아닙니다. DSpark의 한 스텝에는 여러 토큰이 포함될 수 있습니다. 동일 PR에서는 장문 컨텍스트 구성에서 GPU당 가중치 89.09 → 124.76 GiB, KV cache 69.52 → 33.82 GiB, 서버 시작 8.5 → 24.5분의 비용도 보고했습니다. 저동시성 개선과 고동시성·장문 처리의 안정성을 별도 검증해야 합니다. 이 PR은 2026년 11월 17일 병합된 변경으로, 이번 주 신규 발표가 아닌 MI300X 최적화 참고 사례입니다.</p>
+<h2 id="7">7. 최종 사업 전략 판단</h2>
+<p>이번 주에는 신규 GPU 구매보다 <strong>기존 MI300X의 추론 성능 개선과 기업용 소프트웨어 기능 확대</strong>가 우선입니다.</p>
+<p>특히 Palantir의 파인튜닝 기능 확대와 <a href="https://www.hpe.com/us/en/newsroom/press-release/2026/12/hpe-advances-agentic-ai-with-nvidia-to-give-enterprises-control-over-ai-agents-data-and-token-costs.html" target="_blank" rel="noopener noreferrer">HPE의 12월 1일 토큰 기반 비용 관리 발표</a>를 종합하면, 다음과 같은 제품 패키징을 검토할 가치가 있습니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>제품 패키지</th>
+<th>주요 기능</th>
+<th>수익 구조</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basic</td>
+<td>GPU 서버·LLM·추론 API</td>
+<td>하드웨어 판매</td>
+</tr>
+<tr>
+<td>Professional</td>
+<td>RAG·Agent·모델 라우팅</td>
+<td>HW + SW 라이선스</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td>파인튜닝·RBAC·감사·토큰 과금</td>
+<td>HW + 연간 SW 계약</td>
+</tr>
+<tr>
+<td>Sovereign</td>
+<td>완전 폐쇄망·보안·오프라인 업데이트</td>
+<td>구축비 + 장기 유지보수</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="post-figure"><img alt="기업용 AI 어플라이언스 패키지" src="/assets/images/2026-12-14-llm-briefing/13-product-package.png" loading="lazy" decoding="async" /></figure>
+<p>이번 주 가장 중요한 기술 변화는 <strong>vLLM 0.35.0</strong>이며, 가장 중요한 사업적 변화는 <strong>기업용 모델 파인튜닝 기능의 플랫폼 통합 확대</strong>입니다.</p>
+<p>다음 주 중점 추적 대상은 vLLM 0.35.0의 MI300X 호환성, SGLang 1.x 안정화, Qwen4 실측 성능, AMD Helios 공급가격 및 기업용 Private AI 플랫폼의 실제 구축 사례입니다.</p>
+<hr />
+<h3 id="_4">자료 해석 안내</h3>
+<p>본 글은 2026년 12월 14일 회차(조사 기간 12월 7~13일)의 내용을 기준으로 작성했습니다. 공개 가능한 공식 자료와 확인된 원문 표·수치로 시각 자료를 재구성했습니다. 원본 HBM 전체 모델 시리즈, 파인튜닝 도식의 정확한 원본, 대화형 슬라이더 기본값은 확인할 수 없어 원본과 완전히 일치하는 재현으로 표시하지 않았습니다. 정규화 지수와 명목 HBM 계산은 실측 성능이나 실제 구동 보장이 아닙니다.</p>
+  </div>
+  <footer class="post-footer">
+    <div class="post-tags" aria-label="태그"><span class="tag">#온프레미스LLM</span><span class="tag">#vLLM</span><span class="tag">#SGLang</span><span class="tag">#MI300X</span><span class="tag">#ROCm</span><span class="tag">#파인튜닝</span><span class="tag">#Palantir</span><span class="tag">#PrivateAI</span><span class="tag">#AI어플라이언스</span><span class="tag">#기업용AI</span></div>
+    <nav class="post-nav" aria-label="다른 글">
+<span class="post-nav-link is-empty" aria-hidden="true"></span>
+<a class="post-nav-link next" href="/posts/2026-12-21-onprem-llm-weekly-briefing/"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">온프레미스 LLM 주간 브리핑 (2026.12.21) — Mistral 5와 Hydra 멀티 에이전트</span></a>
+    </nav>
+    <p class="post-back"><a href="/">← 전체 글 목록으로</a> · <a href="/category/ai/">AI 글 더 보기</a></p>
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>DaisKim 보안·AI 노트</strong>
+      <p>정보보안 취약점·해킹 사고와 온프레미스 AI 인프라 동향을 실무 눈높이로 정리한 기록. 공개 자료를 바탕으로 기준일과 출처를 함께 적습니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">홈</a>
+      <a href="/category/security/">보안</a>
+      <a href="/category/ai/">AI</a>
+      <a href="/feed.xml">RSS <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p class="footer-copy">© 2027 DaisKim · 공개 자료를 바탕으로 정리한 참고용 기록입니다. 조치 전에는 각 기관의 공식 공지를 확인하세요.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
