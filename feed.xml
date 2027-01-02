@@ -9,6 +9,557 @@
   <lastBuildDate>Sat, 02 Jan 2027 09:00:00 +0900</lastBuildDate>
   <generator>daiskim.github.io build.py</generator>
   <item>
+    <title>메가존소프트 해킹, 구글 워크스페이스 고객사의 정산 담당자 정보 유출</title>
+    <link>https://daiskim.github.io/posts/2027-01-02-megazone-soft-workspace-billing-contact-leak/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-02-megazone-soft-workspace-billing-contact-leak/</guid>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>메가존소프트</category><category>구글워크스페이스</category><category>GoogleWorkspace</category><category>개인정보유출</category><category>계좌변경사기</category><category>BEC</category><category>피싱주의</category><category>공급망보안</category><category>호스팅케이알</category><category>기업보안</category><category>정보보안</category>
+    <description>구글 워크스페이스(Google Workspace)를 국내 기업에 판매하고 관리하는 메가존소프트에서 일부 고객사의 정산 담당자 정보가 유출됐습니다. 매달 이용 금액 내역서를 보내는 시스템에 외부인이 접근했습니다. 메일이나 문서가 유출됐다는 내용은 없지만, 누가 어느…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 2일 오후 3시 21분 (한국시간)</p>
+<p>구글 워크스페이스(Google Workspace)를 국내 기업에 판매하고 관리하는 메가존소프트에서 일부 고객사의 정산 담당자 정보가 유출됐습니다. 매달 이용 금액 내역서를 보내는 시스템에 외부인이 접근했습니다. 메일이나 문서가 유출됐다는 내용은 없지만, <strong>누가 어느 회사의 요금을 처리하는지 알려진 셈이라 입금 계좌를 바꾸라는 사기 메일을 조심해야 합니다.</strong></p>
+<h2 id="_1">무슨 일인가</h2>
+<ul>
+<li><strong>11월 30일부터 12월 1일:</strong> 이용 내역서 발송 시스템에 비정상적인 접근이 있었습니다.</li>
+<li><strong>12월 29일:</strong> 메가존소프트가 이를 알았습니다.</li>
+<li><strong>12월 31일:</strong> 고객사에 통지하고 홈페이지에 사과문을 올렸습니다.</li>
+</ul>
+<p>침입부터 회사가 알기까지 약 한 달이 걸렸습니다. 메가존소프트는 접근 경로를 막고 취약점을 긴급 패치했으며, 한국인터넷진흥원(KISA)과 개인정보보호위원회에 신고했다고 밝혔습니다.</p>
+<h2 id="_2">유출된 정보</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>항목</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>회사</td>
+<td>회사명, 대표자명, 사업장 소재지, 사업자등록번호</td>
+</tr>
+<tr>
+<td>정산 담당자</td>
+<td>이름, 이메일 주소</td>
+</tr>
+<tr>
+<td>계약</td>
+<td>이용 중인 구글 워크스페이스 상품명</td>
+</tr>
+</tbody>
+</table></div>
+<p>회사는 이 시스템에 고객사의 메일, 문서, 파일을 저장하지 않는다고 설명했습니다.</p>
+<h2 id="_3">아직 모르는 것</h2>
+<ul>
+<li>유출된 고객사와 담당자의 수</li>
+<li>악용된 취약점과 침입 경로</li>
+<li>계열사인 호스팅케이알 사고와 관련이 있는지. 호스팅케이알은 12월 17일 도메인 소유자나 관리자 변경을 신청한 고객의 이름, 이메일, 도메인명이 유출됐다고 12월 21일 알렸습니다. <strong>두 사고의 관련성은 확인되지 않았습니다.</strong></li>
+</ul>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>메가존소프트로 구글 워크스페이스를 쓰는 회사</strong></p>
+<ol>
+<li>메가존소프트 홈페이지를 직접 열어 '유출정보 조회하기'에서 우리 회사가 포함됐는지 확인합니다. 담당자 이메일이나 사업자등록번호로 조회한다고 보도됐습니다.</li>
+<li>입금 계좌가 바뀌었다는 연락은 메일에 답장하지 말고, 계약서나 예전 세금계산서에 있는 번호로 전화해 확인합니다. 메가존소프트는 메일이나 문자로 계좌 변경이나 금융정보 입력을 요청하지 않는다고 밝혔습니다.</li>
+<li>요금 미납, 계정 정지, 상품 갱신을 내세워 구글 로그인을 요구하는 메일을 주의합니다. 로그인은 주소를 직접 입력해 들어갑니다.</li>
+<li>정산 담당자가 구글 워크스페이스 관리자도 맡고 있다면 2단계 인증을 켜고, 가능하면 보안 키나 패스키를 씁니다.</li>
+<li>이미 돈을 보냈다면 바로 거래 은행과 112에 지급정지를 요청합니다.</li>
+</ol>
+<p><strong>회계와 재무 담당자</strong></p>
+<ul>
+<li>거래처 계좌를 바꿀 때는 두 사람이 확인하고, 메일이 아닌 전화로 한 번 더 묻는 절차를 둡니다.</li>
+</ul>
+<p><strong>다른 회사의 청구서를 대신 보내는 기업과 개발자</strong></p>
+<ol>
+<li>청구서 발송 시스템도 개인정보 시스템으로 보고 점검 대상에 넣습니다. 본 서비스보다 관리가 느슨하기 쉽습니다.</li>
+<li>발송이 끝난 내역서와 수신자 목록은 정해진 기간이 지나면 지웁니다.</li>
+<li>내역서 조회 주소의 번호만 바꿔 다른 회사의 내역서가 열리지 않는지 확인합니다.</li>
+</ol>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견이며 이번 침입 방법을 뜻하지 않습니다.</p>
+<ul>
+<li>내역서 발송 시스템은 매달 정해진 때에만 바쁩니다. 그 밖의 시간에 조회나 내려받기가 늘면 경보가 울리게 하기 좋습니다.</li>
+<li>직원만 쓰는 시스템이라면 인터넷에 열지 말고 허용한 IP나 사내망에서만 접속하게 합니다.</li>
+<li>한 달 뒤에 알게 되는 사고를 조사하려면 접속 기록이 남아 있어야 합니다. 웹 서버와 웹방화벽의 기록을 최소 몇 달은 따로 보관하세요.</li>
+<li>메일 보안 장비에서는 거래처와 비슷한 주소로 온 메일과 본문에 계좌 변경이 들어간 메일에 경고를 붙이는 규칙이 도움이 됩니다.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>구글 워크스페이스 요금을 메가존소프트에 내는 회사라면 유출 여부를 조회하고, 계좌를 바꾸라는 메일은 반드시 아는 번호로 전화해 확인하세요.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>뉴스스페이스: <a href="https://www.newsspace.kr/news/article.html?no=18029" target="_blank" rel="noopener noreferrer">유출 항목과 계열사 사고(1월 2일)</a></li>
+<li>뉴스S: <a href="https://news-s.kr/articles/L270101153151de1b" target="_blank" rel="noopener noreferrer">사고 시점과 회사 조치(1월 1일)</a></li>
+</ul>
+<p>메가존소프트 홈페이지가 열리지 않아 공지 원문은 확인하지 못했고, 두 매체의 보도로 확인했습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>폭싯(Foxit) 해킹 확대, 일반 계정과 전자서명 eSign까지 비밀번호를 바꾸세요</title>
+    <link>https://daiskim.github.io/posts/2027-01-02-foxit-breach-expands-esign-accounts/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-02-foxit-breach-expands-esign-accounts/</guid>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>폭싯</category><category>Foxit</category><category>PDF</category><category>전자서명</category><category>eSign</category><category>비밀번호변경</category><category>API키</category><category>MicrosoftEntra</category><category>클라우드보안</category><category>공급망보안</category><category>정보보안</category>
+    <description>PDF 프로그램 회사 폭싯(Foxit)이 해킹 피해 범위를 다시 발표했습니다. 처음에는 기업용 관리 콘솔(Admin Console)만 확인됐지만, 개인도 쓰는 폭싯 계정(Foxit Account)과 전자서명 서비스 eSign, 회사 내부 시스템까지 늘었습니다. 폭싯은…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 2일 오후 1시 22분 (한국시간)</p>
+<p>PDF 프로그램 회사 폭싯(Foxit)이 해킹 피해 범위를 다시 발표했습니다. 처음에는 기업용 관리 콘솔(Admin Console)만 확인됐지만, 개인도 쓰는 폭싯 계정(Foxit Account)과 전자서명 서비스 eSign, 회사 내부 시스템까지 늘었습니다. <strong>폭싯은 사고가 아직 완전히 통제되지 않았다고 밝혔습니다.</strong></p>
+<p><strong>정정(1월 2일):</strong> 1월 1일 글에서는 폭싯 PDF 프로그램만 쓰는 분이 따로 할 일은 확인되지 않았다고 안내했습니다. 폭싯 계정을 만든 적이 있다면 이제 비밀번호를 바꿔야 합니다.</p>
+<h2 id="_1">무엇이 새로 확인됐나</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>확인된 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>폭싯 계정</td>
+<td>고객 이메일 주소와 로그인 토큰에 무단 접근. 대상 계정 수는 미확인</td>
+</tr>
+<tr>
+<td>eSign</td>
+<td>계정 920개에 무단 접근, 이 중 약 889개는 체험판. 일부 API 키도 무단 사용</td>
+</tr>
+<tr>
+<td>관리 콘솔</td>
+<td>약 1만 1천 개 조직의 로그인 설정에 접근했을 가능성</td>
+</tr>
+<tr>
+<td>내부 시스템</td>
+<td>직원 정보와 인증정보가 있는 시스템에 접근. 고객 정보 포함 여부는 조사 중</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>관리 콘솔을 쓰는 조직 중 4,500곳에서 5,000곳은 마이크로소프트, 구글(Google), 옥타(Okta) 같은 로그인 서비스의 인증정보까지 노출됐을 수 있다고 폭싯은 추정했습니다.</li>
+<li>최소 114개 조직이 인증정보가 실제로 쓰였거나 쓰려는 시도가 있었다고 알렸습니다.</li>
+<li>eSign에서는 문서 52건이 내려받아졌습니다. 폭싯은 모두 회사 내부 시험 계정의 문서이고 고객 정보는 없었다고 밝혔습니다.</li>
+</ul>
+<p>위 숫자는 서로 겹칠 수 있어 더하면 안 됩니다.</p>
+<h2 id="_2">아직 모르는 것</h2>
+<ul>
+<li>폭싯 계정의 피해 규모</li>
+<li>eSign의 다른 문서와 API 키가 더 노출됐는지</li>
+<li>국내 피해 여부</li>
+</ul>
+<p>폭싯은 eSign 비밀번호가 유출된 사실은 확인되지 않았다고 했습니다. PDF 프로그램 자체가 뚫렸다는 내용도 발표에는 없습니다.</p>
+<h2 id="_3">대상별 할 일</h2>
+<p><strong>폭싯 계정이 있는 분</strong></p>
+<ol>
+<li>공식 홈페이지에 직접 접속해 비밀번호를 바꿉니다. 메일에 있는 링크는 누르지 마세요.</li>
+<li>같은 비밀번호를 쓰던 다른 서비스도 바꾸고, 2단계 인증을 쓸 수 있으면 켭니다.</li>
+<li>비밀번호를 바꿔도 이미 발급된 로그인 토큰은 살아 있을 수 있습니다. 폭싯이 무효로 만드는 작업을 하고 있으니 며칠 동안 계정 활동을 살펴보세요.</li>
+</ol>
+<p><strong>eSign을 쓰는 회사와 개인</strong></p>
+<ol>
+<li>모르는 접속이나 문서 내려받기가 있는지 활동 기록을 봅니다.</li>
+<li>API 키와 접근 토큰을 폐기하고 폭싯의 안내에 따라 새로 만듭니다. 비밀번호를 바꿔도 API 키는 바뀌지 않습니다.</li>
+<li>서명한 계약서의 상대방과 금액을 아는 사칭 메일을 주의하세요. 이는 예방 차원의 권고이며 고객 계약서 유출이 확인된 것은 아닙니다.</li>
+</ol>
+<p><strong>관리 콘솔을 연결한 회사의 관리자</strong></p>
+<ol>
+<li>로그인 기록과 감사 기록을 먼저 내려받아 보관합니다. 마이크로소프트 엔트라 ID(Microsoft Entra ID)의 기본 보관 기간은 무료판 7일, 유료판 30일입니다.</li>
+<li>엔트라의 폭싯 연동 비밀키를 예전 것과 새것까지 모두 지우고, 폭싯이 안전하다고 알릴 때까지 다시 만들지 않습니다.</li>
+<li>구글이나 옥타와 연결했다면 노출됐을 수 있는 인증정보를 폐기하고 연동을 멈춥니다. 다시 연결하기 전에 폭싯에 확인합니다.</li>
+<li>통합 로그인(SAML)의 인증정보는 별도로 교체합니다.</li>
+<li>149.88.98[.]71에서 온 로그인을 찾되, 이 주소만 보고 끝내지 마세요.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ul>
+<li>비밀번호를 바꾸면 기존 로그인 토큰과 API 키도 함께 끊을 수 있게 만들어 두세요. 이번처럼 따로 처리해야 하면 대응이 늦어집니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>훔친 토큰과 API 키로 들어온 요청은 정상 이용자와 모양이 같습니다. 공격 문자열을 찾는 규칙으로는 구분하기 어렵습니다.</li>
+<li>우리 회사가 비슷한 서비스를 운영한다면 한 토큰이 짧은 시간에 다른 나라나 다른 기기에서 쓰이는지 보고, 그때 다시 로그인하게 하는 편이 효과적입니다.</li>
+<li>회사 안에서 폭싯 계정이나 eSign을 쓰는 사람이 누구인지 웹 프록시나 방화벽 기록으로 찾으면, 전산팀이 모르는 계정까지 안내할 수 있습니다.</li>
+</ul>
+<h2 id="_4">한 줄 정리</h2>
+<p>폭싯 계정이 있으면 비밀번호를, eSign을 연동했다면 API 키를, 관리 콘솔을 연결했다면 연동 비밀키를 각각 따로 처리해야 합니다.</p>
+<h2 id="_5">출처</h2>
+<ul>
+<li>폭싯(Foxit): <a href="https://finance.yahoo.com/technology/articles/foxit-provides-cybersecurity-incident-investigation-001400528.html" target="_blank" rel="noopener noreferrer">추가 피해 서비스 안내 보도자료(1월 2일)</a></li>
+<li>TMCnet: <a href="https://insight.tmcnet.com/insight/sign-on-settings-for-11000-foxit-customers-may-be-exposed-a06b42" target="_blank" rel="noopener noreferrer">영향받은 조직 수와 기록 보관 기간</a></li>
+<li>더해커뉴스(The Hacker News): <a href="https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html" target="_blank" rel="noopener noreferrer">관리 콘솔 침해(1월 1일)</a></li>
+</ul>
+<p>새 소식은 폭싯의 <a href="https://www.foxit.com/support/security-advisories" target="_blank" rel="noopener noreferrer">보안 안내</a>에서 확인할 수 있습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>처음소프트 해킹 여파, 사랑의장기기증운동본부와 파이널판타지14 회원 정보 유출 의심</title>
+    <link>https://daiskim.github.io/posts/2027-01-02-cheoeumsoft-organ-donation-ff14-leak/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-02-cheoeumsoft-organ-donation-ff14-leak/</guid>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>사랑의장기기증운동본부</category><category>처음소프트</category><category>마이메일러</category><category>파이널판타지14</category><category>액토즈소프트</category><category>개인정보유출</category><category>피싱주의</category><category>위탁업체보안</category><category>공급망보안</category><category>정보보안</category>
+    <description>메일 발송 업체 처음소프트에서 생긴 불법 접근의 영향이 늘었습니다. 파이널판타지14를 서비스하는 액토즈소프트에 이어 사랑의장기기증운동본부도 회원의 이름, 이메일 주소, 회원번호가 유출됐을 가능성이 있다고 1월 1일 알렸습니다. 두 곳 모두 실제로 유출됐는지는 아직…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 2일 오후 1시 22분 (한국시간)</p>
+<p>메일 발송 업체 처음소프트에서 생긴 불법 접근의 영향이 늘었습니다. 파이널판타지14를 서비스하는 액토즈소프트에 이어 사랑의장기기증운동본부도 회원의 이름, 이메일 주소, 회원번호가 유출됐을 가능성이 있다고 1월 1일 알렸습니다. <strong>두 곳 모두 실제로 유출됐는지는 아직 확인되지 않았습니다.</strong></p>
+<h2 id="_1">무슨 일인가</h2>
+<p>두 곳은 메일 발송을 처음소프트에 맡겼고, 불법 접근은 이 업체의 메일 발송 시스템 '마이메일러'에서 생겼습니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>사랑의장기기증운동본부</th>
+<th>액토즈소프트(파이널판타지14)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>공지한 날</td>
+<td>1월 1일</td>
+<td>12월 31일</td>
+</tr>
+<tr>
+<td>유출 의심 정보</td>
+<td>이름, 이메일 주소, 회원번호</td>
+<td>이메일 주소, 게임 계정명</td>
+</tr>
+<tr>
+<td>불법 접근 시점</td>
+<td>12월 24일 이전부터로 추정</td>
+<td>12월 25일 오전 1시부터 1시 36분</td>
+</tr>
+</tbody>
+</table></div>
+<p>처음소프트는 서버를 분리하고 메일 발송을 잠시 멈췄습니다. 본부는 증거를 보전하고 관계기관에 신고했으며, 유출이 확인되면 다시 알리겠다고 했습니다.</p>
+<p>두 공지의 접근 시점은 서로 다릅니다. 24일 이전부터라는 추정이 맞다면 공격자가 머문 기간이 처음 알려진 36분보다 길었을 수 있습니다.</p>
+<h2 id="_2">오해하기 쉬운 점</h2>
+<ul>
+<li><strong>장기기증 등록 내용이나 의료정보가 유출됐다는 확인은 없습니다.</strong> 의심 항목은 이름, 이메일 주소, 회원번호 세 가지입니다.</li>
+<li>본부의 희망등록자 약 120만 명은 전체 규모를 나타내는 수이며 피해 인원이 아닙니다.</li>
+</ul>
+<h2 id="_3">아직 모르는 것</h2>
+<ul>
+<li>실제 유출 여부와 대상 인원</li>
+<li>침입한 방법</li>
+<li>처음소프트를 쓰는 다른 회사와 기관도 영향을 받았는지</li>
+</ul>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>장기기증 희망등록자와 후원자</strong></p>
+<ol>
+<li>등록 확인, 등록증 재발급, 후원금 환급을 내세운 메일의 링크와 첨부파일을 열지 마세요. 이름과 회원번호가 맞아도 믿을 근거가 되지 않습니다.</li>
+<li>송금이나 개인정보를 요구받으면 답하지 말고 본부 홈페이지(www.donor.or.kr)를 직접 열어 공식 연락처로 확인합니다.</li>
+<li>돈을 보냈다면 거래 은행과 112에, 개인정보 상담은 118에 연락합니다.</li>
+</ol>
+<p><strong>파이널판타지14 이용자</strong></p>
+<ul>
+<li>계정 정지나 아이템 지급을 내세운 메일의 링크를 누르지 말고, 같은 비밀번호를 다른 곳에서도 쓴다면 바꿉니다.</li>
+</ul>
+<p><strong>메일 발송을 외부에 맡긴 기업과 단체</strong></p>
+<ol>
+<li>처음소프트나 마이메일러를 쓰고 있거나 과거에 썼는지 확인하고, 영향을 받았는지 서면으로 묻습니다.</li>
+<li>발송이 끝난 명단이 업체에 남아 있으면 지우게 하고 증빙을 받습니다.</li>
+<li>명단에는 발송에 필요한 항목만 넣습니다. 단체 이름만으로 민감한 내용을 짐작할 수 있는 곳은 회원번호까지 넘길 필요가 있는지 다시 봅니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ul>
+<li>회원번호만으로 조회나 본인확인이 되는 화면이 있다면 다른 확인 절차를 더하세요.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>위탁 업체에서 생긴 침입은 맡긴 회사의 IPS와 웹방화벽에 보이지 않습니다. 업체가 접속 기록을 얼마나 보관하고 며칠 안에 알려 줄지 계약으로 정해야 합니다.</li>
+<li>한 시스템에 여러 고객사의 명단이 모이면 한 번의 침입으로 피해가 번집니다. 고객사별로 저장 공간과 접속 키를 나눴는지 업체에 물어보세요.</li>
+<li>발송 업체에 준 메일 도메인 권한도 점검합니다. 악용되면 우리 기관의 주소로 정상 인증을 통과한 피싱 메일이 나갈 수 있습니다.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>장기기증 정보 유출이 확인된 것은 아니지만, 내 이름과 회원번호를 아는 사칭 메일이 올 수 있으니 링크 대신 공식 홈페이지로 확인하세요.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>사랑의장기기증운동본부: <a href="https://www.donor.or.kr/home/board/boardView.asp?bcfIdx=1&amp;menuId=notice&amp;bbsIdx=27584" target="_blank" rel="noopener noreferrer">개인정보 유출 가능성 안내</a></li>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210664" target="_blank" rel="noopener noreferrer">처음소프트 해킹 여파(1월 2일)</a></li>
+<li>내외경제TV: <a href="https://www.nbntv.co.kr/news/articleView.html?idxno=4030082" target="_blank" rel="noopener noreferrer">본부의 안내와 조치(1월 1일)</a></li>
+</ul>
+<p>본부 홈페이지에서 공지 제목은 확인했지만 본문은 열리지 않아, 내용은 두 보도로 확인했습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>아이폰 iOS 27.2.1 이하, 사이트를 여는 것만으로 공격받습니다. 27.3.1로 올리세요</title>
+    <link>https://daiskim.github.io/posts/2027-01-02-ios-27-d0wnp0ur-safari-exploit-kit/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-02-ios-27-d0wnp0ur-safari-exploit-kit/</guid>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>아이폰</category><category>iOS27</category><category>아이폰업데이트</category><category>d0wnp0ur</category><category>사파리</category><category>쿠키탈취</category><category>바이낸스</category><category>가상자산</category><category>애플</category><category>모바일보안</category><category>정보보안</category>
+    <description>iOS 27을 쓰는 아이폰을 노린 공격 도구 다운포어(d0wnp0ur)가 실제 웹사이트에서 발견됐습니다. 업데이트하지 않은 아이폰으로 공격 코드가 심긴 사이트를 열면, 아무것도 누르거나 설치하지 않아도 공격이 시작됩니다. 노리는 것은 사파리에 저장된 로그인 상태입니다.</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 2일 낮 12시 21분 (한국시간)</p>
+<p>iOS 27을 쓰는 아이폰을 노린 공격 도구 다운포어(d0wnp0ur)가 실제 웹사이트에서 발견됐습니다. 업데이트하지 않은 아이폰으로 공격 코드가 심긴 사이트를 열면, 아무것도 누르거나 설치하지 않아도 공격이 시작됩니다. 노리는 것은 <strong>사파리에 저장된 로그인 상태</strong>입니다.</p>
+<p>애플(Apple)은 이 결함을 12월 14일 iOS 27.3에서 이미 고쳤습니다. 지금 권장되는 버전은 27.3.1 이상입니다.</p>
+<h2 id="_1">내 아이폰은 해당되나</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>버전</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>iOS와 iPadOS 27.0부터 27.2.1</td>
+<td>공격 대상, 바로 업데이트</td>
+</tr>
+<tr>
+<td>27.3</td>
+<td>핵심 결함은 고쳐짐, 다른 결함까지 고친 27.3.1로 업데이트</td>
+</tr>
+<tr>
+<td>27.3.1 이상</td>
+<td>이 공격의 핵심 결함은 막힘</td>
+</tr>
+<tr>
+<td>iPadOS 26을 쓰는 구형 아이패드</td>
+<td>26.7.4 이상으로 업데이트</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_2">지금 얼마나 위험한가</h2>
+<p><strong>확인된 것</strong></p>
+<ul>
+<li>12월 27일 결함을 이용하는 코드가 공개됐고, 약 14시간 뒤 공격에 쓰였습니다.</li>
+<li>공격자는 이틀 남짓한 동안 도구를 449번 이상 고쳤습니다. 실제 방문자의 아이폰을 상대로 시험한 셈입니다.</li>
+<li>발견된 곳은 튀르키예어 동영상 사이트와 아랍어 성인 사이트 등 소수입니다. 일부는 정상 사이트가 해킹된 것으로 추정됩니다.</li>
+</ul>
+<p><strong>아직 확인되지 않은 것</strong></p>
+<ul>
+<li>실제로 정보를 빼앗긴 사례는 아직 확인되지 않았습니다. 모바일 보안업체 아이베리파이(iVerify)의 시험에서도 성공률이 낮았습니다.</li>
+<li>다만 아이베리파이가 도구를 조금 고치자 시험용 아이폰에서 사파리 로그인 정보를 꺼낼 수 있었습니다. 공격자도 곧 완성할 수 있다는 뜻입니다.</li>
+<li>한국어 사이트나 국내 피해 사례는 확인한 자료에 없습니다.</li>
+</ul>
+<p>바이낸스(Binance)도 1월 1일 이용자에게 아이폰을 업데이트하라고 경고했습니다. 며칠 전 알려진 악성코드 P7은 주로 iOS 18을 노렸지만, 이번 도구는 iOS 27을 노립니다.</p>
+<h2 id="_3">비밀번호를 바꿔도 안 되는 이유</h2>
+<p>로그인하면 사이트는 아이폰에 일종의 출입증(쿠키)을 남깁니다. 이것을 훔치면 비밀번호와 2단계 인증을 거치지 않고 들어올 수 있습니다. 그래서 의심될 때는 비밀번호를 바꾸는 것만으로 부족하고 <strong>모든 기기에서 로그아웃</strong>해야 합니다.</p>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>아이폰과 아이패드 이용자</strong></p>
+<ol>
+<li>설정, 일반, 소프트웨어 업데이트에서 27.3.1 이상으로 올립니다. 자동 업데이트를 켜 두었더라도 실제 버전을 확인하세요.</li>
+<li>27.2.1 이하로 쓰던 동안 모르는 동영상이나 성인 사이트를 열었다면, 업데이트한 뒤 네이버, 구글, 거래소처럼 중요한 서비스에서 모든 기기 로그아웃을 누르고 다시 로그인합니다.</li>
+<li>가상자산 거래소는 미리 등록한 주소로만 출금되게 설정합니다.</li>
+<li>표적이 될 위험이 큰 직업이라면 잠금 모드도 켭니다.</li>
+</ol>
+<p>업데이트는 앞으로의 공격을 막지만, 이미 당했는지는 알려 주지 않습니다.</p>
+<p><strong>기업 담당자</strong></p>
+<ol>
+<li>기기 관리 시스템(MDM)에서 27.0부터 27.2.1까지의 기기를 찾아, 업데이트할 때까지 회사 시스템 접속을 제한합니다.</li>
+<li>중요한 직원의 기기가 공격 사이트에 접속한 정황이 있으면 초기화하거나 업데이트하기 전에 분석부터 맡깁니다.</li>
+<li>의심되는 계정은 로그인 세션을 모두 끊습니다.</li>
+</ol>
+<p><strong>웹사이트 운영자와 개발자</strong></p>
+<ol>
+<li>내 사이트에 모르는 스크립트나 숨겨진 프레임(iframe)이 추가되지 않았는지 확인합니다.</li>
+<li>콘텐츠 보안 정책(CSP)으로 스크립트를 불러올 수 있는 주소를 제한합니다. 이번 공격도 CSP 보고를 모으는 업체가 발견했습니다.</li>
+<li>중요한 작업 앞에는 로그인 상태여도 다시 인증하게 하고, 쿠키의 유효 시간을 줄입니다.</li>
+</ol>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>이 공격은 이용자의 아이폰에서 일어납니다. 서버 앞의 웹방화벽은 방문자를 직접 지켜 주지 못하지만, 내 사이트가 유포지가 되는 것은 막을 수 있습니다. 게시판과 관리자 페이지로 들어오는 스크립트 삽입을 점검하세요.</li>
+<li>웹페이지 응답에 평소 없던 외부 스크립트 주소가 생기면 알리는 변조 감시가 효과적입니다.</li>
+<li>훔친 쿠키로 들어온 접속은 정상 로그인처럼 보입니다. 같은 세션의 나라나 기기 종류가 갑자기 바뀌면 다시 인증하도록 하세요.</li>
+<li>공격자가 도구를 계속 고치므로 특정 문자열만 찾는 시그니처는 금방 무력해질 수 있습니다.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>아이폰 버전이 27.2.1 이하라면 지금 27.3.1 이상으로 올리고, 의심되면 비밀번호 변경보다 모든 기기 로그아웃을 먼저 하세요.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>애플(Apple): <a href="https://support.apple.com/en-us/150141" target="_blank" rel="noopener noreferrer">iOS 27.3 보안 내용(12월 14일)</a></li>
+<li>아이베리파이(iVerify): <a href="https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit" target="_blank" rel="noopener noreferrer">다운포어 분석</a></li>
+<li>리포트유알아이(Report URI): <a href="https://blog.report-uri.com/discovering-d0wnp0ur-a-new-ios-27-exploit-kit-in-the-wild/" target="_blank" rel="noopener noreferrer">발견 과정과 변경 기록(12월 31일)</a></li>
+<li>더해커뉴스(The Hacker News): <a href="https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html" target="_blank" rel="noopener noreferrer">종합 보도(1월 2일)</a></li>
+<li>비인크립토(BeInCrypto): <a href="https://beincrypto.com/binance-iphone-warning-safari/" target="_blank" rel="noopener noreferrer">바이낸스의 경고(1월 1일)</a></li>
+</ul>
+<p>이번 도구가 쓰는 결함은 두 가지입니다. 시작점인 CVE-2026-132519는 27.3에서, 사파리 밖의 파일을 읽는 데 쓰인 CVE-2026-113897은 27.2에서 고쳐졌습니다. 애플의 27.3 공지에는 앞의 결함이 공격에 쓰였다는 표시가 없습니다. 실제 공격은 아이베리파이와 리포트유알아이의 조사로 확인했습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>서울시 통합건강증진사업지원단 2,832명 유출, 쓰지 않던 관리자 계정이 뚫려 회원제를 없앱니다</title>
+    <link>https://daiskim.github.io/posts/2027-01-02-seoul-health-promotion-center-membership-end/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-02-seoul-health-promotion-center-membership-end/</guid>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>서울시</category><category>건강증진사업지원단</category><category>개인정보유출</category><category>관리자계정</category><category>휴면계정</category><category>회원제폐지</category><category>개인정보파기</category><category>웹방화벽</category><category>웹셸</category><category>공공기관보안</category><category>정보보안</category>
+    <description>서울시 통합건강증진사업지원단이 지난 12월 해킹의 후속 조치를 공개했습니다. 침입은 아무도 쓰지 않던 관리자 계정에서 시작됐습니다. 지원단은 12월 28일 신규 가입을 막았고, 1월 5일부터 회원가입 없이 홈페이지를 운영하고, 1월 8일까지 기존 회원 정보를…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 2일 낮 12시 21분 (한국시간)</p>
+<p>서울시 통합건강증진사업지원단이 지난 12월 해킹의 후속 조치를 공개했습니다. 침입은 <strong>아무도 쓰지 않던 관리자 계정</strong>에서 시작됐습니다. 지원단은 12월 28일 신규 가입을 막았고, 1월 5일부터 회원가입 없이 홈페이지를 운영하고, 1월 8일까지 기존 회원 정보를 파기하기로 했습니다.</p>
+<p>유출된 사람은 탈퇴 회원을 포함해 2,832명으로 보도됐습니다. 보안을 강화하는 데서 그치지 않고 지킬 정보 자체를 없애기로 한 점이 눈에 띕니다.</p>
+<h2 id="_1">무슨 일이 있었나</h2>
+<ul>
+<li><strong>12월 2일:</strong> 공격자가 쓰지 않던 관리자 계정으로 들어와 회원 목록을 내려받았습니다.</li>
+<li><strong>12월 6일:</strong> 서버에 다시 침입해 회원 데이터베이스와 백업 파일을 빼냈습니다(보도).</li>
+<li><strong>12월 7일:</strong> 암호화된 비밀번호를 풀려고 한 흔적이 나왔습니다(보도).</li>
+<li><strong>12월 9일:</strong> 지원단이 유출을 알리고 개인정보보호위원회와 한국인터넷진흥원(KISA)에 신고했습니다.</li>
+<li><strong>12월 31일:</strong> 원인과 조치 현황을 추가로 공지했습니다.</li>
+</ul>
+<p><strong>유출 항목:</strong> 이름, 아이디, 암호화된 비밀번호, 생년월일, 이메일, 휴대전화번호, 회원등급, 가입 상태, 가입일</p>
+<p>주민등록번호와 금융정보, 건강정보는 회원 데이터베이스에 없었다고 지원단은 설명했습니다. 그 밖의 유출 범위는 아직 조사 중입니다.</p>
+<h2 id="_2">지원단이 한 일</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>계정</td>
+<td>미사용 관리자 계정 차단, 관리자 로그인에 2단계 인증 적용</td>
+</tr>
+<tr>
+<td>비밀번호</td>
+<td>전체 회원 초기화, 저장 방식 강화, 로그인 실패 횟수 제한</td>
+</tr>
+<tr>
+<td>서버</td>
+<td>악성 파일 제거, 인증서 재발급, 첨부파일 올리기 기능의 취약점 보완</td>
+</tr>
+<tr>
+<td>회원 정보</td>
+<td>1월 5일부터 회원제 폐지, 1월 8일까지 파기</td>
+</tr>
+</tbody>
+</table></div>
+<p>조사에 필요한 기록은 따로 보관했다가 조사가 끝나면 지운다고 했습니다.</p>
+<h2 id="_3">아직 모르는 것</h2>
+<ul>
+<li>공격자가 관리자 계정의 비밀번호를 어떻게 알아냈는지</li>
+<li>암호화된 비밀번호가 실제로 풀렸는지</li>
+<li>첨부파일 기능의 취약점이 12월 6일 침입에 쓰였는지. 공지에는 보완했다는 내용만 있습니다.</li>
+</ul>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>가입한 적이 있는 분</strong></p>
+<ul>
+<li>회원으로 내려받던 자료가 필요하다면 1월 4일까지 받아야 합니다. 1월 5일부터 개인 계정으로 로그인할 수 없습니다.
+1. 탈퇴했더라도 대상일 수 있습니다. 같은 비밀번호를 쓰는 다른 사이트가 있으면 모두 바꿉니다.
+2. 지원단, 보건소, 서울시를 사칭해 링크 접속이나 앱 설치를 권하는 연락에 응하지 마세요. 지원단은 전화나 문자로 비밀번호와 인증번호를 묻지 않는다고 밝혔습니다.
+3. 명의도용방지서비스(www.msafer.or.kr)에서 내 이름으로 개통된 휴대전화가 있는지 확인합니다.
+4. 의심스러운 연락은 1394, 금전 피해는 거래 은행과 112에 바로 신고합니다. 지원단 문의는 평일 02-927-7452입니다.</li>
+</ul>
+<p><strong>기관과 기업</strong></p>
+<ol>
+<li>모든 홈페이지의 관리자 계정 목록을 뽑아 석 달 넘게 로그인하지 않은 계정을 잠급니다. 퇴직자와 예전 개발 업체의 계정이 흔히 남아 있습니다.</li>
+<li><strong>회원가입이 꼭 필요한지 다시 묻습니다.</strong> 자료만 내려받는 홈페이지라면 없애는 것이 가장 확실한 보호입니다.</li>
+<li>탈퇴 회원의 정보가 남아 있는지, 법으로 보관해야 하는 것만 따로 두었는지 확인합니다.</li>
+<li>정보를 지우기 전에 사고 조사에 필요한 기록은 먼저 보존합니다.</li>
+<li>웹서버 안에 데이터베이스 백업 파일을 두지 않습니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ul>
+<li>관리자 화면에서 회원 목록을 통째로 내려받을 때 한 번 더 인증하고 기록을 남깁니다.</li>
+<li>첨부파일은 실행할 수 없는 위치에 저장하고, 확장자뿐 아니라 내용도 검사합니다.</li>
+<li>비밀번호는 bcrypt나 Argon2처럼 일부러 느리게 만든 방식으로 저장합니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>정상 관리자 계정으로 들어오면 공격 문자열이 없어 웹방화벽이 그냥 통과시킵니다. 관리자 경로는 내부망이나 정해진 IP에서만 열리게 하는 것이 먼저입니다.</li>
+<li>관리자 화면에서 나가는 큰 응답이나 엑셀 파일을 감시하면 회원 목록 유출을 일찍 알아챌 수 있습니다.</li>
+<li>첨부파일 올리기 뒤에 그 파일 주소로 바로 접속이 이어지면 웹셸을 의심할 신호입니다. 업로드 폴더에서 스크립트 실행 요청을 차단하는 규칙을 두세요.</li>
+<li>첫 침입에서 두 번째 침입까지 나흘이 있었습니다. 관리자 로그인 시각과 접속 위치를 매일 한 번만 확인해도 줄일 수 있는 시간입니다.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>쓰지 않는 관리자 계정은 잠그고, 꼭 필요하지 않은 회원 정보는 갖지 않는 것이 가장 확실한 보안입니다.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>서울시 통합건강증진사업지원단: <a href="https://www.seoulhp.com/seoul/bbs/BMSR00040/view.do?boardId=3338&amp;menuNo=200170" target="_blank" rel="noopener noreferrer">추가 안내와 조치 현황(12월 31일)</a></li>
+<li>서울시 통합건강증진사업지원단: <a href="https://www.seoulhp.com/seoul/bbs/BMSR00040/view.do?boardId=3335&amp;menuNo=200170" target="_blank" rel="noopener noreferrer">회원제 종료 일정(12월 28일)</a></li>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210124" target="_blank" rel="noopener noreferrer">첫 유출 보도(12월 10일)</a></li>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210657" target="_blank" rel="noopener noreferrer">회원제 폐지 보도</a></li>
+<li>내외경제TV: <a href="https://www.nbntv.co.kr/news/articleView.html?idxno=4028931" target="_blank" rel="noopener noreferrer">유출 경위와 항목(12월 14일)</a></li>
+</ul>
+<p>회원제 폐지를 다룬 데일리시큐 기사는 본문을 열지 못해, 해당 내용은 지원단의 공지로 확인했습니다.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>세븐일렉 헬스앤유 해킹, 혈압과 혈당 기록에 AI 상담 내용까지 유출됐습니다</title>
+    <link>https://daiskim.github.io/posts/2027-01-02-sevenelec-health-and-u-data-leak/</link>
+    <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-02-sevenelec-health-and-u-data-leak/</guid>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+    <category>보안</category><category>보안뉴스</category><category>세븐일렉</category><category>헬스앤유</category><category>건강정보유출</category><category>개인정보유출</category><category>헬스케어</category><category>AI상담</category><category>접근키</category><category>클라우드보안</category><category>보이스피싱</category><category>탈퇴회원</category><category>정보보안</category>
+    <description>건강관리 앱 헬스앤유를 운영하는 세븐일렉이 해킹으로 회원 정보가 유출됐다고 알렸습니다. 이름과 연락처뿐 아니라 혈압, 혈당, 체성분 같은 측정 기록과 상담 내용, AI 코치와 나눈 대화까지 포함됐습니다. 탈퇴한 회원과 보호자의 정보도 들어 있습니다. 피해 인원은…</description>
+    <content:encoded><![CDATA[<p>기준일: 2027년 1월 2일 낮 12시 21분 (한국시간)</p>
+<p>건강관리 앱 헬스앤유를 운영하는 세븐일렉이 해킹으로 회원 정보가 유출됐다고 알렸습니다. 이름과 연락처뿐 아니라 혈압, 혈당, 체성분 같은 측정 기록과 상담 내용, AI 코치와 나눈 대화까지 포함됐습니다. <strong>탈퇴한 회원과 보호자의 정보도 들어 있습니다.</strong> 피해 인원은 공개되지 않았습니다.</p>
+<h2 id="_1">무슨 일이 있었나</h2>
+<ul>
+<li><strong>12월 10일부터 20일:</strong> 공격자가 훔친 접근 키로 서버에 들어왔습니다.</li>
+<li><strong>12월 16일:</strong> 회원 목록을 조회했습니다.</li>
+<li><strong>12월 19일:</strong> 정보를 밖으로 빼냈습니다.</li>
+<li><strong>12월 23일:</strong> 회사가 사고를 확인하고 접근 키를 중지했습니다. 비밀번호와 서명 키도 바꿨습니다.</li>
+<li><strong>1월 1일:</strong> 사고가 공개됐습니다.</li>
+</ul>
+<p>회사는 개인정보보호위원회와 한국인터넷진흥원(KISA)에 신고했다고 밝혔습니다.</p>
+<p>접근 키는 프로그램이 서버나 클라우드에 접속할 때 쓰는 열쇠입니다. 사람이 쓰는 비밀번호와 달리 2단계 인증 없이 쓰이는 경우가 많아, 유출되면 공격자가 정상 프로그램처럼 들어올 수 있습니다.</p>
+<h2 id="_2">유출된 정보</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>본인확인</td>
+<td>이름, 생년월일, 성별, 휴대전화번호, 통신사, CI, DI</td>
+</tr>
+<tr>
+<td>계정</td>
+<td>아이디, 암호화된 비밀번호, 이메일, 주소, 소속 기관과 그룹</td>
+</tr>
+<tr>
+<td>건강과 상담</td>
+<td>혈압, 혈당, 맥박, 산소포화도, 체성분, 수면, 식단 일기, 상담 내용, AI 코치 대화</td>
+</tr>
+<tr>
+<td>이용 기록</td>
+<td>접속 기록, 기기 정보, 로그인 토큰, 비밀번호 재설정 정보</td>
+</tr>
+<tr>
+<td>보호자</td>
+<td>이름, 생년월일, 연락처, 관계</td>
+</tr>
+</tbody>
+</table></div>
+<p>사진과 상담 첨부파일은 유출됐는지 조사하고 있습니다.</p>
+<p>CI는 여러 사이트에서 같은 사람인지 알아보는 데 쓰는 고유한 값입니다. 전화번호와 달리 마음대로 바꿀 수 없어서, 다른 곳에서 유출된 정보와 합쳐질 위험이 있습니다.</p>
+<h2 id="_3">아직 모르는 것</h2>
+<ul>
+<li>피해 인원</li>
+<li>접근 키가 어디에서 유출됐는지</li>
+<li>유출된 로그인 토큰을 모두 못 쓰게 했는지</li>
+<li>회사나 지자체의 단체 건강관리 사업 참여자가 얼마나 포함됐는지. 데일리시큐는 서울시 손목닥터9988과 관련이 있는지 확인이 필요하다고 지적했지만, <strong>관련이 있다고 확인된 것은 아닙니다.</strong></li>
+</ul>
+<h2 id="_4">대상별 할 일</h2>
+<p><strong>헬스앤유 이용자와 탈퇴 회원</strong></p>
+<ol>
+<li>앱의 더보기, 계정 정보에서 비밀번호를 바꾸고 로그아웃했다가 다시 로그인합니다. 같은 비밀번호를 쓰는 다른 서비스도 바꿉니다.</li>
+<li>혈압이나 혈당 수치를 아는 상대가 건강식품, 검사, 보험을 권하면 의심하세요. 내 수치를 안다고 병원이나 보건소 직원인 것은 아닙니다.</li>
+<li>회사는 문자로 링크나 인증번호를 요청하지 않는다고 밝혔습니다.</li>
+<li>보호자로 등록된 가족과 자녀에게도 이 내용을 알려 주세요.</li>
+<li>명의도용방지서비스(www.msafer.or.kr)에서 내 이름으로 개통된 휴대전화가 있는지 확인합니다.</li>
+<li>돈을 보냈다면 거래 은행과 112에, 개인정보 상담은 118에 연락합니다.</li>
+</ol>
+<p><strong>회사와 지자체의 건강관리 사업 담당자</strong></p>
+<ol>
+<li>직원이나 주민의 건강관리에 헬스앤유를 썼는지, 과거 계약까지 확인합니다.</li>
+<li>썼다면 세븐일렉에 우리 참여자가 포함됐는지 서면으로 묻고, 참여자에게 직접 안내합니다.</li>
+<li>사업이 끝난 참여자의 정보를 지웠다는 증빙을 받습니다.</li>
+</ol>
+<p><strong>개발자</strong></p>
+<ul>
+<li>오래 쓰는 접근 키를 없애고 자동으로 만료되는 임시 권한을 씁니다. 코드와 앱 설치 파일, 깃 저장소에 키가 남아 있는지 검사합니다.</li>
+<li>키마다 접속할 수 있는 IP와 읽을 수 있는 범위를 제한합니다.</li>
+<li>사고가 나면 비밀번호뿐 아니라 이미 발급된 로그인 토큰도 모두 무효로 만듭니다.</li>
+<li>건강정보와 본인확인 정보는 서로 다른 저장소와 키로 나눕니다.</li>
+</ul>
+<h2 id="ips">IPS와 웹방화벽 관점</h2>
+<p>아래는 일반적인 의견입니다.</p>
+<ul>
+<li>정상 키로 들어온 접속에는 공격 문자열이 없습니다. 웹방화벽과 IPS의 시그니처로는 잡기 어렵습니다.</li>
+<li>대신 처음 보는 IP나 나라에서 접근 키를 쓰는 순간을 알려 주는 경보가 효과적입니다. 클라우드의 접근 기록을 보안 관제로 모아야 가능합니다.</li>
+<li>회원 목록 조회부터 유출까지 사흘이 있었습니다. 목록 전체를 훑는 조회와 평소보다 큰 외부 전송에 각각 경보를 걸면 중간에 끊을 기회가 생깁니다.</li>
+</ul>
+<h2 id="_5">한 줄 정리</h2>
+<p>건강 수치를 알고 걸려 온 전화라도 믿지 말고, 헬스앤유 비밀번호를 바꾼 뒤 보호자로 등록된 가족에게도 알리세요.</p>
+<h2 id="_6">출처</h2>
+<ul>
+<li>내외경제TV: <a href="https://www.nbntv.co.kr/news/articleView.html?idxno=4030079" target="_blank" rel="noopener noreferrer">유출 항목과 이용자 안내(1월 1일)</a></li>
+<li>데일리시큐: <a href="https://www.dailysecu.com/news/articleView.html?idxno=210665" target="_blank" rel="noopener noreferrer">침입 경위와 확인할 점(1월 2일)</a></li>
+</ul>
+<p>세븐일렉의 공지 원문은 찾지 못해 두 매체의 보도로 확인했습니다.</p>]]></content:encoded>
+  </item>
+  <item>
     <title>캐나다 현금 인출 급증, 은행이 해킹된 걸까요? 각국이 비상용 현금을 권한 이유</title>
     <link>https://daiskim.github.io/posts/2027-01-02-canada-cash-withdrawal-cyber-attack/</link>
     <guid isPermaLink="true">https://daiskim.github.io/posts/2027-01-02-canada-cash-withdrawal-cyber-attack/</guid>
