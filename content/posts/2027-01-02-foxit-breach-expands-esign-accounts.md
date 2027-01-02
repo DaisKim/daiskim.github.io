@@ -21,7 +21,7 @@ tags:
 excerpt: PDF 프로그램 회사 폭싯(Foxit)이 해킹 피해 범위를 다시 발표했습니다. 처음에는 기업용 관리 콘솔(Admin Console)만
   확인됐지만, 개인도 쓰는 폭싯 계정(Foxit Account)과 전자서명 서비스 eSign, 회사 내부 시스템까지 늘었습니다. 폭싯은…
 source:
-  drive_path: 02_발행 대기/2027-01-02_폭싯-Foxit-해킹-확대-계정-eSign.md
+  drive_path: 03_발행 완료/2027-01-02_폭싯-Foxit-해킹-확대-계정-eSign.md
   drive_id: 17TS1dferdnvS0cN8Xa-5GQvtdr0riinE
   file: 2027-01-02_폭싯-Foxit-해킹-확대-계정-eSign.md
 ---
